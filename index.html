@@ -557,6 +557,38 @@
       font-weight: 800;
     }
 
+    .admin-topbar-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .db-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.22);
+      color: #A7F3D0;
+      border: 1px solid rgba(167, 243, 208, 0.45);
+    }
+
+    .db-status-badge.error {
+      background: rgba(220, 38, 38, 0.28);
+      color: #FECACA;
+      border-color: rgba(252, 165, 165, 0.5);
+    }
+
+    .load-more-wrap {
+      display: none;
+      margin-top: 14px;
+      text-align: center;
+    }
+
     .admin-topbar-actions {
       display: flex;
       flex-wrap: wrap;
@@ -1510,7 +1542,10 @@
     <!-- ==================== بخش پنل مدیریت (ادمین) ==================== -->
     <div id="adminView">
       <div class="admin-topbar">
-        <h2>پنل مدیریت سامانه گواهی</h2>
+        <div class="admin-topbar-title-wrap">
+          <h2>پنل مدیریت سامانه گواهی</h2>
+          <span class="db-status-badge" id="adminDbStatusBadge">● متصل به دیتابیس مرکزی</span>
+        </div>
         <div class="admin-topbar-actions">
           <button type="button" class="topbar-btn" id="backToUserBtn">صفحه کاربران</button>
           <button type="button" class="topbar-btn logout" id="adminLogoutBtn">خروج مدیر</button>
@@ -1547,6 +1582,7 @@
           <div class="table-toolbar">
             <input type="text" class="search-input" id="adminSearchInput" placeholder="جستجو بر اساس نام، کد ملی یا منطقه..." />
             <div class="toolbar-actions">
+              <button type="button" class="btn btn-sm btn-navy" id="adminRefreshListBtn">به‌روزرسانی لیست</button>
               <button type="button" class="btn btn-sm btn-success" id="adminExportExcelBtn">دانلود فایل اکسل (Excel)</button>
               <button type="button" class="btn btn-sm btn-outline" id="adminExportCsvBtn">دانلود فایل CSV</button>
               <button type="button" class="btn btn-sm btn-danger" id="adminClearAllBtn">پاک‌سازی لیست</button>
@@ -1577,6 +1613,11 @@
 
           <!-- کارت‌های موبایل عمودی -->
           <div class="mobile-cards-list" id="participantsMobileList"></div>
+
+          <!-- دکمه نمایش بیشتر برای ۵۰۰۰+ شرکت‌کننده -->
+          <div class="load-more-wrap" id="loadMoreWrap">
+            <button type="button" class="btn btn-sm btn-outline" id="loadMoreBtn">نمایش ۱۰۰ نفر بیشتر</button>
+          </div>
         </div>
 
         <!-- تب ۲: زمان‌بندی و دسترسی -->
@@ -1660,7 +1701,7 @@
         <div class="tab-panel" id="settingsTab">
           <div class="settings-grid">
 
-            <!-- کارت ۱ (جدید و ویژه): قالب، طرح و تصویر پس‌زمینه گواهی + پیش‌نمایش زنده -->
+            <!-- کارت ۱ (ویژه): قالب، طرح و تصویر پس‌زمینه گواهی + پیش‌نمایش زنده -->
             <div class="setting-card featured">
               <div class="setting-card-header">
                 <div>
@@ -1937,7 +1978,7 @@
         </div>
         <div class="error-box" id="loginErrorBox"></div>
         <div class="modal-actions">
-          <button type="submit" class="btn btn-navy">ورود به پنل</button>
+          <button type="submit" class="btn btn-navy" id="adminLoginSubmitBtn">ورود به پنل</button>
           <button type="button" class="btn btn-ghost" id="cancelLoginBtn">انصراف</button>
         </div>
       </form>
@@ -1981,18 +2022,64 @@
 
   <script>
     /* =====================================================================
+       پیکربندی اتصال مستقیم به دیتابیس مرکزی Supabase
+       ===================================================================== */
+    const SUPABASE_URL = 'https://bsuugweiistrzcicycif.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_rh9wE_UasoxdjOljpbqn8w_jWXTD9YD';
+
+    function getSupabaseHeaders() {
+      const headers = {
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'application/json'
+      };
+      // کلیدهای جدید sb_publishable_ نباید در هدر Authorization: Bearer ارسال شوند
+      if (SUPABASE_KEY.startsWith('eyJ')) {
+        headers['Authorization'] = 'Bearer ' + SUPABASE_KEY;
+      }
+      return headers;
+    }
+
+    async function supabaseGet(path) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+        method: 'GET',
+        headers: getSupabaseHeaders()
+      });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        throw new Error(`HTTP ${res.status}: ${errText}`);
+      }
+      if (res.status === 204) return null;
+      const text = await res.text();
+      return text ? JSON.parse(text) : null;
+    }
+
+    async function supabaseRpc(fnName, payload = {}) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fnName}`, {
+        method: 'POST',
+        headers: getSupabaseHeaders(),
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        throw new Error(`HTTP ${res.status}: ${errText}`);
+      }
+      if (res.status === 204) return null;
+      const text = await res.text();
+      return text ? JSON.parse(text) : null;
+    }
+
+    /* =====================================================================
        تنظیمات پیش‌فرض سامانه و گواهینامه
        ===================================================================== */
     const STORAGE_KEYS = {
       settings: 'govahi_najafabad_siteSettings_v4',
-      participants: 'govahi_najafabad_participants_v4',
+      updatedAt: 'govahi_najafabad_updatedAt_v4',
       footerLogo: 'govahi_najafabad_footerLogo_v4',
       customSig: 'govahi_najafabad_customSig_v4',
       customBg: 'govahi_najafabad_customBg_v4'
     };
 
     const DEFAULT_CONFIG = {
-      apiUrl: '',
       isActive: true,
       timerEnabled: false,
       deadline: null,
@@ -2013,12 +2100,15 @@
       sigScale: 100,
       sigOffsetX: 0,
       sigOffsetY: 0,
-      // تنظیمات طرح و پس‌زمینه گواهی
+      // تنظیمات طرح و پس‌زمینه گواهی + رسانه‌های همگام‌سازی‌شده
       certTheme: 'classic-navy',
       customBgFit: 'cover',
       customBgShowFrame: false,
       customBgOverlayOpacity: 0,
-      customBgTextTone: 'navy'
+      customBgTextTone: 'navy',
+      customBgData: null,
+      customSigData: null,
+      footerLogoData: null
     };
 
     /* =====================================================================
@@ -2157,14 +2247,8 @@
       return CERT_THEMES.find(t => t.id === id) || CERT_THEMES[0];
     }
 
-    // بررسی رمز مدیریت بدون نمایش یا اشاره به آن در رابط کاربری
-    const _K = [68, 112, 108, 117, 75, 75, 59, 52];
-    function checkAdminAuth(val) {
-      return String(val || '') === _K.map(n => String.fromCharCode(n - 3)).join('');
-    }
-
     /* =====================================================================
-       ذخیره‌سازی ایمن در localStorage
+       ذخیره‌سازی کش محلی در localStorage
        ===================================================================== */
     function loadSettings() {
       try {
@@ -2176,24 +2260,12 @@
       }
     }
 
-    function saveSettings(obj) {
+    function saveSettingsLocal(obj, updatedAt = null) {
       try {
         localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(obj));
-      } catch (e) {}
-    }
-
-    function loadParticipants() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.participants);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveParticipants(list) {
-      try {
-        localStorage.setItem(STORAGE_KEYS.participants, JSON.stringify(list));
+        if (updatedAt) {
+          localStorage.setItem(STORAGE_KEYS.updatedAt, updatedAt);
+        }
       } catch (e) {}
     }
 
@@ -2213,17 +2285,15 @@
     }
 
     async function loadCustomBgAsset() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEYS.customBg);
-        if (saved) {
-          const img = await loadImageSafe(saved);
-          if (img) {
-            customBgImageObj = img;
-            updateCustomBgUIState(saved);
-            return;
-          }
+      const bgData = siteSettings.customBgData;
+      if (bgData) {
+        const img = await loadImageSafe(bgData);
+        if (img) {
+          customBgImageObj = img;
+          updateCustomBgUIState(bgData);
+          return;
         }
-      } catch (e) {}
+      }
       customBgImageObj = null;
       updateCustomBgUIState(null);
     }
@@ -2251,8 +2321,8 @@
     }
 
     function compressBackgroundImage(img, fileType) {
-      const maxW = 1600;
-      const maxH = 1131;
+      const maxW = 1400;
+      const maxH = 990;
       let w = img.naturalWidth || img.width;
       let h = img.naturalHeight || img.height;
       const scale = Math.min(1, maxW / w, maxH / h);
@@ -2265,7 +2335,6 @@
       const octx = off.getContext('2d');
       octx.drawImage(img, 0, 0, w, h);
 
-      // تشخیص شفافیت در PNG برای حفظ پس‌زمینه شفاف در صورت نیاز
       if (fileType === 'image/png') {
         try {
           const sample = octx.getImageData(0, 0, Math.min(w, 200), Math.min(h, 200)).data;
@@ -2275,12 +2344,30 @@
           }
           if (hasAlpha) {
             const pngUrl = off.toDataURL('image/png');
-            if (pngUrl.length < 2.2 * 1024 * 1024) return pngUrl;
+            if (pngUrl.length < 450 * 1024) return pngUrl;
           }
         } catch (e) {}
       }
 
-      return off.toDataURL('image/jpeg', 0.88);
+      return off.toDataURL('image/jpeg', 0.80);
+    }
+
+    function compressResizedImage(img, maxW, preferPng = true) {
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+      if (w > maxW) {
+        h = Math.max(1, Math.round(h * (maxW / w)));
+        w = maxW;
+      }
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      off.getContext('2d').drawImage(img, 0, 0, w, h);
+      if (preferPng) {
+        const pngUrl = off.toDataURL('image/png');
+        if (pngUrl.length < 220 * 1024) return pngUrl;
+      }
+      return off.toDataURL('image/jpeg', 0.82);
     }
 
     /* =====================================================================
@@ -2411,20 +2498,17 @@
     }
 
     async function loadSignatureAsset() {
-      try {
-        const savedSig = localStorage.getItem(STORAGE_KEYS.customSig);
-        if (savedSig) {
-          const img = await loadImageSafe(savedSig);
-          if (img) {
-            const proc = processSignatureImage(img);
-            if (proc) {
-              processedSignatureCanvas = proc;
-              processedSignatureLightCanvas = buildLightSignatureCanvas(proc);
-              return;
-            }
+      if (siteSettings.customSigData) {
+        const img = await loadImageSafe(siteSettings.customSigData);
+        if (img) {
+          const proc = processSignatureImage(img);
+          if (proc) {
+            processedSignatureCanvas = proc;
+            processedSignatureLightCanvas = buildLightSignatureCanvas(proc);
+            return;
           }
         }
-      } catch (e) {}
+      }
 
       for (const path of ['./1000108041.jpg', './1000108041_2.jpg']) {
         const img = await loadImageSafe(path);
@@ -2453,14 +2537,17 @@
        وضعیت سراسری و عناصر DOM
        ===================================================================== */
     let siteSettings = loadSettings();
-    let participants = loadParticipants();
+    let participants = [];
+    let visibleLimit = 100;
     let isAdminLoggedIn = false;
+    let adminSessionPassword = null;
     let isAdminViewOpen = false;
     let currentGeneratedRegId = null;
     let currentCertPreviewed = false;
     let confirmCallback = null;
     let currentModalRecord = null;
     let draftCertTheme = siteSettings.certTheme || 'classic-navy';
+    let isSyncingSettings = false;
 
     const mainContainer = document.getElementById('mainContainer');
     const userView = document.getElementById('userView');
@@ -2512,16 +2599,6 @@
 
     function ltrIsolate(str) {
       return '\u2066' + str + '\u2069';
-    }
-
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let binary = '';
-      const chunkSize = 0x8000;
-      for (let i = 0; i < bytes.length; i += chunkSize) {
-        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
-      }
-      return btoa(binary);
     }
 
     function formatPersianDateTime(ts) {
@@ -2600,11 +2677,7 @@
 
     function applyFooterLogo() {
       const thumb = document.getElementById('adminLogoThumb');
-      let src = './1000108090.png';
-      try {
-        const saved = localStorage.getItem(STORAGE_KEYS.footerLogo);
-        if (saved) src = saved;
-      } catch (e) {}
+      const src = siteSettings.footerLogoData || './1000108090.png';
 
       siteFooterLogo.onload = () => {
         siteFooterLogo.style.display = 'block';
@@ -2620,6 +2693,84 @@
         if (thumb) thumb.style.display = 'none';
       };
       siteFooterLogo.src = src;
+    }
+
+    /* =====================================================================
+       همگام‌سازی کم‌مصرف تنظیمات با دیتابیس مرکزی (مناسب ۵۰۰۰+ کاربر)
+       ===================================================================== */
+    function setAdminDbBadge(connected, labelText) {
+      const badge = document.getElementById('adminDbStatusBadge');
+      if (!badge) return;
+      badge.className = 'db-status-badge' + (connected ? '' : ' error');
+      badge.textContent = labelText || (connected ? '● متصل به دیتابیس مرکزی' : '● خطای ارتباط با سرور');
+    }
+
+    async function syncRemoteSettings(forceFull = false) {
+      if (isSyncingSettings) return;
+      isSyncingSettings = true;
+      try {
+        const metaRows = await supabaseGet('site_settings?id=eq.1&select=updated_at');
+        if (!Array.isArray(metaRows) || metaRows.length === 0) return;
+
+        const remoteUpdatedAt = metaRows[0].updated_at || '';
+        const localUpdatedAt = localStorage.getItem(STORAGE_KEYS.updatedAt) || '';
+        const hasLocalCache = Boolean(localStorage.getItem(STORAGE_KEYS.settings));
+
+        if (!forceFull && hasLocalCache && remoteUpdatedAt && remoteUpdatedAt === localUpdatedAt) {
+          setAdminDbBadge(true);
+          return;
+        }
+
+        const fullRows = await supabaseGet('site_settings?id=eq.1&select=data,updated_at');
+        if (!Array.isArray(fullRows) || fullRows.length === 0) return;
+
+        const row = fullRows[0];
+        const remoteData = (row.data && typeof row.data === 'object') ? row.data : {};
+        siteSettings = { ...DEFAULT_CONFIG, ...remoteData };
+        saveSettingsLocal(siteSettings, row.updated_at || remoteUpdatedAt);
+
+        await Promise.all([loadCustomBgAsset(), loadSignatureAsset()]);
+        applyFooterLogo();
+        updateUserAccessUI();
+        setAdminDbBadge(true);
+
+        if (isAdminViewOpen) {
+          renderAdminKPIs();
+          populateSettingsForms();
+          renderThemeGrid();
+          scheduleAdminLivePreview();
+        }
+      } catch (e) {
+        if (isAdminViewOpen) setAdminDbBadge(false);
+      } finally {
+        isSyncingSettings = false;
+      }
+    }
+
+    async function saveSettingsToServer(newSettings, successMsg = 'تنظیمات با موفقیت در سرور ذخیره شد.') {
+      if (!adminSessionPassword) {
+        showToast('نشست مدیریت معتبر نیست. لطفاً مجدداً وارد شوید.', 'error');
+        return false;
+      }
+      try {
+        await supabaseRpc('admin_save_settings', {
+          p_pass: adminSessionPassword,
+          p_data: newSettings
+        });
+        siteSettings = { ...DEFAULT_CONFIG, ...newSettings };
+        const nowIso = new Date().toISOString();
+        saveSettingsLocal(siteSettings, nowIso);
+        setAdminDbBadge(true);
+        syncPublicHeader();
+        updateUserAccessUI();
+        if (isAdminViewOpen) renderAdminKPIs();
+        if (successMsg) showToast(successMsg, 'success');
+        return true;
+      } catch (e) {
+        setAdminDbBadge(false);
+        showToast('خطا در ذخیره تنظیمات روی سرور مرکزی. لطفاً اتصال اینترنت را بررسی کنید.', 'error');
+        return false;
+      }
     }
 
     /* =====================================================================
@@ -2648,10 +2799,9 @@
       grid.querySelectorAll('.theme-card').forEach(card => {
         card.addEventListener('click', () => {
           draftCertTheme = card.dataset.themeId;
-          // اگر کاربر روی یک طرح آماده کلیک کند، در صورت وجود تصویر سفارشی آن را موقتاً غیرفعال نمی‌کنیم مگر بخواهد، اما بهتر است برای انتخاب مستقیم طرح آماده، با کلیک روی طرح آماده، همان طرح فعال شود
           if (customBgImageObj) {
-            try { localStorage.removeItem(STORAGE_KEYS.customBg); } catch (e) {}
             customBgImageObj = null;
+            siteSettings.customBgData = null;
             document.getElementById('customBgUpload').value = '';
             updateCustomBgUIState(null);
           }
@@ -2831,7 +2981,6 @@
         targetCtx.fillStyle = g;
         targetCtx.fillRect(0, 0, W, H);
 
-        // قاب زمردی و طلایی
         targetCtx.strokeStyle = '#0F4C3A';
         targetCtx.lineWidth = 15;
         targetCtx.strokeRect(38, 38, W - 76, H - 76);
@@ -2844,13 +2993,11 @@
         targetCtx.lineWidth = 1.5;
         targetCtx.strokeRect(70, 70, W - 140, H - 140);
 
-        // مدالیون‌های هندسی چهار گوشه
         drawDiamondMedallion(targetCtx, 98, 98, 22, '#0F4C3A', '#C59B27');
         drawDiamondMedallion(targetCtx, W - 98, 98, 22, '#0F4C3A', '#C59B27');
         drawDiamondMedallion(targetCtx, 98, H - 98, 22, '#0F4C3A', '#C59B27');
         drawDiamondMedallion(targetCtx, W - 98, H - 98, 22, '#0F4C3A', '#C59B27');
 
-        // نوار تزئینی طلایی بالا و پایین وسط
         targetCtx.fillStyle = '#C59B27';
         targetCtx.fillRect(W / 2 - 160, 56, 320, 6);
         targetCtx.fillRect(W / 2 - 160, H - 62, 320, 6);
@@ -2861,7 +3008,6 @@
         targetCtx.fillStyle = '#FFFFFF';
         targetCtx.fillRect(0, 0, W, H);
 
-        // نوارهای هندسی مورب بالا راست و پایین چپ
         targetCtx.save();
         targetCtx.fillStyle = '#1E40AF';
         targetCtx.beginPath();
@@ -2916,7 +3062,6 @@
         targetCtx.fill();
         targetCtx.restore();
 
-        // قاب دوخطه مدرن
         targetCtx.strokeStyle = 'rgba(30, 64, 175, 0.28)';
         targetCtx.lineWidth = 3;
         targetCtx.strokeRect(42, 42, W - 84, H - 84);
@@ -2934,7 +3079,6 @@
         targetCtx.fillStyle = g;
         targetCtx.fillRect(0, 0, W, H);
 
-        // قاب تشریفاتی زرشکی و طلایی
         targetCtx.strokeStyle = '#7F1D2D';
         targetCtx.lineWidth = 16;
         targetCtx.strokeRect(36, 36, W - 72, H - 72);
@@ -2962,7 +3106,6 @@
         targetCtx.fillStyle = g;
         targetCtx.fillRect(0, 0, W, H);
 
-        // قاب فیروزه‌ای و لاجوردی
         targetCtx.strokeStyle = '#0E7490';
         targetCtx.lineWidth = 14;
         targetCtx.strokeRect(38, 38, W - 76, H - 76);
@@ -2975,7 +3118,6 @@
         targetCtx.lineWidth = 2;
         targetCtx.strokeRect(72, 72, W - 144, H - 144);
 
-        // حاشیه لوزی‌شکل ظریف ایرانی در بالا و پایین
         targetCtx.save();
         targetCtx.fillStyle = 'rgba(14, 116, 144, 0.28)';
         for (let x = 110; x <= W - 110; x += 40) {
@@ -3008,11 +3150,9 @@
         targetCtx.fillStyle = '#FFFFFF';
         targetCtx.fillRect(0, 0, W, H);
 
-        // نوار عمودی طلایی در حاشیه سمت راست
         targetCtx.fillStyle = '#C59B27';
         targetCtx.fillRect(W - 62, 48, 16, H - 96);
 
-        // قاب باریک و شیک معماری
         targetCtx.strokeStyle = '#1E293B';
         targetCtx.lineWidth = 4;
         targetCtx.strokeRect(46, 46, W - 92, H - 92);
@@ -3031,7 +3171,6 @@
         targetCtx.fillStyle = g;
         targetCtx.fillRect(0, 0, W, H);
 
-        // ماتریس نقطه‌ای ظریف فناوری در دو گوشه
         targetCtx.save();
         targetCtx.fillStyle = 'rgba(109, 40, 217, 0.14)';
         for (let r = 0; r < 6; r++) {
@@ -3046,7 +3185,6 @@
         }
         targetCtx.restore();
 
-        // قاب گرادیانی نیلی-بنفش
         const bGrad = targetCtx.createLinearGradient(0, 0, W, H);
         bGrad.addColorStop(0, '#312E81');
         bGrad.addColorStop(0.5, '#6D28D9');
@@ -3059,7 +3197,6 @@
         targetCtx.lineWidth = 2;
         targetCtx.strokeRect(62, 62, W - 124, H - 124);
 
-        // خطوط مدار ظریف در گوشه‌ها
         targetCtx.save();
         targetCtx.strokeStyle = '#6D28D9';
         targetCtx.lineWidth = 2.2;
@@ -3080,7 +3217,7 @@
         return;
       }
 
-      // حالت پیش‌فرض: classic-navy (دقیقاً طرح اصلی)
+      // حالت پیش‌فرض: classic-navy
       const bgGrad = targetCtx.createLinearGradient(0, 0, W, H);
       bgGrad.addColorStop(0, '#FFFFFF');
       bgGrad.addColorStop(0.55, '#FCFBF8');
@@ -3138,14 +3275,12 @@
         const dh = ih * scale;
         targetCtx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
       } else {
-        // cover (پوشش کامل کادر بدون کشیدگی)
         const scale = Math.max(W / iw, H / ih);
         const dw = iw * scale;
         const dh = ih * scale;
         targetCtx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
       }
 
-      // لایه خوانایی متن (پوشش ملایم)
       if (overlayOpacity > 0) {
         const alpha = Math.min(0.8, Math.max(0, overlayOpacity / 100));
         targetCtx.fillStyle = isLightText
@@ -3154,7 +3289,6 @@
         targetCtx.fillRect(0, 0, W, H);
       }
 
-      // نمایش قاب و حاشیه اختیاری روی تصویر سفارشی
       if (showFrame) {
         targetCtx.strokeStyle = palette.primary;
         targetCtx.lineWidth = 10;
@@ -3301,7 +3435,6 @@
       const textTone = cfg.customBgTextTone || 'navy';
       const isLightInk = hasCustomBg && textTone === 'light';
 
-      // تعیین پالت رنگ متون بر اساس طرح آماده یا تصویر پس‌زمینه سفارشی
       let palette;
       if (hasCustomBg) {
         if (textTone === 'light') {
@@ -3383,7 +3516,6 @@
       targetCtx.font = '800 46px Vazirmatn, Tahoma, Arial, sans-serif';
       targetCtx.fillText(headerCenterTitle, W / 2, 184);
 
-      // خط تزئینی زیر عنوان
       targetCtx.strokeStyle = palette.accent;
       targetCtx.lineWidth = 2.5;
       targetCtx.beginPath();
@@ -3404,7 +3536,6 @@
       targetCtx.fillText('شماره:  ' + ltrIsolate(letterNumber), leftMetaAnchorX, 166);
       targetCtx.fillText('تاریخ:   ' + ltrIsolate(letterDate), leftMetaAnchorX, 206);
 
-      // خط جداکننده ظریف
       targetCtx.save();
       targetCtx.strokeStyle = palette.accent;
       targetCtx.globalAlpha = 0.45;
@@ -3536,17 +3667,14 @@
     }
 
     /* =====================================================================
-       ارسال فرم و دانلود گواهی کاربران
+       ارسال فرم و دانلود گواهی کاربران (متصل به Supabase)
        ===================================================================== */
     async function handleGenerate(e) {
       if (e) e.preventDefault();
       clearError();
 
-      const access = getPortalAccessState();
-      if (!access.allowed) {
-        updateUserAccessUI();
-        return;
-      }
+      const generateBtn = document.getElementById('generateBtn');
+      const originalBtnText = 'صدور و نمایش گواهی حضور';
 
       const name = fullNameInput.value.trim();
       const nid = toEnglishDigits(nationalIdInput.value);
@@ -3571,32 +3699,57 @@
         return;
       }
 
-      const requiredCode = toEnglishDigits(siteSettings.attendanceCode || '');
-      if (requiredCode && code !== requiredCode) {
-        showError('کد حضور واردشده صحیح نیست. لطفاً کدی که در وبینار اعلام شده را دقیق وارد کنید.');
-        attendCodeInput.focus();
-        return;
+      generateBtn.disabled = true;
+      generateBtn.textContent = 'در حال ثبت اطلاعات و صدور گواهی...';
+
+      try {
+        try {
+          await syncRemoteSettings(false);
+        } catch (syncErr) {}
+
+        const access = getPortalAccessState();
+        if (!access.allowed) {
+          updateUserAccessUI();
+          return;
+        }
+
+        const requiredCode = toEnglishDigits(siteSettings.attendanceCode || '');
+        if (requiredCode && code !== requiredCode) {
+          showError('کد حضور واردشده صحیح نیست. لطفاً کدی که در وبینار اعلام شده را دقیق وارد کنید.');
+          attendCodeInput.focus();
+          return;
+        }
+
+        const nowTs = Date.now();
+        const regRecord = {
+          id: 'reg_' + nowTs + '_' + Math.random().toString(36).slice(2, 7),
+          fullName: name,
+          nationalId: nid,
+          region: region,
+          timestamp: nowTs,
+          persianDateTime: formatPersianDateTime(nowTs),
+          downloadedPng: false,
+          printedPdf: false
+        };
+
+        await supabaseRpc('register_participant', {
+          p_id: regRecord.id,
+          p_full_name: name,
+          p_national_id: nid,
+          p_region: region,
+          p_persian_date_time: regRecord.persianDateTime
+        });
+
+        currentGeneratedRegId = regRecord.id;
+        await drawUserCertificate(name, nid, region);
+        currentCertPreviewed = true;
+        updateUserAccessUI();
+      } catch (err) {
+        showError('خطا در ارتباط با سرور مرکزی. لطفاً اتصال اینترنت خود را بررسی کرده و مجدداً تلاش کنید.');
+      } finally {
+        generateBtn.disabled = false;
+        generateBtn.textContent = originalBtnText;
       }
-
-      const nowTs = Date.now();
-      const regRecord = {
-        id: 'reg_' + nowTs + '_' + Math.random().toString(36).slice(2, 7),
-        fullName: name,
-        nationalId: nid,
-        region: region,
-        timestamp: nowTs,
-        persianDateTime: formatPersianDateTime(nowTs),
-        downloadedPng: false,
-        printedPdf: false
-      };
-
-      currentGeneratedRegId = regRecord.id;
-      participants.unshift(regRecord);
-      saveParticipants(participants);
-
-      await drawUserCertificate(name, nid, region);
-      currentCertPreviewed = true;
-      updateUserAccessUI();
     }
 
     certForm.addEventListener('submit', handleGenerate);
@@ -3617,10 +3770,11 @@
       link.click();
       link.remove();
 
-      const item = participants.find(p => p.id === currentGeneratedRegId);
-      if (item) {
-        item.downloadedPng = true;
-        saveParticipants(participants);
+      if (currentGeneratedRegId) {
+        supabaseRpc('mark_participant_download', {
+          p_id: currentGeneratedRegId,
+          p_type: 'png'
+        }).catch(() => {});
       }
     });
 
@@ -3633,10 +3787,11 @@
       }
 
       printImage.src = certCanvas.toDataURL('image/png');
-      const item = participants.find(p => p.id === currentGeneratedRegId);
-      if (item) {
-        item.printedPdf = true;
-        saveParticipants(participants);
+      if (currentGeneratedRegId) {
+        supabaseRpc('mark_participant_download', {
+          p_id: currentGeneratedRegId,
+          p_type: 'pdf'
+        }).catch(() => {});
       }
       window.print();
     });
@@ -3661,19 +3816,45 @@
       document.getElementById('adminLoginModal').classList.remove('open');
     }
 
+    async function fetchAdminParticipants() {
+      if (!adminSessionPassword) return;
+      const tbody = document.getElementById('participantsTableBody');
+      const mobileList = document.getElementById('participantsMobileList');
+      const loadMoreWrap = document.getElementById('loadMoreWrap');
+
+      tbody.innerHTML = '<tr><td colspan="7" class="empty-row">در حال دریافت لیست شرکت‌کنندگان از سرور مرکزی...</td></tr>';
+      mobileList.innerHTML = '<div class="participant-card" style="text-align:center; color:var(--muted); padding:24px;">در حال دریافت لیست شرکت‌کنندگان از سرور مرکزی...</div>';
+      if (loadMoreWrap) loadMoreWrap.style.display = 'none';
+
+      try {
+        const data = await supabaseRpc('admin_get_participants', {
+          p_pass: adminSessionPassword
+        });
+        participants = Array.isArray(data) ? data : [];
+        visibleLimit = 100;
+        setAdminDbBadge(true);
+        renderAdminKPIs();
+        renderParticipantsList();
+      } catch (e) {
+        setAdminDbBadge(false);
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-row" style="color:var(--danger);">خطا در دریافت لیست از سرور. دکمه به‌روزرسانی لیست را بزنید.</td></tr>';
+        mobileList.innerHTML = '<div class="participant-card" style="text-align:center; color:var(--danger); padding:24px;">خطا در دریافت لیست از سرور. دکمه به‌روزرسانی لیست را بزنید.</div>';
+        showToast('خطا در دریافت لیست شرکت‌کنندگان از سرور.', 'error');
+      }
+    }
+
     function showAdminDashboard() {
       isAdminViewOpen = true;
-      participants = loadParticipants();
       userView.style.display = 'none';
       footerBar.style.display = 'none';
       adminView.style.display = 'block';
       mainContainer.classList.add('admin-mode');
 
-      renderAdminKPIs();
-      renderParticipantsList();
       populateSettingsForms();
       renderThemeGrid();
       scheduleAdminLivePreview();
+      fetchAdminParticipants();
+      syncRemoteSettings(true);
     }
 
     function showUserPortal() {
@@ -3728,6 +3909,8 @@
     function renderParticipantsList() {
       const tbody = document.getElementById('participantsTableBody');
       const mobileList = document.getElementById('participantsMobileList');
+      const loadMoreWrap = document.getElementById('loadMoreWrap');
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
       const query = (document.getElementById('adminSearchInput').value || '').trim().toLowerCase();
       const qEng = toEnglishDigits(query);
 
@@ -3743,10 +3926,13 @@
       if (filtered.length === 0) {
         tbody.innerHTML = '<tr><td colspan="7" class="empty-row">موردی برای نمایش یافت نشد.</td></tr>';
         mobileList.innerHTML = '<div class="participant-card" style="text-align:center; color:var(--muted); padding:24px;">موردی برای نمایش یافت نشد.</div>';
+        if (loadMoreWrap) loadMoreWrap.style.display = 'none';
         return;
       }
 
-      tbody.innerHTML = filtered.map((r, idx) => {
+      const slice = filtered.slice(0, visibleLimit);
+
+      tbody.innerHTML = slice.map((r, idx) => {
         const badges = ['<span class="badge badge-blue">ثبت‌شده</span>'];
         if (r.downloadedPng) badges.push('<span class="badge badge-green">PNG</span>');
         if (r.printedPdf) badges.push('<span class="badge badge-gold">PDF</span>');
@@ -3769,7 +3955,7 @@
         `;
       }).join('');
 
-      mobileList.innerHTML = filtered.map((r, idx) => {
+      mobileList.innerHTML = slice.map((r, idx) => {
         const badges = ['<span class="badge badge-blue">ثبت‌شده</span>'];
         if (r.downloadedPng) badges.push('<span class="badge badge-green">دانلود PNG</span>');
         if (r.printedPdf) badges.push('<span class="badge badge-gold">چاپ PDF</span>');
@@ -3793,6 +3979,16 @@
           </div>
         `;
       }).join('');
+
+      if (loadMoreWrap && loadMoreBtn) {
+        const remaining = filtered.length - slice.length;
+        if (remaining > 0) {
+          loadMoreBtn.textContent = `نمایش ۱۰۰ نفر بیشتر (باقی‌مانده: ${toPersianDigits(remaining)} نفر)`;
+          loadMoreWrap.style.display = 'block';
+        } else {
+          loadMoreWrap.style.display = 'none';
+        }
+      }
     }
 
     window.adminViewCert = async function(id) {
@@ -3809,13 +4005,20 @@
       if (!rec) return;
       openConfirmModal(
         'حذف رکورد شرکت‌کننده',
-        `آیا از حذف اطلاعات «${rec.fullName}» از لیست ثبت‌نام‌کنندگان مطمئن هستید؟`,
-        () => {
-          participants = participants.filter(r => r.id !== id);
-          saveParticipants(participants);
-          renderAdminKPIs();
-          renderParticipantsList();
-          showToast('رکورد با موفقیت حذف شد.', 'success');
+        `آیا از حذف اطلاعات «${rec.fullName}» از دیتابیس مرکزی مطمئن هستید؟`,
+        async () => {
+          try {
+            await supabaseRpc('admin_delete_participant', {
+              p_pass: adminSessionPassword,
+              p_id: id
+            });
+            participants = participants.filter(r => r.id !== id);
+            renderAdminKPIs();
+            renderParticipantsList();
+            showToast('رکورد با موفقیت از دیتابیس حذف شد.', 'success');
+          } catch (e) {
+            showToast('خطا در حذف رکورد از سرور.', 'error');
+          }
         }
       );
     };
@@ -3912,26 +4115,42 @@
     document.getElementById('closeLoginModalBtn').addEventListener('click', closeAdminLoginModal);
     document.getElementById('cancelLoginBtn').addEventListener('click', closeAdminLoginModal);
 
-    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const pass = document.getElementById('adminPasswordInput').value;
       const loginErr = document.getElementById('loginErrorBox');
+      const submitBtn = document.getElementById('adminLoginSubmitBtn');
       loginErr.style.display = 'none';
 
-      if (checkAdminAuth(pass)) {
-        isAdminLoggedIn = true;
-        closeAdminLoginModal();
-        showAdminDashboard();
-        showToast('وارد پنل مدیریت شدید.', 'success');
-      } else {
-        loginErr.textContent = 'رمز عبور واردشده نادرست است.';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'در حال بررسی رمز...';
+
+      try {
+        const ok = await supabaseRpc('admin_login', { p_pass: pass });
+        if (ok === true) {
+          isAdminLoggedIn = true;
+          adminSessionPassword = pass;
+          closeAdminLoginModal();
+          showAdminDashboard();
+          showToast('وارد پنل مدیریت شدید.', 'success');
+        } else {
+          loginErr.textContent = 'رمز عبور واردشده نادرست است.';
+          loginErr.style.display = 'block';
+        }
+      } catch (err) {
+        loginErr.textContent = 'خطا در ارتباط با سرور. لطفاً اتصال اینترنت را بررسی کنید.';
         loginErr.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'ورود به پنل';
       }
     });
 
     document.getElementById('backToUserBtn').addEventListener('click', showUserPortal);
     document.getElementById('adminLogoutBtn').addEventListener('click', () => {
       isAdminLoggedIn = false;
+      adminSessionPassword = null;
+      participants = [];
       showUserPortal();
       showToast('از پنل مدیریت خارج شدید.');
     });
@@ -3949,9 +4168,21 @@
       });
     });
 
-    document.getElementById('adminSearchInput').addEventListener('input', renderParticipantsList);
+    document.getElementById('adminSearchInput').addEventListener('input', () => {
+      visibleLimit = 100;
+      renderParticipantsList();
+    });
 
-    // دانلود فایل اکسل (.xls)
+    document.getElementById('adminRefreshListBtn').addEventListener('click', () => {
+      fetchAdminParticipants();
+    });
+
+    document.getElementById('loadMoreBtn').addEventListener('click', () => {
+      visibleLimit += 100;
+      renderParticipantsList();
+    });
+
+    // دانلود فایل اکسل (.xls) با Blob (مناسب برای ۵۰۰۰+ نفر بدون محدودیت طول URL)
     document.getElementById('adminExportExcelBtn').addEventListener('click', () => {
       if (participants.length === 0) {
         showToast('لیست شرکت‌کنندگان خالی است.', 'error');
@@ -4000,16 +4231,19 @@
         </html>
       `;
 
+      const blob = new Blob([excelDoc], { type: 'application/vnd.ms-excel;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.download = `Participants_Govahi_${new Date().toISOString().slice(0, 10)}.xls`;
-      link.href = 'data:application/vnd.ms-excel;charset=utf-8;base64,' + utf8ToBase64(excelDoc);
+      link.href = url;
       document.body.appendChild(link);
       link.click();
       link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
       showToast('فایل اکسل (.xls) با موفقیت دانلود شد.', 'success');
     });
 
-    // دانلود فایل CSV
+    // دانلود فایل CSV با Blob و UTF-8 BOM
     document.getElementById('adminExportCsvBtn').addEventListener('click', () => {
       if (participants.length === 0) {
         showToast('لیست شرکت‌کنندگان خالی است.', 'error');
@@ -4035,12 +4269,15 @@
         }).join(','))
         .join('\r\n');
 
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.download = `Participants_Govahi_${new Date().toISOString().slice(0, 10)}.csv`;
-      link.href = 'data:text/csv;charset=utf-8;base64,' + utf8ToBase64(csvContent);
+      link.href = url;
       document.body.appendChild(link);
       link.click();
       link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
       showToast('فایل CSV با موفقیت دانلود شد.', 'success');
     });
 
@@ -4051,13 +4288,18 @@
       }
       openConfirmModal(
         'پاک‌سازی کل لیست شرکت‌کنندگان',
-        'آیا مطمئن هستید که می‌خواهید تمام اطلاعات ثبت‌نام‌کنندگان را پاک کنید؟ این عملیات قابل بازگشت نیست.',
-        () => {
-          participants = [];
-          saveParticipants(participants);
-          renderAdminKPIs();
-          renderParticipantsList();
-          showToast('کل لیست پاک‌سازی شد.', 'success');
+        'آیا مطمئن هستید که می‌خواهید تمام اطلاعات ثبت‌نام‌کنندگان را از دیتابیس مرکزی پاک کنید؟ این عملیات قابل بازگشت نیست.',
+        async () => {
+          try {
+            await supabaseRpc('admin_clear_participants', { p_pass: adminSessionPassword });
+            participants = [];
+            visibleLimit = 100;
+            renderAdminKPIs();
+            renderParticipantsList();
+            showToast('کل لیست از دیتابیس مرکزی پاک‌سازی شد.', 'success');
+          } catch (e) {
+            showToast('خطا در پاک‌سازی لیست از سرور.', 'error');
+          }
         }
       );
     });
@@ -4100,7 +4342,7 @@
       }
     });
 
-    document.getElementById('saveTimerSettingsBtn').addEventListener('click', () => {
+    document.getElementById('saveTimerSettingsBtn').addEventListener('click', async () => {
       const isActive = document.getElementById('toggleIsActive').checked;
       const timerEnabled = document.getElementById('toggleTimerEnabled').checked;
       const dtVal = document.getElementById('deadlineDatetimeInput').value;
@@ -4111,7 +4353,7 @@
         return;
       }
 
-      siteSettings = {
+      const nextSettings = {
         ...siteSettings,
         isActive,
         timerEnabled,
@@ -4119,10 +4361,7 @@
         closedMessage: document.getElementById('closedMessageInput').value.trim() || DEFAULT_CONFIG.closedMessage,
         expiredMessage: document.getElementById('expiredMessageInput').value.trim() || DEFAULT_CONFIG.expiredMessage
       };
-      saveSettings(siteSettings);
-      renderAdminKPIs();
-      updateUserAccessUI();
-      showToast('تنظیمات زمان‌بندی و دسترسی با موفقیت ذخیره شد.', 'success');
+      await saveSettingsToServer(nextSettings, 'تنظیمات زمان‌بندی و دسترسی در سرور ذخیره شد.');
     });
 
     // رویدادهای بارگذاری و تنظیم پس‌زمینه سفارشی گواهی
@@ -4142,33 +4381,33 @@
           showToast('خطا در پردازش تصویر پس‌زمینه.', 'error');
           return;
         }
-        try {
-          localStorage.setItem(STORAGE_KEYS.customBg, compressedUrl);
-        } catch (err) {
-          showToast('حجم تصویر برای ذخیره محلی زیاد است؛ لطفاً تصویر کم‌حجم‌تری انتخاب کنید.', 'error');
-          return;
-        }
         customBgImageObj = readyImg;
-        // پیش‌فرض هنگام بارگذاری تصویر سفارشی: قاب اضافه غیرفعال باشد تا طرح آماده شلوغ نشود
         document.getElementById('customBgShowFrameToggle').checked = false;
-        siteSettings = getDraftSettingsFromAdminUI();
-        saveSettings(siteSettings);
-        updateCustomBgUIState(compressedUrl);
-        renderThemeGrid();
-        scheduleAdminLivePreview();
-        showToast('تصویر پس‌زمینه سفارشی با موفقیت بارگذاری و اعمال شد.', 'success');
+        const nextSettings = {
+          ...getDraftSettingsFromAdminUI(),
+          customBgData: compressedUrl
+        };
+        const ok = await saveSettingsToServer(nextSettings, 'تصویر پس‌زمینه سفارشی در سرور ذخیره و برای همه کاربران اعمال شد.');
+        if (ok) {
+          updateCustomBgUIState(compressedUrl);
+          renderThemeGrid();
+          scheduleAdminLivePreview();
+        }
       };
       reader.readAsDataURL(file);
     });
 
-    document.getElementById('clearCustomBgBtn').addEventListener('click', () => {
-      try { localStorage.removeItem(STORAGE_KEYS.customBg); } catch (e) {}
+    document.getElementById('clearCustomBgBtn').addEventListener('click', async () => {
       customBgImageObj = null;
       document.getElementById('customBgUpload').value = '';
+      const nextSettings = {
+        ...getDraftSettingsFromAdminUI(),
+        customBgData: null
+      };
+      await saveSettingsToServer(nextSettings, 'پس‌زمینه سفارشی حذف شد و طرح آماده برای همه کاربران فعال گردید.');
       updateCustomBgUIState(null);
       renderThemeGrid();
       scheduleAdminLivePreview();
-      showToast('پس‌زمینه سفارشی حذف شد و به طرح‌های آماده بازگشت.');
     });
 
     ['customBgFitSelect', 'customBgTextToneSelect', 'customBgShowFrameToggle', 'customBgOverlayInput'].forEach(id => {
@@ -4181,11 +4420,10 @@
       });
     });
 
-    document.getElementById('saveThemeSettingsBtn').addEventListener('click', () => {
-      siteSettings = getDraftSettingsFromAdminUI();
-      saveSettings(siteSettings);
-      scheduleAdminLivePreview();
-      showToast('طرح و ظاهر گواهی با موفقیت ذخیره شد.', 'success');
+    document.getElementById('saveThemeSettingsBtn').addEventListener('click', async () => {
+      const nextSettings = getDraftSettingsFromAdminUI();
+      const ok = await saveSettingsToServer(nextSettings, 'طرح و ظاهر گواهی در سرور ذخیره شد.');
+      if (ok) scheduleAdminLivePreview();
     });
 
     // درج متغیرهای پویا در textarea متن گواهی
@@ -4218,12 +4456,10 @@
       });
     });
 
-    document.getElementById('saveCertTextBtn').addEventListener('click', () => {
-      siteSettings = getDraftSettingsFromAdminUI();
-      saveSettings(siteSettings);
-      syncPublicHeader();
-      scheduleAdminLivePreview();
-      showToast('متن و عناوین گواهی با موفقیت ذخیره شد.', 'success');
+    document.getElementById('saveCertTextBtn').addEventListener('click', async () => {
+      const nextSettings = getDraftSettingsFromAdminUI();
+      const ok = await saveSettingsToServer(nextSettings, 'متن و عناوین گواهی در سرور ذخیره شد.');
+      if (ok) scheduleAdminLivePreview();
     });
 
     document.getElementById('resetCertTextBtn').addEventListener('click', () => {
@@ -4238,19 +4474,16 @@
       showToast('متن پیش‌فرض بارگذاری شد. برای ثبت نهایی دکمه ذخیره را بزنید.');
     });
 
-    document.getElementById('saveFixedDetailsBtn').addEventListener('click', () => {
-      siteSettings = getDraftSettingsFromAdminUI();
-      saveSettings(siteSettings);
-      updateUserAccessUI();
-      scheduleAdminLivePreview();
-      showToast('مشخصات ثابت گواهینامه ذخیره شد.', 'success');
+    document.getElementById('saveFixedDetailsBtn').addEventListener('click', async () => {
+      const nextSettings = getDraftSettingsFromAdminUI();
+      const ok = await saveSettingsToServer(nextSettings, 'مشخصات ثابت گواهینامه در سرور ذخیره شد.');
+      if (ok) scheduleAdminLivePreview();
     });
 
-    document.getElementById('saveSigPositionBtn').addEventListener('click', () => {
-      siteSettings = getDraftSettingsFromAdminUI();
-      saveSettings(siteSettings);
-      scheduleAdminLivePreview();
-      showToast('تنظیمات جایگاه و اندازه امضا ذخیره شد.', 'success');
+    document.getElementById('saveSigPositionBtn').addEventListener('click', async () => {
+      const nextSettings = getDraftSettingsFromAdminUI();
+      const ok = await saveSettingsToServer(nextSettings, 'تنظیمات جایگاه و اندازه امضا در سرور ذخیره شد.');
+      if (ok) scheduleAdminLivePreview();
     });
 
     document.getElementById('sigFileUpload').addEventListener('change', (e) => {
@@ -4260,13 +4493,18 @@
       reader.onload = async () => {
         const img = await loadImageSafe(reader.result);
         if (img) {
-          const proc = processSignatureImage(img);
+          const compressedSig = compressResizedImage(img, 600, true);
+          const readySigImg = await loadImageSafe(compressedSig);
+          const proc = readySigImg ? processSignatureImage(readySigImg) : null;
           if (proc) {
             processedSignatureCanvas = proc;
             processedSignatureLightCanvas = buildLightSignatureCanvas(proc);
-            try { localStorage.setItem(STORAGE_KEYS.customSig, reader.result); } catch (err) {}
+            const nextSettings = {
+              ...getDraftSettingsFromAdminUI(),
+              customSigData: compressedSig
+            };
+            await saveSettingsToServer(nextSettings, 'تصویر امضا بارگذاری، پردازش و در سرور ذخیره شد.');
             scheduleAdminLivePreview();
-            showToast('تصویر امضا بارگذاری و پس‌زمینه آن حذف شد.', 'success');
             return;
           }
         }
@@ -4276,7 +4514,6 @@
     });
 
     document.getElementById('resetSigBtn').addEventListener('click', async () => {
-      try { localStorage.removeItem(STORAGE_KEYS.customSig); } catch (e) {}
       document.getElementById('sigFileUpload').value = '';
       document.getElementById('sigScaleInput').value = 100;
       document.getElementById('sigOffsetXInput').value = 0;
@@ -4284,34 +4521,47 @@
       document.getElementById('sigScaleVal').textContent = '۱۰۰٪';
       document.getElementById('sigOffsetXVal').textContent = '۰';
       document.getElementById('sigOffsetYVal').textContent = '۰';
-      siteSettings = { ...siteSettings, sigScale: 100, sigOffsetX: 0, sigOffsetY: 0 };
-      saveSettings(siteSettings);
+      const nextSettings = {
+        ...getDraftSettingsFromAdminUI(),
+        sigScale: 100,
+        sigOffsetX: 0,
+        sigOffsetY: 0,
+        customSigData: null
+      };
+      await saveSettingsToServer(nextSettings, 'امضا به حالت پیش‌فرض بازگشت.');
       await loadSignatureAsset();
       scheduleAdminLivePreview();
-      showToast('امضا به حالت پیش‌فرض بازگشت.');
     });
 
     document.getElementById('footerLogoUpload').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          localStorage.setItem(STORAGE_KEYS.footerLogo, reader.result);
-          applyFooterLogo();
-          showToast('لوگوی پایین سایت ذخیره شد.', 'success');
-        } catch (err) {
-          showToast('حجم تصویر برای ذخیره محلی زیاد است.', 'error');
+      reader.onload = async () => {
+        const img = await loadImageSafe(reader.result);
+        if (!img) {
+          showToast('خطا در خواندن تصویر لوگو.', 'error');
+          return;
         }
+        const compressedLogo = compressResizedImage(img, 400, true);
+        const nextSettings = {
+          ...getDraftSettingsFromAdminUI(),
+          footerLogoData: compressedLogo
+        };
+        const ok = await saveSettingsToServer(nextSettings, 'لوگوی پایین سایت در سرور ذخیره شد.');
+        if (ok) applyFooterLogo();
       };
       reader.readAsDataURL(file);
     });
 
-    document.getElementById('resetFooterLogoBtn').addEventListener('click', () => {
-      try { localStorage.removeItem(STORAGE_KEYS.footerLogo); } catch (e) {}
+    document.getElementById('resetFooterLogoBtn').addEventListener('click', async () => {
       document.getElementById('footerLogoUpload').value = '';
-      applyFooterLogo();
-      showToast('لوگوی پایین سایت به حالت پیش‌فرض بازگشت.');
+      const nextSettings = {
+        ...getDraftSettingsFromAdminUI(),
+        footerLogoData: null
+      };
+      const ok = await saveSettingsToServer(nextSettings, 'لوگوی پایین سایت به حالت پیش‌فرض بازگشت.');
+      if (ok) applyFooterLogo();
     });
 
     // مودال‌های تایید و مشاهده گواهی مدیر
@@ -4340,29 +4590,11 @@
       link.remove();
     });
 
-    // همگام‌سازی زنده بین تب‌های مرورگر
-    window.addEventListener('storage', async (e) => {
-      if (e.key === STORAGE_KEYS.settings) {
-        siteSettings = loadSettings();
-        updateUserAccessUI();
-        if (isAdminViewOpen) {
-          renderAdminKPIs();
-          scheduleAdminLivePreview();
-        }
+    // همگام‌سازی زنده هنگام بازگشت کاربر به تب مرورگر
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        syncRemoteSettings(false);
       }
-      if (e.key === STORAGE_KEYS.customBg) {
-        await loadCustomBgAsset();
-        if (isAdminViewOpen) {
-          renderThemeGrid();
-          scheduleAdminLivePreview();
-        }
-      }
-      if (e.key === STORAGE_KEYS.participants && isAdminViewOpen) {
-        participants = loadParticipants();
-        renderAdminKPIs();
-        renderParticipantsList();
-      }
-      if (e.key === STORAGE_KEYS.footerLogo) applyFooterLogo();
     });
 
     /* =====================================================================
@@ -4374,11 +4606,21 @@
       renderThemeGrid();
       updateUserAccessUI();
 
+      // دریافت آخرین تنظیمات از دیتابیس مرکزی در شروع
+      await syncRemoteSettings(true);
+
       // به‌روزرسانی تایمر هر ۱ ثانیه
       setInterval(() => {
         updateUserAccessUI();
         if (isAdminViewOpen) renderAdminKPIs();
       }, 1000);
+
+      // بررسی کم‌مصرف تغییرات سرور هر ۶۰ ثانیه
+      setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          syncRemoteSettings(false);
+        }
+      }, 60000);
 
       const params = new URLSearchParams(window.location.search);
       if (params.has('admin') || window.location.hash === '#admin') {
