@@ -60,7 +60,7 @@
     }
 
     /* جلوگیری کامل از بیرون‌زدگی افقی در نمایش عمودی موبایل */
-    main, header, section, footer, div, form, label, input, textarea, button, canvas, img, table {
+    main, header, section, footer, div, form, label, input, select, textarea, button, canvas, img, table {
       min-width: 0;
       max-width: 100%;
     }
@@ -273,6 +273,7 @@
     input[type="password"],
     input[type="number"],
     input[type="datetime-local"],
+    select,
     textarea {
       width: 100%;
       padding: 12px 13px;
@@ -290,7 +291,7 @@
       resize: vertical;
     }
 
-    input:focus, textarea:focus {
+    input:focus, select:focus, textarea:focus {
       border-color: var(--navy);
       background: #FFFFFF;
       box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.12);
@@ -408,7 +409,7 @@
       background: #E2E8F0;
     }
 
-    /* بخش نتیجه و پیش‌نمایش گواهی (بدون نوار بزرگنمایی و تمام‌صفحه) */
+    /* بخش نتیجه و پیش‌نمایش گواهی */
     .result-section {
       display: none;
       text-align: center;
@@ -892,6 +893,166 @@
       line-height: 1.7;
     }
 
+    /* ==================== گرید ۷ طرح آماده و پس‌زمینه سفارشی ==================== */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .theme-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 820px) {
+      .theme-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .theme-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      user-select: none;
+    }
+
+    .theme-card:hover {
+      border-color: #94A3B8;
+      transform: translateY(-1px);
+    }
+
+    .theme-card.active {
+      border-color: var(--gold);
+      background: #FFFDF7;
+      box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.2);
+    }
+
+    .theme-card.active::after {
+      content: "✓";
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .theme-swatch {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px;
+    }
+
+    .theme-swatch .sw-title {
+      width: 55%;
+      height: 5px;
+      border-radius: 3px;
+    }
+
+    .theme-swatch .sw-line {
+      width: 78%;
+      height: 3px;
+      border-radius: 2px;
+      opacity: 0.45;
+    }
+
+    .theme-swatch .sw-line.short {
+      width: 50%;
+    }
+
+    .theme-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    .custom-bg-box {
+      background: #F8FAFC;
+      border: 1.5px dashed #CBD5E1;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .custom-bg-box.has-image {
+      border-style: solid;
+      border-color: rgba(5, 150, 105, 0.45);
+      background: #F0FDF4;
+    }
+
+    .custom-bg-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .custom-bg-thumb-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    #customBgThumb {
+      width: 110px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      display: none;
+    }
+
+    .inline-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .inline-switch-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
     /* سوییچ فعال/غیرفعال */
     .switch {
       position: relative;
@@ -1317,7 +1478,7 @@
           </button>
         </form>
 
-        <!-- پیش‌نمایش و دانلود گواهی (تمیز و بدون ابزار بزرگنمایی/تمام‌صفحه) -->
+        <!-- پیش‌نمایش و دانلود گواهی -->
         <div class="result-section" id="resultSection">
           <div class="success-banner" id="resultSuccessBanner">
             گواهی حضور شما آماده شد! می‌توانید فایل تصویر یا نسخه PDF آن را ذخیره کنید.
@@ -1499,12 +1660,91 @@
         <div class="tab-panel" id="settingsTab">
           <div class="settings-grid">
 
-            <!-- کارت الف (ویژه): ویرایش متن و عناوین داخل گواهی -->
+            <!-- کارت ۱ (جدید و ویژه): قالب، طرح و تصویر پس‌زمینه گواهی + پیش‌نمایش زنده -->
             <div class="setting-card featured">
               <div class="setting-card-header">
                 <div>
+                  <div class="setting-card-title">قالب، طرح و تصویر پس‌زمینه گواهی</div>
+                  <div class="setting-card-desc">یکی از ۷ طرح آماده را انتخاب کنید یا تصویر پس‌زمینه / تم دلخواه خود را بارگذاری نمایید تا تمام متن‌های گواهی روی آن اعمال شود.</div>
+                </div>
+              </div>
+
+              <!-- گرید ۷ طرح آماده -->
+              <label style="display:block; margin-bottom:8px;">انتخاب از ۷ طرح آماده و اختصاصی:</label>
+              <div class="theme-grid" id="themeGrid"></div>
+
+              <!-- بخش بارگذاری تصویر پس‌زمینه / تم دلخواه -->
+              <div class="custom-bg-box" id="customBgBox">
+                <div class="custom-bg-header">
+                  <label for="customBgUpload" style="margin:0;">بارگذاری تم یا عکس پس‌زمینه دلخواه (PNG / JPG / WebP):</label>
+                  <span class="badge badge-green" id="customBgActiveBadge" style="display:none;">تصویر سفارشی فعال است</span>
+                </div>
+
+                <div class="custom-bg-thumb-row">
+                  <input type="file" id="customBgUpload" class="file-input" accept="image/*" />
+                  <img id="customBgThumb" alt="پیش‌نمایش پس‌زمینه سفارشی" />
+                </div>
+
+                <div class="form-grid two-col" style="margin-bottom: 12px;">
+                  <div class="field">
+                    <label for="customBgFitSelect">نحوه قرارگیری تصویر در کادر</label>
+                    <select id="customBgFitSelect">
+                      <option value="cover">پوشش کامل کادر (پیشنهادی)</option>
+                      <option value="stretch">کشیدن به اندازه گواهی</option>
+                      <option value="contain">نمایش کامل بدون برش</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="customBgTextToneSelect">رنگ متن و امضا روی تصویر</label>
+                    <select id="customBgTextToneSelect">
+                      <option value="navy">سرمه‌ای رسمی (پس‌زمینه روشن)</option>
+                      <option value="dark">مشکی خوانا (پس‌زمینه روشن)</option>
+                      <option value="light">سفید (پس‌زمینه تیره)</option>
+                    </select>
+                  </div>
+
+                  <div class="inline-switch-row">
+                    <span class="inline-switch-label">نمایش قاب و حاشیه روی تصویر</span>
+                    <label class="switch">
+                      <input type="checkbox" id="customBgShowFrameToggle" />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="range-field" style="margin-bottom: 0; justify-content: center;">
+                    <div class="range-header">
+                      <span>لایه خوانایی متن (پوشش ملایم)</span>
+                      <span id="customBgOverlayVal">۰٪</span>
+                    </div>
+                    <input type="range" id="customBgOverlayInput" min="0" max="80" value="0" />
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-sm btn-danger" id="clearCustomBgBtn" style="width:100%; display:none;">
+                  حذف پس‌زمینه سفارشی و بازگشت به طرح‌های آماده
+                </button>
+              </div>
+
+              <div style="margin-bottom: 14px;">
+                <button type="button" class="btn btn-navy" id="saveThemeSettingsBtn">ذخیره طرح و ظاهر گواهی</button>
+              </div>
+
+              <!-- پیش‌نمایش زنده گواهی دقیقاً زیر انتخاب طرح و پس‌زمینه -->
+              <div class="field">
+                <label style="margin-bottom: 4px;">پیش‌نمایش زنده گواهی (با مشخصات نمونه: علی رضایی):</label>
+                <div class="preview-wrap" style="margin-bottom: 0;">
+                  <canvas id="adminPreviewCanvas" width="1600" height="1131"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- کارت ۲: ویرایش متن و عناوین داخل گواهی -->
+            <div class="setting-card">
+              <div class="setting-card-header">
+                <div>
                   <div class="setting-card-title">ویرایش متن و عناوین داخل گواهی</div>
-                  <div class="setting-card-desc">تمام عناوین و متن اصلی داخل گواهی را می‌توانید مستقیماً ویرایش کرده و نتیجه را در پیش‌نمایش زنده پایین ببینید.</div>
+                  <div class="setting-card-desc">تمام عناوین و متن اصلی داخل گواهی را ویرایش کرده و نتیجه را بلافاصله در پیش‌نمایش بالا ببینید.</div>
                 </div>
               </div>
 
@@ -1540,7 +1780,7 @@
                   </div>
                   <textarea id="cfgBodyTemplate" rows="5"></textarea>
                   <p class="helper-note">
-                    متغیرهای <strong>{{نام}}</strong>، <strong>{{کد_ملی}}</strong> و <strong>{{منطقه}}</strong> به‌صورت خودکار با فونت سرمه‌ای ضخیم و خط نقطه‌چین طلایی در زیر آن‌ها نمایش داده می‌شوند.
+                    متغیرهای <strong>{{نام}}</strong>، <strong>{{کد_ملی}}</strong> و <strong>{{منطقه}}</strong> به‌صورت خودکار برجسته شده و خط نقطه‌چین در زیر آن‌ها نمایش داده می‌شود.
                   </p>
                 </div>
 
@@ -1556,7 +1796,7 @@
               </div>
             </div>
 
-            <!-- کارت ب: مشخصات ثابت گواهینامه -->
+            <!-- کارت ۳: مشخصات ثابت گواهینامه -->
             <div class="setting-card">
               <div class="setting-card-header">
                 <div>
@@ -1593,11 +1833,11 @@
               </div>
             </div>
 
-            <!-- کارت ج: تنظیم امضا، لوگو و پیش‌نمایش زنده گواهی -->
+            <!-- کارت ۴: تنظیم امضا و لوگوی پایین سایت -->
             <div class="setting-card">
               <div class="setting-card-header">
                 <div>
-                  <div class="setting-card-title">تنظیم امضا، لوگو و پیش‌نمایش زنده گواهی</div>
+                  <div class="setting-card-title">تنظیم امضا و لوگوی پایین سایت</div>
                   <div class="setting-card-desc">پس‌زمینه مشکی یا سفید تصویر امضا به‌صورت خودکار حذف می‌شود و تغییرات بلافاصله در پیش‌نمایش دیده می‌شود.</div>
                 </div>
               </div>
@@ -1647,15 +1887,8 @@
                 </div>
               </div>
 
-              <div style="margin-bottom: 14px;">
+              <div>
                 <button type="button" class="btn btn-outline" id="saveSigPositionBtn">ذخیره تنظیمات امضا</button>
-              </div>
-
-              <div class="field">
-                <label style="margin-bottom: 4px;">پیش‌نمایش زنده گواهی (با مشخصات نمونه: علی رضایی):</label>
-                <div class="preview-wrap" style="margin-bottom: 0;">
-                  <canvas id="adminPreviewCanvas" width="1600" height="1131"></canvas>
-                </div>
               </div>
             </div>
 
@@ -1754,11 +1987,12 @@
       settings: 'govahi_najafabad_siteSettings_v4',
       participants: 'govahi_najafabad_participants_v4',
       footerLogo: 'govahi_najafabad_footerLogo_v4',
-      customSig: 'govahi_najafabad_customSig_v4'
+      customSig: 'govahi_najafabad_customSig_v4',
+      customBg: 'govahi_najafabad_customBg_v4'
     };
 
     const DEFAULT_CONFIG = {
-      apiUrl: '', // اختیاری: برای همگام‌سازی آینده با Google Apps Script
+      apiUrl: '',
       isActive: true,
       timerEnabled: false,
       deadline: null,
@@ -1778,8 +2012,150 @@
       signerTitle: 'معاون مدیر کل و رئیس آموزش و پرورش شهرستان نجف‌آباد',
       sigScale: 100,
       sigOffsetX: 0,
-      sigOffsetY: 0
+      sigOffsetY: 0,
+      // تنظیمات طرح و پس‌زمینه گواهی
+      certTheme: 'classic-navy',
+      customBgFit: 'cover',
+      customBgShowFrame: false,
+      customBgOverlayOpacity: 0,
+      customBgTextTone: 'navy'
     };
+
+    /* =====================================================================
+       تعریف ۷ طرح آماده و اختصاصی گواهی
+       ===================================================================== */
+    const CERT_THEMES = [
+      {
+        id: 'classic-navy',
+        name: 'کلاسیک سرمه‌ای و طلایی',
+        primary: '#1B365D',
+        accent: '#B8860B',
+        subText: '#334155',
+        bodyText: '#1E293B',
+        highlightText: '#1B365D',
+        highlightDash: 'rgba(184, 134, 11, 0.78)',
+        noticeBg: '#FBF7EC',
+        noticeBorder: 'rgba(184, 134, 11, 0.45)',
+        noticeBar: '#B8860B',
+        noticeLabel: '#92400E',
+        noticeBody: '#475569',
+        swatchBg: 'linear-gradient(135deg, #FFFFFF 0%, #F5F1E8 100%)',
+        swatchBorder: '3px solid #1B365D',
+        swatchAccent: '#B8860B'
+      },
+      {
+        id: 'emerald-gold',
+        name: 'زمردی و طلایی رسمی',
+        primary: '#0F4C3A',
+        accent: '#C59B27',
+        subText: '#2D4F45',
+        bodyText: '#1C2E28',
+        highlightText: '#0F4C3A',
+        highlightDash: 'rgba(197, 155, 39, 0.85)',
+        noticeBg: '#F4FAF6',
+        noticeBorder: 'rgba(15, 76, 58, 0.3)',
+        noticeBar: '#0F4C3A',
+        noticeLabel: '#0F4C3A',
+        noticeBody: '#334E46',
+        swatchBg: 'linear-gradient(135deg, #FAFDFB 0%, #E7F3EC 100%)',
+        swatchBorder: '3px solid #0F4C3A',
+        swatchAccent: '#C59B27'
+      },
+      {
+        id: 'modern-azure',
+        name: 'مدرن هندسی آبی',
+        primary: '#1E40AF',
+        accent: '#0284C7',
+        subText: '#334155',
+        bodyText: '#0F172A',
+        highlightText: '#1E40AF',
+        highlightDash: 'rgba(2, 132, 199, 0.75)',
+        noticeBg: '#F0F9FF',
+        noticeBorder: 'rgba(2, 132, 199, 0.35)',
+        noticeBar: '#0284C7',
+        noticeLabel: '#0369A1',
+        noticeBody: '#334155',
+        swatchBg: 'linear-gradient(135deg, #FFFFFF 0%, #E0F2FE 100%)',
+        swatchBorder: '3px solid #1E40AF',
+        swatchAccent: '#38BDF8'
+      },
+      {
+        id: 'royal-crimson',
+        name: 'زرشکی تشریفاتی',
+        primary: '#7F1D2D',
+        accent: '#C89D3C',
+        subText: '#57363B',
+        bodyText: '#2B1B1E',
+        highlightText: '#7F1D2D',
+        highlightDash: 'rgba(200, 157, 60, 0.85)',
+        noticeBg: '#FDF6F0',
+        noticeBorder: 'rgba(127, 29, 45, 0.3)',
+        noticeBar: '#7F1D2D',
+        noticeLabel: '#7F1D2D',
+        noticeBody: '#57363B',
+        swatchBg: 'linear-gradient(135deg, #FFFDF9 0%, #F7EBE3 100%)',
+        swatchBorder: '3px solid #7F1D2D',
+        swatchAccent: '#C89D3C'
+      },
+      {
+        id: 'persian-turquoise',
+        name: 'فیروزه‌ای ایرانی',
+        primary: '#0E7490',
+        accent: '#C59B27',
+        subText: '#1E3A8A',
+        bodyText: '#16303B',
+        highlightText: '#0E7490',
+        highlightDash: 'rgba(197, 155, 39, 0.85)',
+        noticeBg: '#ECFEFF',
+        noticeBorder: 'rgba(14, 116, 144, 0.35)',
+        noticeBar: '#0E7490',
+        noticeLabel: '#155E75',
+        noticeBody: '#334155',
+        swatchBg: 'linear-gradient(135deg, #FAFEFF 0%, #DFF5F8 100%)',
+        swatchBorder: '3px solid #0E7490',
+        swatchAccent: '#1E3A8A'
+      },
+      {
+        id: 'minimal-slate',
+        name: 'مینیمال مدرن',
+        primary: '#1E293B',
+        accent: '#C59B27',
+        subText: '#475569',
+        bodyText: '#1E293B',
+        highlightText: '#0F172A',
+        highlightDash: 'rgba(197, 155, 39, 0.85)',
+        noticeBg: '#F8FAFC',
+        noticeBorder: 'rgba(71, 85, 105, 0.25)',
+        noticeBar: '#C59B27',
+        noticeLabel: '#1E293B',
+        noticeBody: '#475569',
+        swatchBg: 'linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%)',
+        swatchBorder: '3px solid #334155',
+        swatchAccent: '#C59B27'
+      },
+      {
+        id: 'tech-indigo',
+        name: 'نیلی فناوری و هوش مصنوعی',
+        primary: '#312E81',
+        accent: '#6D28D9',
+        subText: '#4338CA',
+        bodyText: '#1E1B4B',
+        highlightText: '#312E81',
+        highlightDash: 'rgba(109, 40, 217, 0.72)',
+        noticeBg: '#F5F3FF',
+        noticeBorder: 'rgba(109, 40, 217, 0.3)',
+        noticeBar: '#6D28D9',
+        noticeLabel: '#4C1D95',
+        noticeBody: '#3730A3',
+        swatchBg: 'linear-gradient(135deg, #FCFCFF 0%, #EDE9FE 100%)',
+        swatchBorder: '3px solid #312E81',
+        swatchAccent: '#6D28D9'
+      }
+    ];
+
+    function getThemeById(id) {
+      return CERT_THEMES.find(t => t.id === id) || CERT_THEMES[0];
+    }
 
     // بررسی رمز مدیریت بدون نمایش یا اشاره به آن در رابط کاربری
     const _K = [68, 112, 108, 117, 75, 75, 59, 52];
@@ -1822,18 +2198,9 @@
     }
 
     /* =====================================================================
-       پردازش هوشمند امضای محمد امین موحد (حذف پس‌زمینه مشکی/سفید + برش خودکار)
+       مدیریت تصویر پس‌زمینه سفارشی گواهی (ذخیره فشرده و مطمئن)
        ===================================================================== */
-    let processedSignatureCanvas = null;
-
-    // SVG پشتیبان برداری دقیق مطابق امضای مورب و حلقه‌ای محمد امین موحد
-    const FALLBACK_SIG_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 280" fill="none">
-        <path d="M476 32 C360 60 175 108 108 146 C56 176 54 224 114 246 C174 268 224 260 250 214 C276 168 304 114 338 72" stroke="#1B365D" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M466 36 C372 68 258 104 152 142" stroke="#1B365D" stroke-width="5.2" stroke-linecap="round"/>
-        <path d="M338 72 C324 96 294 148 256 208" stroke="#1B365D" stroke-width="3.2" stroke-linecap="round"/>
-      </svg>`
-    );
+    let customBgImageObj = null;
 
     function loadImageSafe(src) {
       return new Promise((resolve) => {
@@ -1843,6 +2210,105 @@
         img.onerror = () => resolve(null);
         img.src = src;
       });
+    }
+
+    async function loadCustomBgAsset() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.customBg);
+        if (saved) {
+          const img = await loadImageSafe(saved);
+          if (img) {
+            customBgImageObj = img;
+            updateCustomBgUIState(saved);
+            return;
+          }
+        }
+      } catch (e) {}
+      customBgImageObj = null;
+      updateCustomBgUIState(null);
+    }
+
+    function updateCustomBgUIState(dataUrl) {
+      const box = document.getElementById('customBgBox');
+      const badge = document.getElementById('customBgActiveBadge');
+      const thumb = document.getElementById('customBgThumb');
+      const clearBtn = document.getElementById('clearCustomBgBtn');
+      if (!box) return;
+
+      if (dataUrl) {
+        box.classList.add('has-image');
+        badge.style.display = 'inline-flex';
+        thumb.src = dataUrl;
+        thumb.style.display = 'block';
+        clearBtn.style.display = 'inline-flex';
+      } else {
+        box.classList.remove('has-image');
+        badge.style.display = 'none';
+        thumb.style.display = 'none';
+        thumb.removeAttribute('src');
+        clearBtn.style.display = 'none';
+      }
+    }
+
+    function compressBackgroundImage(img, fileType) {
+      const maxW = 1600;
+      const maxH = 1131;
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+      const scale = Math.min(1, maxW / w, maxH / h);
+      w = Math.max(1, Math.round(w * scale));
+      h = Math.max(1, Math.round(h * scale));
+
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      const octx = off.getContext('2d');
+      octx.drawImage(img, 0, 0, w, h);
+
+      // تشخیص شفافیت در PNG برای حفظ پس‌زمینه شفاف در صورت نیاز
+      if (fileType === 'image/png') {
+        try {
+          const sample = octx.getImageData(0, 0, Math.min(w, 200), Math.min(h, 200)).data;
+          let hasAlpha = false;
+          for (let i = 3; i < sample.length; i += 16) {
+            if (sample[i] < 245) { hasAlpha = true; break; }
+          }
+          if (hasAlpha) {
+            const pngUrl = off.toDataURL('image/png');
+            if (pngUrl.length < 2.2 * 1024 * 1024) return pngUrl;
+          }
+        } catch (e) {}
+      }
+
+      return off.toDataURL('image/jpeg', 0.88);
+    }
+
+    /* =====================================================================
+       پردازش هوشمند امضای محمد امین موحد (حذف پس‌زمینه مشکی/سفید + برش خودکار)
+       ===================================================================== */
+    let processedSignatureCanvas = null;
+    let processedSignatureLightCanvas = null;
+
+    const FALLBACK_SIG_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 280" fill="none">
+        <path d="M476 32 C360 60 175 108 108 146 C56 176 54 224 114 246 C174 268 224 260 250 214 C276 168 304 114 338 72" stroke="#1B365D" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M466 36 C372 68 258 104 152 142" stroke="#1B365D" stroke-width="5.2" stroke-linecap="round"/>
+        <path d="M338 72 C324 96 294 148 256 208" stroke="#1B365D" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>`
+    );
+
+    function buildLightSignatureCanvas(sourceCanvas) {
+      if (!sourceCanvas) return null;
+      const c = document.createElement('canvas');
+      c.width = sourceCanvas.width;
+      c.height = sourceCanvas.height;
+      const g = c.getContext('2d');
+      g.drawImage(sourceCanvas, 0, 0);
+      g.globalCompositeOperation = 'source-in';
+      g.fillStyle = '#F8FAFC';
+      g.fillRect(0, 0, c.width, c.height);
+      g.globalCompositeOperation = 'source-over';
+      return c;
     }
 
     function processSignatureImage(img) {
@@ -1885,7 +2351,6 @@
       const isDarkBg = !isTransparent && avgLum < 40;
       const isLightBg = !isTransparent && avgLum > 200;
 
-      // جوهر سرمه‌ای رسمی (#1B365D)
       const inkR = 27, inkG = 54, inkB = 93;
       let minX = w, minY = h, maxX = -1, maxY = -1;
 
@@ -1896,7 +2361,6 @@
           let outAlpha = a;
 
           if (isDarkBg) {
-            // فایل 1000108041.jpg: خطوط ذغالی/سرمه‌ای روی پس‌زمینه مشکی خالص
             const sum = r + g + b;
             if (sum <= 18) {
               outAlpha = 0;
@@ -1908,7 +2372,6 @@
               data[i + 2] = inkB;
             }
           } else if (isLightBg) {
-            // امضا روی کاغذ سفید
             const lum = 0.299 * r + 0.587 * g + 0.114 * b;
             if (lum >= 225) {
               outAlpha = 0;
@@ -1934,7 +2397,6 @@
       if (maxX <= minX || maxY <= minY) return null;
       octx.putImageData(imgData, 0, 0);
 
-      // برش خودکار حاشیه‌های خالی برای تراز دقیق
       const pad = 6;
       const cropX = Math.max(0, minX - pad);
       const cropY = Math.max(0, minY - pad);
@@ -1949,7 +2411,6 @@
     }
 
     async function loadSignatureAsset() {
-      // ۱. امضای آپلودشده توسط مدیر در localStorage
       try {
         const savedSig = localStorage.getItem(STORAGE_KEYS.customSig);
         if (savedSig) {
@@ -1958,25 +2419,25 @@
             const proc = processSignatureImage(img);
             if (proc) {
               processedSignatureCanvas = proc;
+              processedSignatureLightCanvas = buildLightSignatureCanvas(proc);
               return;
             }
           }
         }
       } catch (e) {}
 
-      // ۲. تلاش برای بارگذاری فایل محلی 1000108041.jpg یا 1000108041_2.jpg
       for (const path of ['./1000108041.jpg', './1000108041_2.jpg']) {
         const img = await loadImageSafe(path);
         if (img) {
           const proc = processSignatureImage(img);
           if (proc) {
             processedSignatureCanvas = proc;
+            processedSignatureLightCanvas = buildLightSignatureCanvas(proc);
             return;
           }
         }
       }
 
-      // ۳. پشتیبان برداری SVG
       const svgImg = await loadImageSafe(FALLBACK_SIG_SVG);
       if (svgImg) {
         const c = document.createElement('canvas');
@@ -1984,6 +2445,7 @@
         c.height = 280;
         c.getContext('2d').drawImage(svgImg, 0, 0, 520, 280);
         processedSignatureCanvas = c;
+        processedSignatureLightCanvas = buildLightSignatureCanvas(c);
       }
     }
 
@@ -1998,6 +2460,7 @@
     let currentCertPreviewed = false;
     let confirmCallback = null;
     let currentModalRecord = null;
+    let draftCertTheme = siteSettings.certTheme || 'classic-navy';
 
     const mainContainer = document.getElementById('mainContainer');
     const userView = document.getElementById('userView');
@@ -2160,6 +2623,45 @@
     }
 
     /* =====================================================================
+       ساخت گرید کارت‌های ۷ طرح آماده در پنل مدیریت
+       ===================================================================== */
+    function renderThemeGrid() {
+      const grid = document.getElementById('themeGrid');
+      if (!grid) return;
+
+      grid.innerHTML = CERT_THEMES.map(t => {
+        const isActive = !customBgImageObj && draftCertTheme === t.id;
+        return `
+          <button type="button" class="theme-card ${isActive ? 'active' : ''}" data-theme-id="${t.id}">
+            <div class="theme-swatch" style="background:${t.swatchBg}; border:${t.swatchBorder};">
+              <div style="position:absolute; inset:4px; border:1px solid ${t.swatchAccent}; border-radius:4px; pointer-events:none; opacity:0.85;"></div>
+              <div class="sw-title" style="background:${t.primary};"></div>
+              <div class="sw-line" style="background:${t.swatchAccent}; width:36%; opacity:0.9;"></div>
+              <div class="sw-line" style="background:${t.bodyText};"></div>
+              <div class="sw-line short" style="background:${t.bodyText};"></div>
+            </div>
+            <span class="theme-name">${t.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.theme-card').forEach(card => {
+        card.addEventListener('click', () => {
+          draftCertTheme = card.dataset.themeId;
+          // اگر کاربر روی یک طرح آماده کلیک کند، در صورت وجود تصویر سفارشی آن را موقتاً غیرفعال نمی‌کنیم مگر بخواهد، اما بهتر است برای انتخاب مستقیم طرح آماده، با کلیک روی طرح آماده، همان طرح فعال شود
+          if (customBgImageObj) {
+            try { localStorage.removeItem(STORAGE_KEYS.customBg); } catch (e) {}
+            customBgImageObj = null;
+            document.getElementById('customBgUpload').value = '';
+            updateCustomBgUIState(null);
+          }
+          renderThemeGrid();
+          scheduleAdminLivePreview();
+        });
+      });
+    }
+
+    /* =====================================================================
        همگام‌سازی سربرگ عمومی و کنترل دسترسی زنده کاربران
        ===================================================================== */
     function syncPublicHeader() {
@@ -2203,7 +2705,6 @@
         userCountdownBanner.style.display = 'none';
 
         if (currentCertPreviewed) {
-          // اگر کاربر روی صفحه نتیجه بود و مهلت تمام شد، دکمه‌های دانلود فوراً غیرفعال و مخفی شوند
           statusBlockedView.style.display = 'none';
           certForm.style.display = 'none';
           resultSection.style.display = 'block';
@@ -2233,7 +2734,6 @@
         return;
       }
 
-      // حالت مجاز
       statusBlockedView.style.display = 'none';
       resultSuccessBanner.style.display = 'block';
       resultExpiredAlert.style.display = 'none';
@@ -2259,14 +2759,14 @@
     }
 
     /* =====================================================================
-       رسم گواهینامه رسمی روی Canvas (1600x1131)
+       موتور رسم پس‌زمینه و قاب ۷ طرح آماده + تصویر سفارشی روی Canvas
        ===================================================================== */
-    function drawCornerOrnament(targetCtx, x, y, flipX, flipY) {
+    function drawCornerOrnament(targetCtx, x, y, flipX, flipY, primaryColor, accentColor) {
       targetCtx.save();
       targetCtx.translate(x, y);
       targetCtx.scale(flipX, flipY);
 
-      targetCtx.strokeStyle = '#B8860B';
+      targetCtx.strokeStyle = accentColor;
       targetCtx.lineWidth = 3;
       targetCtx.beginPath();
       targetCtx.moveTo(0, 62);
@@ -2274,15 +2774,17 @@
       targetCtx.lineTo(62, 0);
       targetCtx.stroke();
 
-      targetCtx.strokeStyle = 'rgba(27, 54, 93, 0.45)';
+      targetCtx.strokeStyle = primaryColor;
+      targetCtx.globalAlpha = 0.45;
       targetCtx.lineWidth = 1.5;
       targetCtx.beginPath();
       targetCtx.moveTo(12, 46);
       targetCtx.lineTo(12, 12);
       targetCtx.lineTo(46, 12);
       targetCtx.stroke();
+      targetCtx.globalAlpha = 1;
 
-      targetCtx.fillStyle = '#B8860B';
+      targetCtx.fillStyle = accentColor;
       targetCtx.beginPath();
       targetCtx.arc(22, 22, 4, 0, Math.PI * 2);
       targetCtx.fill();
@@ -2290,6 +2792,382 @@
       targetCtx.restore();
     }
 
+    function drawDiamondMedallion(targetCtx, cx, cy, size, primaryColor, accentColor) {
+      targetCtx.save();
+      targetCtx.translate(cx, cy);
+      targetCtx.strokeStyle = accentColor;
+      targetCtx.fillStyle = primaryColor;
+      targetCtx.lineWidth = 2.2;
+
+      targetCtx.beginPath();
+      targetCtx.moveTo(0, -size);
+      targetCtx.lineTo(size, 0);
+      targetCtx.lineTo(0, size);
+      targetCtx.lineTo(-size, 0);
+      targetCtx.closePath();
+      targetCtx.globalAlpha = 0.12;
+      targetCtx.fill();
+      targetCtx.globalAlpha = 1;
+      targetCtx.stroke();
+
+      targetCtx.rotate(Math.PI / 4);
+      targetCtx.strokeStyle = primaryColor;
+      targetCtx.lineWidth = 1.5;
+      targetCtx.strokeRect(-size * 0.58, -size * 0.58, size * 1.16, size * 1.16);
+
+      targetCtx.fillStyle = accentColor;
+      targetCtx.beginPath();
+      targetCtx.arc(0, 0, 4, 0, Math.PI * 2);
+      targetCtx.fill();
+      targetCtx.restore();
+    }
+
+    function drawThemeBackgroundAndFrame(targetCtx, W, H, themeId, theme) {
+      if (themeId === 'emerald-gold') {
+        const g = targetCtx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#FAFDFB');
+        g.addColorStop(0.5, '#F4FAF6');
+        g.addColorStop(1, '#E8F3EC');
+        targetCtx.fillStyle = g;
+        targetCtx.fillRect(0, 0, W, H);
+
+        // قاب زمردی و طلایی
+        targetCtx.strokeStyle = '#0F4C3A';
+        targetCtx.lineWidth = 15;
+        targetCtx.strokeRect(38, 38, W - 76, H - 76);
+
+        targetCtx.strokeStyle = '#C59B27';
+        targetCtx.lineWidth = 3.5;
+        targetCtx.strokeRect(58, 58, W - 116, H - 116);
+
+        targetCtx.strokeStyle = 'rgba(15, 76, 58, 0.35)';
+        targetCtx.lineWidth = 1.5;
+        targetCtx.strokeRect(70, 70, W - 140, H - 140);
+
+        // مدالیون‌های هندسی چهار گوشه
+        drawDiamondMedallion(targetCtx, 98, 98, 22, '#0F4C3A', '#C59B27');
+        drawDiamondMedallion(targetCtx, W - 98, 98, 22, '#0F4C3A', '#C59B27');
+        drawDiamondMedallion(targetCtx, 98, H - 98, 22, '#0F4C3A', '#C59B27');
+        drawDiamondMedallion(targetCtx, W - 98, H - 98, 22, '#0F4C3A', '#C59B27');
+
+        // نوار تزئینی طلایی بالا و پایین وسط
+        targetCtx.fillStyle = '#C59B27';
+        targetCtx.fillRect(W / 2 - 160, 56, 320, 6);
+        targetCtx.fillRect(W / 2 - 160, H - 62, 320, 6);
+        return;
+      }
+
+      if (themeId === 'modern-azure') {
+        targetCtx.fillStyle = '#FFFFFF';
+        targetCtx.fillRect(0, 0, W, H);
+
+        // نوارهای هندسی مورب بالا راست و پایین چپ
+        targetCtx.save();
+        targetCtx.fillStyle = '#1E40AF';
+        targetCtx.beginPath();
+        targetCtx.moveTo(W, 0);
+        targetCtx.lineTo(W - 310, 0);
+        targetCtx.lineTo(W, 250);
+        targetCtx.closePath();
+        targetCtx.fill();
+
+        targetCtx.fillStyle = '#0284C7';
+        targetCtx.beginPath();
+        targetCtx.moveTo(W - 310, 0);
+        targetCtx.lineTo(W - 375, 0);
+        targetCtx.lineTo(W, 305);
+        targetCtx.lineTo(W, 250);
+        targetCtx.closePath();
+        targetCtx.fill();
+
+        targetCtx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+        targetCtx.beginPath();
+        targetCtx.moveTo(W - 375, 0);
+        targetCtx.lineTo(W - 440, 0);
+        targetCtx.lineTo(W, 360);
+        targetCtx.lineTo(W, 305);
+        targetCtx.closePath();
+        targetCtx.fill();
+
+        targetCtx.fillStyle = '#1E40AF';
+        targetCtx.beginPath();
+        targetCtx.moveTo(0, H);
+        targetCtx.lineTo(310, H);
+        targetCtx.lineTo(0, H - 250);
+        targetCtx.closePath();
+        targetCtx.fill();
+
+        targetCtx.fillStyle = '#0284C7';
+        targetCtx.beginPath();
+        targetCtx.moveTo(310, H);
+        targetCtx.lineTo(375, H);
+        targetCtx.lineTo(0, H - 305);
+        targetCtx.lineTo(0, H - 250);
+        targetCtx.closePath();
+        targetCtx.fill();
+
+        targetCtx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+        targetCtx.beginPath();
+        targetCtx.moveTo(375, H);
+        targetCtx.lineTo(440, H);
+        targetCtx.lineTo(0, H - 360);
+        targetCtx.lineTo(0, H - 305);
+        targetCtx.closePath();
+        targetCtx.fill();
+        targetCtx.restore();
+
+        // قاب دوخطه مدرن
+        targetCtx.strokeStyle = 'rgba(30, 64, 175, 0.28)';
+        targetCtx.lineWidth = 3;
+        targetCtx.strokeRect(42, 42, W - 84, H - 84);
+        targetCtx.strokeStyle = 'rgba(2, 132, 199, 0.45)';
+        targetCtx.lineWidth = 1.5;
+        targetCtx.strokeRect(56, 56, W - 112, H - 112);
+        return;
+      }
+
+      if (themeId === 'royal-crimson') {
+        const g = targetCtx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#FFFDF9');
+        g.addColorStop(0.55, '#FBF5EE');
+        g.addColorStop(1, '#F5E9DF');
+        targetCtx.fillStyle = g;
+        targetCtx.fillRect(0, 0, W, H);
+
+        // قاب تشریفاتی زرشکی و طلایی
+        targetCtx.strokeStyle = '#7F1D2D';
+        targetCtx.lineWidth = 16;
+        targetCtx.strokeRect(36, 36, W - 72, H - 72);
+
+        targetCtx.strokeStyle = '#C89D3C';
+        targetCtx.lineWidth = 4;
+        targetCtx.strokeRect(58, 58, W - 116, H - 116);
+
+        targetCtx.strokeStyle = '#7F1D2D';
+        targetCtx.lineWidth = 1.5;
+        targetCtx.strokeRect(69, 69, W - 138, H - 138);
+
+        drawCornerOrnament(targetCtx, 84, 84, 1, 1, '#7F1D2D', '#C89D3C');
+        drawCornerOrnament(targetCtx, W - 84, 84, -1, 1, '#7F1D2D', '#C89D3C');
+        drawCornerOrnament(targetCtx, 84, H - 84, 1, -1, '#7F1D2D', '#C89D3C');
+        drawCornerOrnament(targetCtx, W - 84, H - 84, -1, -1, '#7F1D2D', '#C89D3C');
+        return;
+      }
+
+      if (themeId === 'persian-turquoise') {
+        const g = targetCtx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#FAFEFF');
+        g.addColorStop(0.55, '#F0FAFC');
+        g.addColorStop(1, '#E3F4F8');
+        targetCtx.fillStyle = g;
+        targetCtx.fillRect(0, 0, W, H);
+
+        // قاب فیروزه‌ای و لاجوردی
+        targetCtx.strokeStyle = '#0E7490';
+        targetCtx.lineWidth = 14;
+        targetCtx.strokeRect(38, 38, W - 76, H - 76);
+
+        targetCtx.strokeStyle = '#1E3A8A';
+        targetCtx.lineWidth = 2.5;
+        targetCtx.strokeRect(58, 58, W - 116, H - 116);
+
+        targetCtx.strokeStyle = '#C59B27';
+        targetCtx.lineWidth = 2;
+        targetCtx.strokeRect(72, 72, W - 144, H - 144);
+
+        // حاشیه لوزی‌شکل ظریف ایرانی در بالا و پایین
+        targetCtx.save();
+        targetCtx.fillStyle = 'rgba(14, 116, 144, 0.28)';
+        for (let x = 110; x <= W - 110; x += 40) {
+          targetCtx.beginPath();
+          targetCtx.moveTo(x, 60);
+          targetCtx.lineTo(x + 5, 65);
+          targetCtx.lineTo(x, 70);
+          targetCtx.lineTo(x - 5, 65);
+          targetCtx.closePath();
+          targetCtx.fill();
+
+          targetCtx.beginPath();
+          targetCtx.moveTo(x, H - 70);
+          targetCtx.lineTo(x + 5, H - 65);
+          targetCtx.lineTo(x, H - 60);
+          targetCtx.lineTo(x - 5, H - 65);
+          targetCtx.closePath();
+          targetCtx.fill();
+        }
+        targetCtx.restore();
+
+        drawDiamondMedallion(targetCtx, 96, 96, 20, '#0E7490', '#C59B27');
+        drawDiamondMedallion(targetCtx, W - 96, 96, 20, '#0E7490', '#C59B27');
+        drawDiamondMedallion(targetCtx, 96, H - 96, 20, '#0E7490', '#C59B27');
+        drawDiamondMedallion(targetCtx, W - 96, H - 96, 20, '#0E7490', '#C59B27');
+        return;
+      }
+
+      if (themeId === 'minimal-slate') {
+        targetCtx.fillStyle = '#FFFFFF';
+        targetCtx.fillRect(0, 0, W, H);
+
+        // نوار عمودی طلایی در حاشیه سمت راست
+        targetCtx.fillStyle = '#C59B27';
+        targetCtx.fillRect(W - 62, 48, 16, H - 96);
+
+        // قاب باریک و شیک معماری
+        targetCtx.strokeStyle = '#1E293B';
+        targetCtx.lineWidth = 4;
+        targetCtx.strokeRect(46, 46, W - 92, H - 92);
+
+        targetCtx.strokeStyle = '#CBD5E1';
+        targetCtx.lineWidth = 1.5;
+        targetCtx.strokeRect(68, 68, W - 146, H - 136);
+        return;
+      }
+
+      if (themeId === 'tech-indigo') {
+        const g = targetCtx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#FCFCFF');
+        g.addColorStop(0.55, '#F5F4FE');
+        g.addColorStop(1, '#ECEAFD');
+        targetCtx.fillStyle = g;
+        targetCtx.fillRect(0, 0, W, H);
+
+        // ماتریس نقطه‌ای ظریف فناوری در دو گوشه
+        targetCtx.save();
+        targetCtx.fillStyle = 'rgba(109, 40, 217, 0.14)';
+        for (let r = 0; r < 6; r++) {
+          for (let c = 0; c < 8; c++) {
+            targetCtx.beginPath();
+            targetCtx.arc(W - 95 - c * 22, 95 + r * 22, 2.5, 0, Math.PI * 2);
+            targetCtx.fill();
+            targetCtx.beginPath();
+            targetCtx.arc(95 + c * 22, H - 95 - r * 22, 2.5, 0, Math.PI * 2);
+            targetCtx.fill();
+          }
+        }
+        targetCtx.restore();
+
+        // قاب گرادیانی نیلی-بنفش
+        const bGrad = targetCtx.createLinearGradient(0, 0, W, H);
+        bGrad.addColorStop(0, '#312E81');
+        bGrad.addColorStop(0.5, '#6D28D9');
+        bGrad.addColorStop(1, '#0EA5E9');
+        targetCtx.strokeStyle = bGrad;
+        targetCtx.lineWidth = 12;
+        targetCtx.strokeRect(40, 40, W - 80, H - 80);
+
+        targetCtx.strokeStyle = 'rgba(49, 46, 129, 0.32)';
+        targetCtx.lineWidth = 2;
+        targetCtx.strokeRect(62, 62, W - 124, H - 124);
+
+        // خطوط مدار ظریف در گوشه‌ها
+        targetCtx.save();
+        targetCtx.strokeStyle = '#6D28D9';
+        targetCtx.lineWidth = 2.2;
+        targetCtx.beginPath();
+        targetCtx.moveTo(82, 130);
+        targetCtx.lineTo(82, 82);
+        targetCtx.lineTo(150, 82);
+        targetCtx.moveTo(W - 82, H - 130);
+        targetCtx.lineTo(W - 82, H - 82);
+        targetCtx.lineTo(W - 150, H - 82);
+        targetCtx.stroke();
+        targetCtx.fillStyle = '#0EA5E9';
+        targetCtx.beginPath();
+        targetCtx.arc(150, 82, 5, 0, Math.PI * 2);
+        targetCtx.arc(W - 150, H - 82, 5, 0, Math.PI * 2);
+        targetCtx.fill();
+        targetCtx.restore();
+        return;
+      }
+
+      // حالت پیش‌فرض: classic-navy (دقیقاً طرح اصلی)
+      const bgGrad = targetCtx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#FFFFFF');
+      bgGrad.addColorStop(0.55, '#FCFBF8');
+      bgGrad.addColorStop(1, '#F5F1E8');
+      targetCtx.fillStyle = bgGrad;
+      targetCtx.fillRect(0, 0, W, H);
+
+      targetCtx.save();
+      targetCtx.fillStyle = 'rgba(27, 54, 93, 0.03)';
+      targetCtx.beginPath();
+      targetCtx.moveTo(W, 0);
+      targetCtx.lineTo(W - 360, 0);
+      targetCtx.lineTo(W, 360);
+      targetCtx.closePath();
+      targetCtx.fill();
+
+      targetCtx.beginPath();
+      targetCtx.moveTo(0, H);
+      targetCtx.lineTo(360, H);
+      targetCtx.lineTo(0, H - 360);
+      targetCtx.closePath();
+      targetCtx.fill();
+      targetCtx.restore();
+
+      targetCtx.strokeStyle = '#1B365D';
+      targetCtx.lineWidth = 14;
+      targetCtx.strokeRect(40, 40, W - 80, H - 80);
+
+      targetCtx.strokeStyle = '#B8860B';
+      targetCtx.lineWidth = 3;
+      targetCtx.strokeRect(62, 62, W - 124, H - 124);
+
+      targetCtx.strokeStyle = 'rgba(27, 54, 93, 0.28)';
+      targetCtx.lineWidth = 1.5;
+      targetCtx.strokeRect(72, 72, W - 144, H - 144);
+
+      drawCornerOrnament(targetCtx, 86, 86, 1, 1, '#1B365D', '#B8860B');
+      drawCornerOrnament(targetCtx, W - 86, 86, -1, 1, '#1B365D', '#B8860B');
+      drawCornerOrnament(targetCtx, 86, H - 86, 1, -1, '#1B365D', '#B8860B');
+      drawCornerOrnament(targetCtx, W - 86, H - 86, -1, -1, '#1B365D', '#B8860B');
+    }
+
+    function drawCustomBackground(targetCtx, W, H, img, fitMode, overlayOpacity, isLightText, showFrame, palette) {
+      targetCtx.fillStyle = isLightText ? '#0F172A' : '#FFFFFF';
+      targetCtx.fillRect(0, 0, W, H);
+
+      const iw = img.naturalWidth || img.width;
+      const ih = img.naturalHeight || img.height;
+
+      if (fitMode === 'stretch') {
+        targetCtx.drawImage(img, 0, 0, W, H);
+      } else if (fitMode === 'contain') {
+        const scale = Math.min(W / iw, H / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        targetCtx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      } else {
+        // cover (پوشش کامل کادر بدون کشیدگی)
+        const scale = Math.max(W / iw, H / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        targetCtx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      }
+
+      // لایه خوانایی متن (پوشش ملایم)
+      if (overlayOpacity > 0) {
+        const alpha = Math.min(0.8, Math.max(0, overlayOpacity / 100));
+        targetCtx.fillStyle = isLightText
+          ? `rgba(15, 23, 42, ${alpha})`
+          : `rgba(255, 255, 255, ${alpha})`;
+        targetCtx.fillRect(0, 0, W, H);
+      }
+
+      // نمایش قاب و حاشیه اختیاری روی تصویر سفارشی
+      if (showFrame) {
+        targetCtx.strokeStyle = palette.primary;
+        targetCtx.lineWidth = 10;
+        targetCtx.strokeRect(40, 40, W - 80, H - 80);
+        targetCtx.strokeStyle = palette.accent;
+        targetCtx.lineWidth = 2.5;
+        targetCtx.strokeRect(58, 58, W - 116, H - 116);
+      }
+    }
+
+    /* =====================================================================
+       رسم پاراگراف فارسی و گواهینامه کامل روی Canvas (1600x1131)
+       ===================================================================== */
     function layoutRichRtlLines(targetCtx, segments, maxWidth, fontSize) {
       const normalFont = `400 ${fontSize}px Vazirmatn, Tahoma, Arial, sans-serif`;
       const boldFont = `700 ${fontSize + 1}px Vazirmatn, Tahoma, Arial, sans-serif`;
@@ -2339,12 +3217,11 @@
       return { lines, normalFont, boldFont };
     }
 
-    function drawRichRtlParagraph(targetCtx, segments, rightX, startY, maxWidth, maxBottomY) {
+    function drawRichRtlParagraph(targetCtx, segments, rightX, startY, maxWidth, maxBottomY, palette) {
       let fontSize = 28;
       let lineHeight = 60;
       let layout = layoutRichRtlLines(targetCtx, segments, maxWidth, fontSize);
 
-      // تنظیم خودکار اندازه فونت و فاصله خطوط در صورت طولانی بودن متن سفارشی مدیر
       while (fontSize > 19 && startY + layout.lines.length * lineHeight > maxBottomY) {
         fontSize -= 1.5;
         lineHeight = Math.round(fontSize * 2.05);
@@ -2371,12 +3248,12 @@
           targetCtx.font = run.highlight ? layout.boldFont : layout.normalFont;
           const runWidth = targetCtx.measureText(run.text).width;
 
-          targetCtx.fillStyle = run.highlight ? '#1B365D' : '#1E293B';
+          targetCtx.fillStyle = run.highlight ? palette.highlightText : palette.bodyText;
           targetCtx.fillText(run.text, cursorX, y);
 
           if (run.highlight && run.text.trim().length > 0) {
             targetCtx.save();
-            targetCtx.strokeStyle = 'rgba(184, 134, 11, 0.78)';
+            targetCtx.strokeStyle = palette.highlightDash;
             targetCtx.lineWidth = 2;
             targetCtx.setLineDash([4, 4]);
             targetCtx.beginPath();
@@ -2418,68 +3295,96 @@
       const signerName = cfg.signerName || DEFAULT_CONFIG.signerName;
       const signerTitle = cfg.signerTitle || DEFAULT_CONFIG.signerTitle;
 
-      // ۱. پس‌زمینه کرم-سفید رسمی
-      const bgGrad = targetCtx.createLinearGradient(0, 0, W, H);
-      bgGrad.addColorStop(0, '#FFFFFF');
-      bgGrad.addColorStop(0.55, '#FCFBF8');
-      bgGrad.addColorStop(1, '#F5F1E8');
-      targetCtx.fillStyle = bgGrad;
-      targetCtx.fillRect(0, 0, W, H);
+      const hasCustomBg = Boolean(customBgImageObj);
+      const themeId = cfg.certTheme || 'classic-navy';
+      const theme = getThemeById(themeId);
+      const textTone = cfg.customBgTextTone || 'navy';
+      const isLightInk = hasCustomBg && textTone === 'light';
 
-      // مثلث‌های تزئینی بسیار ملایم
-      targetCtx.save();
-      targetCtx.fillStyle = 'rgba(27, 54, 93, 0.03)';
-      targetCtx.beginPath();
-      targetCtx.moveTo(W, 0);
-      targetCtx.lineTo(W - 360, 0);
-      targetCtx.lineTo(W, 360);
-      targetCtx.closePath();
-      targetCtx.fill();
+      // تعیین پالت رنگ متون بر اساس طرح آماده یا تصویر پس‌زمینه سفارشی
+      let palette;
+      if (hasCustomBg) {
+        if (textTone === 'light') {
+          palette = {
+            primary: '#FFFFFF',
+            accent: '#FDE68A',
+            subText: '#E2E8F0',
+            bodyText: '#F8FAFC',
+            highlightText: '#FDE68A',
+            highlightDash: 'rgba(253, 230, 138, 0.85)',
+            noticeBg: 'rgba(15, 23, 42, 0.72)',
+            noticeBorder: 'rgba(253, 230, 138, 0.45)',
+            noticeBar: '#F59E0B',
+            noticeLabel: '#FDE68A',
+            noticeBody: '#F1F5F9'
+          };
+        } else if (textTone === 'dark') {
+          palette = {
+            primary: '#0F172A',
+            accent: '#B8860B',
+            subText: '#1E293B',
+            bodyText: '#0F172A',
+            highlightText: '#000000',
+            highlightDash: 'rgba(184, 134, 11, 0.85)',
+            noticeBg: 'rgba(255, 255, 255, 0.86)',
+            noticeBorder: 'rgba(15, 23, 42, 0.25)',
+            noticeBar: '#0F172A',
+            noticeLabel: '#0F172A',
+            noticeBody: '#1E293B'
+          };
+        } else {
+          palette = {
+            primary: '#1B365D',
+            accent: '#B8860B',
+            subText: '#334155',
+            bodyText: '#1E293B',
+            highlightText: '#1B365D',
+            highlightDash: 'rgba(184, 134, 11, 0.8)',
+            noticeBg: 'rgba(251, 247, 236, 0.9)',
+            noticeBorder: 'rgba(184, 134, 11, 0.45)',
+            noticeBar: '#B8860B',
+            noticeLabel: '#92400E',
+            noticeBody: '#334155'
+          };
+        }
+      } else {
+        palette = theme;
+      }
 
-      targetCtx.beginPath();
-      targetCtx.moveTo(0, H);
-      targetCtx.lineTo(360, H);
-      targetCtx.lineTo(0, H - 360);
-      targetCtx.closePath();
-      targetCtx.fill();
-      targetCtx.restore();
-
-      // ۲. قاب سه‌لایه رسمی
-      targetCtx.strokeStyle = '#1B365D';
-      targetCtx.lineWidth = 14;
-      targetCtx.strokeRect(40, 40, W - 80, H - 80);
-
-      targetCtx.strokeStyle = '#B8860B';
-      targetCtx.lineWidth = 3;
-      targetCtx.strokeRect(62, 62, W - 124, H - 124);
-
-      targetCtx.strokeStyle = 'rgba(27, 54, 93, 0.28)';
-      targetCtx.lineWidth = 1.5;
-      targetCtx.strokeRect(72, 72, W - 144, H - 144);
-
-      drawCornerOrnament(targetCtx, 86, 86, 1, 1);
-      drawCornerOrnament(targetCtx, W - 86, 86, -1, 1);
-      drawCornerOrnament(targetCtx, 86, H - 86, 1, -1);
-      drawCornerOrnament(targetCtx, W - 86, H - 86, -1, -1);
+      // ۱ و ۲. پس‌زمینه و قاب گواهی
+      if (hasCustomBg) {
+        drawCustomBackground(
+          targetCtx, W, H,
+          customBgImageObj,
+          cfg.customBgFit || 'cover',
+          Number(cfg.customBgOverlayOpacity || 0),
+          isLightInk,
+          Boolean(cfg.customBgShowFrame),
+          palette
+        );
+      } else {
+        drawThemeBackgroundAndFrame(targetCtx, W, H, themeId, theme);
+      }
 
       // ۳. سربرگ سه‌بخشی
       targetCtx.direction = 'rtl';
       targetCtx.textBaseline = 'middle';
 
       targetCtx.textAlign = 'right';
-      targetCtx.fillStyle = '#1B365D';
+      targetCtx.fillStyle = palette.primary;
       targetCtx.font = '700 24px Vazirmatn, Tahoma, Arial, sans-serif';
       targetCtx.fillText(headerRightLine1, W - 128, 166);
-      targetCtx.fillStyle = '#334155';
+      targetCtx.fillStyle = palette.subText;
       targetCtx.font = '600 22px Vazirmatn, Tahoma, Arial, sans-serif';
       targetCtx.fillText(headerRightLine2, W - 128, 206);
 
       targetCtx.textAlign = 'center';
-      targetCtx.fillStyle = '#1B365D';
+      targetCtx.fillStyle = palette.primary;
       targetCtx.font = '800 46px Vazirmatn, Tahoma, Arial, sans-serif';
       targetCtx.fillText(headerCenterTitle, W / 2, 184);
 
-      targetCtx.strokeStyle = '#B8860B';
+      // خط تزئینی زیر عنوان
+      targetCtx.strokeStyle = palette.accent;
       targetCtx.lineWidth = 2.5;
       targetCtx.beginPath();
       targetCtx.moveTo(W / 2 - 210, 234);
@@ -2488,28 +3393,27 @@
       targetCtx.lineTo(W / 2 + 210, 234);
       targetCtx.stroke();
 
-      targetCtx.fillStyle = '#B8860B';
+      targetCtx.fillStyle = palette.accent;
       targetCtx.font = '24px Vazirmatn, Tahoma, Arial, sans-serif';
       targetCtx.fillText('✦', W / 2, 235);
 
       targetCtx.textAlign = 'right';
       const leftMetaAnchorX = 468;
-      targetCtx.fillStyle = '#334155';
+      targetCtx.fillStyle = palette.subText;
       targetCtx.font = '600 21px Vazirmatn, Tahoma, Arial, sans-serif';
       targetCtx.fillText('شماره:  ' + ltrIsolate(letterNumber), leftMetaAnchorX, 166);
       targetCtx.fillText('تاریخ:   ' + ltrIsolate(letterDate), leftMetaAnchorX, 206);
 
-      // خط جداکننده طلایی
-      const sepGrad = targetCtx.createLinearGradient(125, 0, W - 125, 0);
-      sepGrad.addColorStop(0, 'rgba(184, 134, 11, 0.08)');
-      sepGrad.addColorStop(0.5, 'rgba(184, 134, 11, 0.55)');
-      sepGrad.addColorStop(1, 'rgba(184, 134, 11, 0.08)');
-      targetCtx.strokeStyle = sepGrad;
+      // خط جداکننده ظریف
+      targetCtx.save();
+      targetCtx.strokeStyle = palette.accent;
+      targetCtx.globalAlpha = 0.45;
       targetCtx.lineWidth = 2;
       targetCtx.beginPath();
       targetCtx.moveTo(125, 278);
       targetCtx.lineTo(W - 125, 278);
       targetCtx.stroke();
+      targetCtx.restore();
 
       // ۴. خط مقدمه و متن اصلی گواهی
       const rightMargin = W - 140;
@@ -2517,14 +3421,13 @@
 
       targetCtx.textAlign = 'right';
       targetCtx.textBaseline = 'alphabetic';
-      targetCtx.fillStyle = '#1B365D';
+      targetCtx.fillStyle = palette.primary;
       targetCtx.font = '700 29px Vazirmatn, Tahoma, Arial, sans-serif';
       targetCtx.fillText(greetingLine, rightMargin, 344);
 
       const persianId = ltrIsolate(toPersianDigits(nationalId));
       const persianDate = ltrIsolate(letterDate);
 
-      // تجزیه متغیرهای {{نام}}، {{کد_ملی}}، {{منطقه}} و {{تاریخ}}
       const bodySegments = [];
       const parts = bodyTemplate.split(/(\{\{نام\}\}|\{\{کد_ملی\}\}|\{\{منطقه\}\}|\{\{تاریخ\}\})/g);
       for (const part of parts) {
@@ -2542,7 +3445,7 @@
         }
       }
 
-      const afterBodyY = drawRichRtlParagraph(targetCtx, bodySegments, rightMargin, 410, bodyMaxWidth, 745);
+      const afterBodyY = drawRichRtlParagraph(targetCtx, bodySegments, rightMargin, 410, bodyMaxWidth, 745, palette);
 
       // ۵. کادر «توجه» پایین متن اصلی
       const noticeY = Math.min(Math.max(afterBodyY + 14, 720), 760);
@@ -2551,8 +3454,8 @@
       const noticeW = W - 280;
 
       targetCtx.save();
-      targetCtx.fillStyle = '#FBF7EC';
-      targetCtx.strokeStyle = 'rgba(184, 134, 11, 0.45)';
+      targetCtx.fillStyle = palette.noticeBg;
+      targetCtx.strokeStyle = palette.noticeBorder;
       targetCtx.lineWidth = 1.5;
       const r = 10;
       targetCtx.beginPath();
@@ -2569,7 +3472,7 @@
       targetCtx.fill();
       targetCtx.stroke();
 
-      targetCtx.fillStyle = '#B8860B';
+      targetCtx.fillStyle = palette.noticeBar;
       targetCtx.fillRect(noticeX + noticeW - 7, noticeY, 7, noticeH);
 
       targetCtx.direction = 'rtl';
@@ -2587,14 +3490,14 @@
         nSize -= 0.5;
       }
 
-      targetCtx.fillStyle = '#92400E';
+      targetCtx.fillStyle = palette.noticeLabel;
       targetCtx.font = `700 ${nSize}px Vazirmatn, Tahoma, Arial, sans-serif`;
       const labelW = targetCtx.measureText(labelTxt).width;
       const textStartX = noticeX + noticeW - 24;
       const textCenterY = noticeY + noticeH / 2 + 1;
       targetCtx.fillText(labelTxt, textStartX, textCenterY);
 
-      targetCtx.fillStyle = '#475569';
+      targetCtx.fillStyle = palette.noticeBody;
       targetCtx.font = `500 ${nSize}px Vazirmatn, Tahoma, Arial, sans-serif`;
       targetCtx.fillText(noticeText, textStartX - labelW, textCenterY);
       targetCtx.restore();
@@ -2603,25 +3506,26 @@
       const scalePct = Number(cfg.sigScale || 100);
       const offX = Number(cfg.sigOffsetX || 0);
       const offY = Number(cfg.sigOffsetY || 0);
+      const sigSource = isLightInk ? (processedSignatureLightCanvas || processedSignatureCanvas) : processedSignatureCanvas;
 
-      if (processedSignatureCanvas) {
+      if (sigSource) {
         const baseH = 108 * (scalePct / 100);
-        const ratio = processedSignatureCanvas.width / processedSignatureCanvas.height;
+        const ratio = sigSource.width / sigSource.height;
         const drawW = baseH * ratio;
         const drawX = W / 2 - drawW / 2 + offX;
         const drawY = 895 - baseH / 2 + offY;
-        targetCtx.drawImage(processedSignatureCanvas, drawX, drawY, drawW, baseH);
+        targetCtx.drawImage(sigSource, drawX, drawY, drawW, baseH);
       }
 
       targetCtx.direction = 'rtl';
       targetCtx.textAlign = 'center';
       targetCtx.textBaseline = 'middle';
 
-      targetCtx.fillStyle = '#1B365D';
+      targetCtx.fillStyle = palette.primary;
       targetCtx.font = '800 27px Vazirmatn, Tahoma, Arial, sans-serif';
       targetCtx.fillText(signerName, W / 2, 974);
 
-      targetCtx.fillStyle = '#334155';
+      targetCtx.fillStyle = palette.subText;
       targetCtx.font = '600 22px Vazirmatn, Tahoma, Arial, sans-serif';
       targetCtx.fillText(signerTitle, W / 2, 1012);
     }
@@ -2768,6 +3672,7 @@
       renderAdminKPIs();
       renderParticipantsList();
       populateSettingsForms();
+      renderThemeGrid();
       scheduleAdminLivePreview();
     }
 
@@ -2924,7 +3829,16 @@
       document.getElementById('deadlineDatetimeInput').value = siteSettings.deadline ? toDatetimeLocalValue(siteSettings.deadline) : '';
       document.getElementById('shamsiDeadlinePreview').textContent = siteSettings.deadline ? formatPersianDateTime(siteSettings.deadline) : 'تنظیم نشده';
 
-      // تب تنظیمات: کارت الف (متن و عناوین گواهی)
+      // تب تنظیمات: طرح و پس‌زمینه سفارشی
+      draftCertTheme = siteSettings.certTheme || 'classic-navy';
+      document.getElementById('customBgFitSelect').value = siteSettings.customBgFit || 'cover';
+      document.getElementById('customBgTextToneSelect').value = siteSettings.customBgTextTone || 'navy';
+      document.getElementById('customBgShowFrameToggle').checked = Boolean(siteSettings.customBgShowFrame);
+      const ov = Number(siteSettings.customBgOverlayOpacity || 0);
+      document.getElementById('customBgOverlayInput').value = ov;
+      document.getElementById('customBgOverlayVal').textContent = toPersianDigits(ov) + '٪';
+
+      // تب تنظیمات: متن و عناوین گواهی
       document.getElementById('cfgHeaderRight1').value = siteSettings.headerRightLine1 || DEFAULT_CONFIG.headerRightLine1;
       document.getElementById('cfgHeaderRight2').value = siteSettings.headerRightLine2 || DEFAULT_CONFIG.headerRightLine2;
       document.getElementById('cfgHeaderCenter').value = siteSettings.headerCenterTitle || DEFAULT_CONFIG.headerCenterTitle;
@@ -2933,14 +3847,14 @@
       document.getElementById('cfgBodyTemplate').value = siteSettings.bodyTemplate || DEFAULT_CONFIG.bodyTemplate;
       document.getElementById('cfgNoticeText').value = siteSettings.noticeText || DEFAULT_CONFIG.noticeText;
 
-      // تب تنظیمات: کارت ب (مشخصات ثابت)
+      // تب تنظیمات: مشخصات ثابت
       document.getElementById('cfgLetterNumber').value = siteSettings.letterNumber || DEFAULT_CONFIG.letterNumber;
       document.getElementById('cfgLetterDate').value = siteSettings.letterDate || DEFAULT_CONFIG.letterDate;
       document.getElementById('cfgSignerName').value = siteSettings.signerName || DEFAULT_CONFIG.signerName;
       document.getElementById('cfgSignerTitle').value = siteSettings.signerTitle || DEFAULT_CONFIG.signerTitle;
       document.getElementById('attendanceCodeSetting').value = siteSettings.attendanceCode || '';
 
-      // تب تنظیمات: کارت ج (امضا)
+      // تب تنظیمات: امضا
       document.getElementById('sigScaleInput').value = siteSettings.sigScale || 100;
       document.getElementById('sigScaleVal').textContent = toPersianDigits(siteSettings.sigScale || 100) + '٪';
       document.getElementById('sigOffsetXInput').value = siteSettings.sigOffsetX || 0;
@@ -2952,6 +3866,11 @@
     function getDraftSettingsFromAdminUI() {
       return {
         ...siteSettings,
+        certTheme: draftCertTheme || 'classic-navy',
+        customBgFit: document.getElementById('customBgFitSelect').value || 'cover',
+        customBgShowFrame: document.getElementById('customBgShowFrameToggle').checked,
+        customBgOverlayOpacity: Number(document.getElementById('customBgOverlayInput').value || 0),
+        customBgTextTone: document.getElementById('customBgTextToneSelect').value || 'navy',
         headerRightLine1: document.getElementById('cfgHeaderRight1').value.trim() || DEFAULT_CONFIG.headerRightLine1,
         headerRightLine2: document.getElementById('cfgHeaderRight2').value.trim() || DEFAULT_CONFIG.headerRightLine2,
         headerCenterTitle: document.getElementById('cfgHeaderCenter').value.trim() || DEFAULT_CONFIG.headerCenterTitle,
@@ -2976,7 +3895,7 @@
       previewDebounce = setTimeout(() => {
         const draft = getDraftSettingsFromAdminUI();
         drawCertificateOnCanvas(adminPreviewCanvas, adminPreviewCtx, 'علی رضایی', '1234567890', 'نجف‌آباد', draft);
-      }, 90);
+      }, 70);
     }
 
     /* =====================================================================
@@ -3024,6 +3943,7 @@
         btn.classList.add('active');
         document.getElementById(btn.dataset.tab).classList.add('active');
         if (btn.dataset.tab === 'settingsTab') {
+          renderThemeGrid();
           scheduleAdminLivePreview();
         }
       });
@@ -3031,7 +3951,7 @@
 
     document.getElementById('adminSearchInput').addEventListener('input', renderParticipantsList);
 
-    // دانلود فایل اکسل (.xls) با Data URL، راست‌به‌چپ و حفظ صفر ابتدای کد ملی
+    // دانلود فایل اکسل (.xls)
     document.getElementById('adminExportExcelBtn').addEventListener('click', () => {
       if (participants.length === 0) {
         showToast('لیست شرکت‌کنندگان خالی است.', 'error');
@@ -3089,7 +4009,7 @@
       showToast('فایل اکسل (.xls) با موفقیت دانلود شد.', 'success');
     });
 
-    // دانلود فایل CSV با Data URL و UTF-8 BOM
+    // دانلود فایل CSV
     document.getElementById('adminExportCsvBtn').addEventListener('click', () => {
       if (participants.length === 0) {
         showToast('لیست شرکت‌کنندگان خالی است.', 'error');
@@ -3205,7 +4125,70 @@
       showToast('تنظیمات زمان‌بندی و دسترسی با موفقیت ذخیره شد.', 'success');
     });
 
-    // درج متغیرهای پویا در موقعیت مکان‌نما در textarea متن گواهی
+    // رویدادهای بارگذاری و تنظیم پس‌زمینه سفارشی گواهی
+    document.getElementById('customBgUpload').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const img = await loadImageSafe(reader.result);
+        if (!img) {
+          showToast('خطا در خواندن تصویر انتخاب‌شده.', 'error');
+          return;
+        }
+        const compressedUrl = compressBackgroundImage(img, file.type);
+        const readyImg = await loadImageSafe(compressedUrl);
+        if (!readyImg) {
+          showToast('خطا در پردازش تصویر پس‌زمینه.', 'error');
+          return;
+        }
+        try {
+          localStorage.setItem(STORAGE_KEYS.customBg, compressedUrl);
+        } catch (err) {
+          showToast('حجم تصویر برای ذخیره محلی زیاد است؛ لطفاً تصویر کم‌حجم‌تری انتخاب کنید.', 'error');
+          return;
+        }
+        customBgImageObj = readyImg;
+        // پیش‌فرض هنگام بارگذاری تصویر سفارشی: قاب اضافه غیرفعال باشد تا طرح آماده شلوغ نشود
+        document.getElementById('customBgShowFrameToggle').checked = false;
+        siteSettings = getDraftSettingsFromAdminUI();
+        saveSettings(siteSettings);
+        updateCustomBgUIState(compressedUrl);
+        renderThemeGrid();
+        scheduleAdminLivePreview();
+        showToast('تصویر پس‌زمینه سفارشی با موفقیت بارگذاری و اعمال شد.', 'success');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('clearCustomBgBtn').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEYS.customBg); } catch (e) {}
+      customBgImageObj = null;
+      document.getElementById('customBgUpload').value = '';
+      updateCustomBgUIState(null);
+      renderThemeGrid();
+      scheduleAdminLivePreview();
+      showToast('پس‌زمینه سفارشی حذف شد و به طرح‌های آماده بازگشت.');
+    });
+
+    ['customBgFitSelect', 'customBgTextToneSelect', 'customBgShowFrameToggle', 'customBgOverlayInput'].forEach(id => {
+      const el = document.getElementById(id);
+      const evt = el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input';
+      el.addEventListener(evt, () => {
+        document.getElementById('customBgOverlayVal').textContent =
+          toPersianDigits(document.getElementById('customBgOverlayInput').value) + '٪';
+        scheduleAdminLivePreview();
+      });
+    });
+
+    document.getElementById('saveThemeSettingsBtn').addEventListener('click', () => {
+      siteSettings = getDraftSettingsFromAdminUI();
+      saveSettings(siteSettings);
+      scheduleAdminLivePreview();
+      showToast('طرح و ظاهر گواهی با موفقیت ذخیره شد.', 'success');
+    });
+
+    // درج متغیرهای پویا در textarea متن گواهی
     document.querySelectorAll('.token-chip').forEach(chip => {
       chip.addEventListener('click', () => {
         const ta = document.getElementById('cfgBodyTemplate');
@@ -3280,6 +4263,7 @@
           const proc = processSignatureImage(img);
           if (proc) {
             processedSignatureCanvas = proc;
+            processedSignatureLightCanvas = buildLightSignatureCanvas(proc);
             try { localStorage.setItem(STORAGE_KEYS.customSig, reader.result); } catch (err) {}
             scheduleAdminLivePreview();
             showToast('تصویر امضا بارگذاری و پس‌زمینه آن حذف شد.', 'success');
@@ -3357,11 +4341,21 @@
     });
 
     // همگام‌سازی زنده بین تب‌های مرورگر
-    window.addEventListener('storage', (e) => {
+    window.addEventListener('storage', async (e) => {
       if (e.key === STORAGE_KEYS.settings) {
         siteSettings = loadSettings();
         updateUserAccessUI();
-        if (isAdminViewOpen) renderAdminKPIs();
+        if (isAdminViewOpen) {
+          renderAdminKPIs();
+          scheduleAdminLivePreview();
+        }
+      }
+      if (e.key === STORAGE_KEYS.customBg) {
+        await loadCustomBgAsset();
+        if (isAdminViewOpen) {
+          renderThemeGrid();
+          scheduleAdminLivePreview();
+        }
       }
       if (e.key === STORAGE_KEYS.participants && isAdminViewOpen) {
         participants = loadParticipants();
@@ -3376,7 +4370,8 @@
        ===================================================================== */
     async function initApp() {
       applyFooterLogo();
-      await loadSignatureAsset();
+      await Promise.all([loadSignatureAsset(), loadCustomBgAsset()]);
+      renderThemeGrid();
       updateUserAccessUI();
 
       // به‌روزرسانی تایمر هر ۱ ثانیه
