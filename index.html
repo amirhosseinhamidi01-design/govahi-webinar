@@ -1,0 +1,3413 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>گواهی حضور در وبینار | دبیرخانه بازی و یادگیری شهرستان نجف‌آباد</title>
+  <!-- فونت فارسی وزیرمتن از CDN پایدار -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <style>
+    :root {
+      --navy: #1B365D;
+      --navy-dark: #102440;
+      --navy-soft: #EFF4FA;
+      --gold: #B8860B;
+      --gold-light: #D4AF37;
+      --gold-soft: #FEF9EC;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --success: #059669;
+      --success-soft: #ECFDF5;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+    }
+
+    html {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: linear-gradient(145deg, #EEF2F7 0%, #DFE7F2 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 20px 12px 28px;
+      line-height: 1.6;
+    }
+
+    /* جلوگیری کامل از بیرون‌زدگی افقی در نمایش عمودی موبایل */
+    main, header, section, footer, div, form, label, input, textarea, button, canvas, img, table {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 840px;
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 18px 45px rgba(27, 54, 93, 0.14);
+      overflow: hidden;
+      border: 1px solid rgba(27, 54, 93, 0.1);
+      transition: max-width 0.25s ease;
+    }
+
+    .container.admin-mode {
+      max-width: 980px;
+    }
+
+    /* سربرگ عمومی */
+    .header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #FFFFFF;
+      padding: 26px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.18);
+      color: #FDE68A;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .header p {
+      font-size: 13.5px;
+      color: #CBD5E1;
+      line-height: 1.8;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .content {
+      padding: 24px 20px 26px;
+    }
+
+    /* بنر شمارش معکوس کاربران */
+    .countdown-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid #FECACA;
+      border-right: 4px solid var(--danger);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.08);
+    }
+
+    .countdown-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #991B1B;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .countdown-clock {
+      direction: ltr;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #B91C1C 0%, var(--danger) 100%);
+      padding: 6px 14px;
+      border-radius: 10px;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 10px rgba(220, 38, 38, 0.22);
+      text-align: center;
+    }
+
+    /* کارت مسدودیت (غیرفعال یا اتمام مهلت) */
+    .blocked-card {
+      display: none;
+      text-align: center;
+      padding: 32px 16px;
+      background: #F8FAFC;
+      border: 1.5px dashed var(--border);
+      border-radius: 16px;
+    }
+
+    .blocked-icon {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--danger-soft);
+      border: 2px solid #FECACA;
+      color: var(--danger);
+    }
+
+    .blocked-card.expired .blocked-icon {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+      color: var(--gold);
+    }
+
+    .blocked-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .blocked-msg {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.85;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* بنر هشدار انقضا در صفحه نتیجه */
+    .expired-result-alert {
+      display: none;
+      background: var(--danger-soft);
+      color: #991B1B;
+      border: 1px solid #FECACA;
+      border-right: 4px solid var(--danger);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.75;
+      text-align: right;
+    }
+
+    /* کادر توجه فرم */
+    .info-notice {
+      background: var(--gold-soft);
+      border: 1px solid #F3DFAA;
+      border-right: 4px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
+    .info-notice strong {
+      color: var(--navy);
+    }
+
+    /* گرید فرم */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+      .full-width {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    label .req {
+      color: var(--danger);
+      margin-right: 3px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="datetime-local"],
+    textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      color: var(--text);
+      background: #F8FAFC;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      outline: none;
+    }
+
+    textarea {
+      line-height: 1.85;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--navy);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.12);
+    }
+
+    .ltr-input {
+      direction: ltr;
+      text-align: center;
+      letter-spacing: 0.8px;
+      font-weight: 600;
+    }
+
+    .error-box {
+      display: none;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #FECACA;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      margin-top: 14px;
+      line-height: 1.7;
+    }
+
+    /* دکمه‌ها */
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.2s, opacity 0.2s, background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 8px 13px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn-xs {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy) 0%, #254B82 100%);
+      color: #FFFFFF;
+      margin-top: 18px;
+      box-shadow: 0 8px 20px rgba(27, 54, 93, 0.22);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+    }
+
+    .btn-navy {
+      background: linear-gradient(135deg, var(--navy) 0%, #254B82 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(27, 54, 93, 0.18);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #047857 0%, var(--success) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(5, 150, 105, 0.22);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #FECACA;
+    }
+
+    .btn-danger-solid {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+    }
+
+    .btn-ghost {
+      background: #F1F5F9;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .btn-ghost:hover {
+      background: #E2E8F0;
+    }
+
+    /* بخش نتیجه و پیش‌نمایش گواهی (بدون نوار بزرگنمایی و تمام‌صفحه) */
+    .result-section {
+      display: none;
+      text-align: center;
+    }
+
+    .success-banner {
+      background: var(--success-soft);
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .preview-wrap {
+      background: #F1F5F9;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 8px;
+      margin-bottom: 16px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    #certCanvas, #adminPreviewCanvas, #adminModalCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      background: #FFFFFF;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .action-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .action-grid .full-row {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* فوتر سایت + لوگوی دبیرخانه */
+    .footer-bar {
+      width: 100%;
+      max-width: 840px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .footer-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #siteFooterLogo {
+      max-height: 96px;
+      max-width: 200px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: none;
+    }
+
+    #fallbackFooterEmblem {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(27, 54, 93, 0.12);
+      color: var(--navy);
+      box-shadow: 0 4px 12px rgba(27, 54, 93, 0.06);
+    }
+
+    .footer-meta-row {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .footer-note {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .admin-entry-btn {
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--muted);
+      border: 1px solid rgba(27, 54, 93, 0.15);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .admin-entry-btn:hover {
+      color: var(--navy);
+      border-color: var(--navy);
+      background: #FFFFFF;
+    }
+
+    /* ==================== پنل مدیریت (Admin Dashboard) ==================== */
+    #adminView {
+      display: none;
+    }
+
+    .admin-topbar {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #FFFFFF;
+      padding: 16px 18px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .admin-topbar h2 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .admin-topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .topbar-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .topbar-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .topbar-btn.logout {
+      background: rgba(220, 38, 38, 0.28);
+      border-color: rgba(252, 165, 165, 0.45);
+    }
+
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      background: #F8FAFC;
+    }
+
+    .tab-btn {
+      padding: 9px 6px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .tab-btn.active {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: rgba(184, 134, 11, 0.45);
+      box-shadow: 0 2px 8px rgba(27, 54, 93, 0.08);
+    }
+
+    .admin-body {
+      padding: 18px 16px 22px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* کارت‌های آمار (KPI) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: center;
+    }
+
+    .kpi-title {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .kpi-value.small-text {
+      font-size: 14px;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* نوار ابزار لیست */
+    .table-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .table-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      padding: 10px 13px !important;
+      font-size: 14px !important;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* جدول دسکتاپ */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      background: #FFFFFF;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    thead {
+      background: #F1F5F9;
+    }
+
+    th {
+      text-align: right;
+      padding: 11px 10px;
+      font-weight: 700;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border-soft);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #F1F5F9;
+      color: var(--text);
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background: #F8FAFC;
+    }
+
+    .empty-row {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 12px !important;
+    }
+
+    /* کارت‌های موبایل برای لیست شرکت‌کنندگان */
+    .mobile-cards-list {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .participant-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 13px;
+      box-shadow: 0 2px 8px rgba(27, 54, 93, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .p-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #F1F5F9;
+      padding-bottom: 8px;
+    }
+
+    .p-card-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .p-card-index {
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .p-card-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .p-card-meta strong {
+      color: var(--text);
+    }
+
+    .p-card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .p-card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 639px) {
+      .table-wrap {
+        display: none;
+      }
+      .mobile-cards-list {
+        display: flex;
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-blue {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-green {
+      background: var(--success-soft);
+      color: #047857;
+      border: 1px solid #A7F3D0;
+    }
+
+    .badge-gold {
+      background: var(--gold-soft);
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    /* کارت‌های تنظیمات */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .setting-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .setting-card.featured {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(184, 134, 11, 0.45);
+      box-shadow: 0 6px 20px rgba(27, 54, 93, 0.06);
+    }
+
+    .setting-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .setting-card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .setting-card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.7;
+    }
+
+    /* سوییچ فعال/غیرفعال */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 52px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #CBD5E1;
+      transition: 0.25s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 4px;
+      bottom: 4px;
+      background-color: #FFFFFF;
+      transition: 0.25s;
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--success);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    /* چیپ‌های درج متغیر در متن گواهی */
+    .token-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .token-chip {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border: 1px solid #BFDBFE;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .token-chip:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .helper-note {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-top: 5px;
+    }
+
+    /* دکمه‌های سریع تایمر */
+    .quick-time-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .quick-chip {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-chip:hover {
+      border-color: var(--navy);
+      background: #EFF6FF;
+    }
+
+    .custom-duration-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .custom-duration-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .custom-duration-grid .btn {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+    }
+
+    .shamsi-preview-box {
+      background: var(--gold-soft);
+      border: 1px solid #F3DFAA;
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #475569;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .shamsi-preview-box strong {
+      color: var(--navy);
+    }
+
+    .range-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .range-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .range-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    .upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .file-input {
+      flex: 1 1 180px;
+      font-size: 13px;
+      padding: 8px;
+      background: #FFFFFF;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+
+    .logo-preview-thumb {
+      max-height: 54px;
+      max-width: 120px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      padding: 4px;
+    }
+
+    /* مودال‌ها */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 35, 66, 0.62);
+      backdrop-filter: blur(3px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(27, 54, 93, 0.12);
+    }
+
+    .modal-box.wide {
+      max-width: 820px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .modal-close {
+      background: #F1F5F9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      z-index: 1200;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+      text-align: center;
+      max-width: calc(100vw - 24px);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast.success {
+      background: #065F46;
+    }
+
+    .toast.error {
+      background: #B91C1C;
+    }
+
+    /* بهینه‌سازی دقیق برای نمایش عمودی گوشی موبایل */
+    @media (max-width: 540px) {
+      body {
+        padding: 12px 8px 24px;
+      }
+      .container {
+        border-radius: 16px;
+      }
+      .header {
+        padding: 20px 14px;
+      }
+      .header h1 {
+        font-size: 19px;
+      }
+      .header p {
+        font-size: 12.5px;
+      }
+      .content {
+        padding: 18px 14px 20px;
+      }
+      .countdown-banner {
+        justify-content: center;
+        text-align: center;
+      }
+      .admin-topbar {
+        padding: 14px;
+      }
+      .admin-tabs {
+        padding: 8px 10px;
+      }
+      .tab-btn {
+        font-size: 12px;
+        padding: 8px 4px;
+      }
+      .admin-body {
+        padding: 14px 12px 18px;
+      }
+      .setting-card {
+        padding: 14px 12px;
+      }
+      .modal-box {
+        padding: 16px 14px;
+      }
+    }
+
+    #printImage {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+      body {
+        background: #FFFFFF;
+        padding: 0;
+        margin: 0;
+      }
+      .container, .footer-bar, .modal-backdrop, .toast {
+        display: none !important;
+      }
+      #printImage {
+        display: block !important;
+        width: 100vw;
+        height: 100vh;
+        object-fit: contain;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container" id="mainContainer">
+
+    <!-- ==================== بخش کاربران (عمومی) ==================== -->
+    <div id="userView">
+      <header class="header">
+        <div class="header-badge" id="siteHeaderBadge">دبیرخانه بازی و یادگیری در شهرستان نجف‌آباد</div>
+        <h1 id="siteHeaderTitle">دریافت گواهی حضور در وبینار</h1>
+        <p id="siteHeaderSubtitle">وبینار آموزشی بازی و یادگیری با محوریت طراحی بازی‌های الکترونیکی با هوش مصنوعی و برنامه‌نویسی • ۱۴۰۵/۹/۲۴</p>
+      </header>
+
+      <section class="content">
+        <!-- بنر شمارش معکوس زنده -->
+        <div class="countdown-banner" id="userCountdownBanner">
+          <div class="countdown-label">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>مهلت باقی‌مانده دریافت گواهی:</span>
+          </div>
+          <div class="countdown-clock" id="userCountdownClock">۰۰ : ۰۰ : ۰۰</div>
+        </div>
+
+        <!-- نمای مسدودیت (در صورت غیرفعال بودن سامانه یا اتمام مهلت) -->
+        <div class="blocked-card" id="statusBlockedView">
+          <div class="blocked-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h2 class="blocked-title" id="blockedTitle">سامانه در حال حاضر غیرفعال است</h2>
+          <p class="blocked-msg" id="blockedMsg"></p>
+        </div>
+
+        <!-- فرم ورود اطلاعات شرکت‌کننده -->
+        <form id="certForm" novalidate>
+          <div class="info-notice">
+            <strong>توجه:</strong> لطفاً مشخصات خود را دقیق و با حروف فارسی وارد کنید. در صورت عدم صحت اطلاعات ثبت‌شده توسط شرکت‌کننده، گواهی صادره فاقد اعتبار خواهد بود.
+          </div>
+
+          <div class="form-grid two-col">
+            <div class="field full-width">
+              <label for="fullName">نام و نام خانوادگی<span class="req">*</span></label>
+              <input type="text" id="fullName" placeholder="مثلاً: علی رضایی" autocomplete="name" required />
+            </div>
+
+            <div class="field">
+              <label for="nationalId">کد ملی / کد پرسنلی<span class="req">*</span></label>
+              <input type="text" id="nationalId" class="ltr-input" inputmode="numeric" maxlength="12" placeholder="مثلاً: 1234567890" required />
+            </div>
+
+            <div class="field">
+              <label for="region">منطقه / ناحیه محل خدمت<span class="req">*</span></label>
+              <input type="text" id="region" placeholder="مثلاً: نجف‌آباد" required />
+            </div>
+
+            <div class="field full-width" id="codeFieldWrap" style="display:none;">
+              <label for="attendCode">کد حضور اعلام‌شده در وبینار<span class="req">*</span></label>
+              <input type="text" id="attendCode" class="ltr-input" placeholder="کد حضور را وارد کنید" />
+            </div>
+          </div>
+
+          <div class="error-box" id="errorBox"></div>
+
+          <button type="submit" class="btn btn-primary" id="generateBtn">
+            صدور و نمایش گواهی حضور
+          </button>
+        </form>
+
+        <!-- پیش‌نمایش و دانلود گواهی (تمیز و بدون ابزار بزرگنمایی/تمام‌صفحه) -->
+        <div class="result-section" id="resultSection">
+          <div class="success-banner" id="resultSuccessBanner">
+            گواهی حضور شما آماده شد! می‌توانید فایل تصویر یا نسخه PDF آن را ذخیره کنید.
+          </div>
+
+          <div class="expired-result-alert" id="resultExpiredAlert">
+            مهلت دریافت گواهی به پایان رسیده یا سامانه غیرفعال شده است؛ بنابراین امکان دانلود یا چاپ گواهی دیگر وجود ندارد.
+          </div>
+
+          <div class="preview-wrap">
+            <canvas id="certCanvas" width="1600" height="1131"></canvas>
+          </div>
+
+          <div class="action-grid" id="resultActionsGrid">
+            <button type="button" class="btn btn-success" id="downloadPngBtn">
+              دانلود فایل تصویر (PNG باکیفیت)
+            </button>
+            <button type="button" class="btn btn-outline" id="printPdfBtn">
+              ذخیره PDF / چاپ گواهینامه
+            </button>
+            <button type="button" class="btn btn-ghost full-row" id="resetBtn">
+              ویرایش مشخصات یا صدور گواهی جدید
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== بخش پنل مدیریت (ادمین) ==================== -->
+    <div id="adminView">
+      <div class="admin-topbar">
+        <h2>پنل مدیریت سامانه گواهی</h2>
+        <div class="admin-topbar-actions">
+          <button type="button" class="topbar-btn" id="backToUserBtn">صفحه کاربران</button>
+          <button type="button" class="topbar-btn logout" id="adminLogoutBtn">خروج مدیر</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="tab-btn active" data-tab="participantsTab">لیست شرکت‌کنندگان</button>
+        <button type="button" class="tab-btn" data-tab="timerTab">زمان‌بندی و دسترسی</button>
+        <button type="button" class="tab-btn" data-tab="settingsTab">تنظیمات و ظاهر</button>
+      </div>
+
+      <div class="admin-body">
+        <!-- تب ۱: لیست شرکت‌کنندگان -->
+        <div class="tab-panel active" id="participantsTab">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-title">کل ثبت‌نام‌ها</span>
+              <span class="kpi-value" id="kpiTotal">۰</span>
+              <span class="kpi-sub">نفر ثبت‌شده</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-title">تعداد دانلود شده</span>
+              <span class="kpi-value" id="kpiDownloaded">۰</span>
+              <span class="kpi-sub">PNG یا PDF</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-title">وضعیت سامانه</span>
+              <span class="kpi-value small-text" id="kpiSystemStatus">فعال</span>
+              <span class="kpi-sub" id="kpiTimerSub">تایمر خاموش</span>
+            </div>
+          </div>
+
+          <div class="table-toolbar">
+            <input type="text" class="search-input" id="adminSearchInput" placeholder="جستجو بر اساس نام، کد ملی یا منطقه..." />
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-sm btn-success" id="adminExportExcelBtn">دانلود فایل اکسل (Excel)</button>
+              <button type="button" class="btn btn-sm btn-outline" id="adminExportCsvBtn">دانلود فایل CSV</button>
+              <button type="button" class="btn btn-sm btn-danger" id="adminClearAllBtn">پاک‌سازی لیست</button>
+            </div>
+          </div>
+
+          <!-- جدول دسکتاپ -->
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ردیف</th>
+                  <th>نام و نام خانوادگی</th>
+                  <th>کد ملی / پرسنلی</th>
+                  <th>منطقه / ناحیه</th>
+                  <th>زمان ثبت (شمسی)</th>
+                  <th>وضعیت دانلود</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="participantsTableBody">
+                <tr>
+                  <td colspan="7" class="empty-row">هنوز هیچ شرکت‌کننده‌ای ثبت‌نام نکرده است.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- کارت‌های موبایل عمودی -->
+          <div class="mobile-cards-list" id="participantsMobileList"></div>
+        </div>
+
+        <!-- تب ۲: زمان‌بندی و دسترسی -->
+        <div class="tab-panel" id="timerTab">
+          <div class="settings-grid">
+            <!-- کارت ۱: وضعیت کلی سامانه -->
+            <div class="setting-card">
+              <div class="setting-card-header">
+                <div>
+                  <div class="setting-card-title">وضعیت کلی سامانه (فعال / غیرفعال جداگانه)</div>
+                  <div class="setting-card-desc">به‌صورت مستقل از تایمر، دسترسی کاربران به فرم و دانلود گواهی را باز یا بسته می‌کند.</div>
+                </div>
+                <label class="switch" title="فعال یا غیرفعال کردن کل سامانه">
+                  <input type="checkbox" id="toggleIsActive" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="field">
+                <label for="closedMessageInput">پیام نمایش‌داده‌شده هنگام غیرفعال بودن سامانه</label>
+                <input type="text" id="closedMessageInput" placeholder="سامانه در حال حاضر غیرفعال است..." />
+              </div>
+            </div>
+
+            <!-- کارت ۲: تنظیم تایمر شمارش معکوس -->
+            <div class="setting-card">
+              <div class="setting-card-header">
+                <div>
+                  <div class="setting-card-title">تنظیم تایمر شمارش معکوس (فعال / غیرفعال جداگانه)</div>
+                  <div class="setting-card-desc">پس از اتمام زمان، فرم ثبت‌نام و دکمه‌های دانلود گواهی به‌طور خودکار قفل می‌شوند.</div>
+                </div>
+                <label class="switch" title="فعال یا غیرفعال کردن تایمر">
+                  <input type="checkbox" id="toggleTimerEnabled" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="shamsi-preview-box">
+                <span>زمان باقی‌مانده زنده: <strong id="adminLiveRemaining">تایمر غیرفعال است</strong></span>
+                <span>پایان مهلت: <strong id="shamsiDeadlinePreview">تنظیم نشده</strong></span>
+              </div>
+
+              <div class="field" style="margin-bottom: 8px;">
+                <label>تنظیم سریع مهلت از همین لحظه:</label>
+              </div>
+              <div class="quick-time-row">
+                <button type="button" class="quick-chip" data-mins="15">+۱۵ دقیقه</button>
+                <button type="button" class="quick-chip" data-mins="30">+۳۰ دقیقه</button>
+                <button type="button" class="quick-chip" data-mins="60">+۱ ساعت</button>
+                <button type="button" class="quick-chip" data-mins="120">+۲ ساعت</button>
+                <button type="button" class="quick-chip" data-mins="1440">+۲۴ ساعت</button>
+              </div>
+
+              <div class="custom-duration-grid">
+                <div class="field">
+                  <label for="customHoursInput">ساعت دلخواه</label>
+                  <input type="number" id="customHoursInput" class="ltr-input" min="0" placeholder="0" />
+                </div>
+                <div class="field">
+                  <label for="customMinsInput">دقیقه دلخواه</label>
+                  <input type="number" id="customMinsInput" class="ltr-input" min="0" placeholder="30" />
+                </div>
+                <button type="button" class="btn btn-sm btn-outline" id="applyCustomDurationBtn">شروع از الان</button>
+              </div>
+
+              <div class="field" style="margin-bottom: 12px;">
+                <label for="deadlineDatetimeInput">یا انتخاب تاریخ و ساعت دقیق پایان:</label>
+                <input type="datetime-local" id="deadlineDatetimeInput" class="ltr-input" />
+              </div>
+
+              <div class="field" style="margin-bottom: 14px;">
+                <label for="expiredMessageInput">پیام نمایش‌داده‌شده پس از اتمام مهلت</label>
+                <input type="text" id="expiredMessageInput" />
+              </div>
+
+              <button type="button" class="btn btn-navy" id="saveTimerSettingsBtn">اعمال و ذخیره زمان و وضعیت دسترسی</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- تب ۳: تنظیمات و ظاهر -->
+        <div class="tab-panel" id="settingsTab">
+          <div class="settings-grid">
+
+            <!-- کارت الف (ویژه): ویرایش متن و عناوین داخل گواهی -->
+            <div class="setting-card featured">
+              <div class="setting-card-header">
+                <div>
+                  <div class="setting-card-title">ویرایش متن و عناوین داخل گواهی</div>
+                  <div class="setting-card-desc">تمام عناوین و متن اصلی داخل گواهی را می‌توانید مستقیماً ویرایش کرده و نتیجه را در پیش‌نمایش زنده پایین ببینید.</div>
+                </div>
+              </div>
+
+              <div class="form-grid two-col">
+                <div class="field">
+                  <label for="cfgHeaderRight1">عنوان سطر ۱ بالای راست</label>
+                  <input type="text" id="cfgHeaderRight1" />
+                </div>
+                <div class="field">
+                  <label for="cfgHeaderRight2">عنوان سطر ۲ بالای راست</label>
+                  <input type="text" id="cfgHeaderRight2" />
+                </div>
+                <div class="field">
+                  <label for="cfgHeaderCenter">عنوان اصلی وسط گواهی</label>
+                  <input type="text" id="cfgHeaderCenter" />
+                </div>
+                <div class="field">
+                  <label for="cfgGreetingLine">متن خط مقدمه / سلام</label>
+                  <input type="text" id="cfgGreetingLine" />
+                </div>
+                <div class="field full-width">
+                  <label for="cfgPageSubtitle">زیرعنوان صفحه سایت</label>
+                  <input type="text" id="cfgPageSubtitle" />
+                </div>
+
+                <div class="field full-width">
+                  <label for="cfgBodyTemplate">متن اصلی داخل گواهی</label>
+                  <div class="token-chips-row">
+                    <button type="button" class="token-chip" data-token="{{نام}}">+ {{نام}}</button>
+                    <button type="button" class="token-chip" data-token="{{کد_ملی}}">+ {{کد_ملی}}</button>
+                    <button type="button" class="token-chip" data-token="{{منطقه}}">+ {{منطقه}}</button>
+                    <button type="button" class="token-chip" data-token="{{تاریخ}}">+ {{تاریخ}}</button>
+                  </div>
+                  <textarea id="cfgBodyTemplate" rows="5"></textarea>
+                  <p class="helper-note">
+                    متغیرهای <strong>{{نام}}</strong>، <strong>{{کد_ملی}}</strong> و <strong>{{منطقه}}</strong> به‌صورت خودکار با فونت سرمه‌ای ضخیم و خط نقطه‌چین طلایی در زیر آن‌ها نمایش داده می‌شوند.
+                  </p>
+                </div>
+
+                <div class="field full-width">
+                  <label for="cfgNoticeText">متن کادر «توجه» پایین گواهی</label>
+                  <input type="text" id="cfgNoticeText" />
+                </div>
+              </div>
+
+              <div class="action-grid" style="margin-top: 14px;">
+                <button type="button" class="btn btn-navy" id="saveCertTextBtn">ذخیره متن گواهی</button>
+                <button type="button" class="btn btn-ghost" id="resetCertTextBtn">بازگردانی به متن پیش‌فرض</button>
+              </div>
+            </div>
+
+            <!-- کارت ب: مشخصات ثابت گواهینامه -->
+            <div class="setting-card">
+              <div class="setting-card-header">
+                <div>
+                  <div class="setting-card-title">مشخصات ثابت گواهینامه</div>
+                  <div class="setting-card-desc">شماره نامه، تاریخ، نام و سمت امضاکننده و کد حضور اختیاری وبینار.</div>
+                </div>
+              </div>
+
+              <div class="form-grid two-col">
+                <div class="field">
+                  <label for="cfgLetterNumber">شماره نامه</label>
+                  <input type="text" id="cfgLetterNumber" class="ltr-input" />
+                </div>
+                <div class="field">
+                  <label for="cfgLetterDate">تاریخ</label>
+                  <input type="text" id="cfgLetterDate" class="ltr-input" />
+                </div>
+                <div class="field">
+                  <label for="cfgSignerName">نام امضاکننده</label>
+                  <input type="text" id="cfgSignerName" />
+                </div>
+                <div class="field">
+                  <label for="cfgSignerTitle">سمت امضاکننده</label>
+                  <input type="text" id="cfgSignerTitle" />
+                </div>
+                <div class="field full-width">
+                  <label for="attendanceCodeSetting">کد حضور در وبینار (اختیاری - خالی = بدون کد)</label>
+                  <input type="text" id="attendanceCodeSetting" class="ltr-input" placeholder="مثلاً: 1405" />
+                </div>
+              </div>
+
+              <div style="margin-top: 14px;">
+                <button type="button" class="btn btn-navy" id="saveFixedDetailsBtn">ذخیره مشخصات</button>
+              </div>
+            </div>
+
+            <!-- کارت ج: تنظیم امضا، لوگو و پیش‌نمایش زنده گواهی -->
+            <div class="setting-card">
+              <div class="setting-card-header">
+                <div>
+                  <div class="setting-card-title">تنظیم امضا، لوگو و پیش‌نمایش زنده گواهی</div>
+                  <div class="setting-card-desc">پس‌زمینه مشکی یا سفید تصویر امضا به‌صورت خودکار حذف می‌شود و تغییرات بلافاصله در پیش‌نمایش دیده می‌شود.</div>
+                </div>
+              </div>
+
+              <div class="form-grid two-col" style="margin-bottom: 14px;">
+                <div class="field">
+                  <label for="sigFileUpload">بارگذاری تصویر امضای دلخواه</label>
+                  <div class="upload-row">
+                    <input type="file" id="sigFileUpload" class="file-input" accept="image/*" />
+                    <button type="button" class="btn btn-xs btn-ghost" id="resetSigBtn">بازگردانی امضای پیش‌فرض</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="footerLogoUpload">بارگذاری لوگوی پایین سایت (1000108090.png)</label>
+                  <div class="upload-row">
+                    <input type="file" id="footerLogoUpload" class="file-input" accept="image/*" />
+                    <img id="adminLogoThumb" class="logo-preview-thumb" alt="لوگو" style="display:none;" />
+                    <button type="button" class="btn btn-xs btn-ghost" id="resetFooterLogoBtn">بازگردانی لوگو</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-grid two-col" style="margin-bottom: 12px;">
+                <div class="range-field">
+                  <div class="range-header">
+                    <span>اندازه امضا</span>
+                    <span id="sigScaleVal">۱۰۰٪</span>
+                  </div>
+                  <input type="range" id="sigScaleInput" min="60" max="160" value="100" />
+                </div>
+
+                <div class="range-field">
+                  <div class="range-header">
+                    <span>جابجایی افقی امضا</span>
+                    <span id="sigOffsetXVal">۰</span>
+                  </div>
+                  <input type="range" id="sigOffsetXInput" min="-120" max="120" value="0" />
+                </div>
+
+                <div class="range-field full-width">
+                  <div class="range-header">
+                    <span>جابجایی عمودی امضا</span>
+                    <span id="sigOffsetYVal">۰</span>
+                  </div>
+                  <input type="range" id="sigOffsetYInput" min="-60" max="60" value="0" />
+                </div>
+              </div>
+
+              <div style="margin-bottom: 14px;">
+                <button type="button" class="btn btn-outline" id="saveSigPositionBtn">ذخیره تنظیمات امضا</button>
+              </div>
+
+              <div class="field">
+                <label style="margin-bottom: 4px;">پیش‌نمایش زنده گواهی (با مشخصات نمونه: علی رضایی):</label>
+                <div class="preview-wrap" style="margin-bottom: 0;">
+                  <canvas id="adminPreviewCanvas" width="1600" height="1131"></canvas>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- فوتر عمومی سایت + لوگوی دبیرخانه -->
+  <footer class="footer-bar" id="footerBar">
+    <div class="footer-logo-wrap">
+      <img id="siteFooterLogo" alt="لوگوی دبیرخانه بازی و یادگیری" />
+      <div id="fallbackFooterEmblem">
+        <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="3" y="3" width="42" height="42" rx="11" fill="#1B365D"/>
+          <rect x="6.5" y="6.5" width="35" height="35" rx="8" stroke="#D4AF37" stroke-width="1.6"/>
+          <path d="M14 16C18.5 16 21.5 17.8 24 20.2C26.5 17.8 29.5 16 34 16V31.5C29.8 31.5 26.8 33 24 35C21.2 33 18.2 31.5 14 31.5V16Z" stroke="#FEF9EC" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M24 20.2V34.5" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div style="text-align:right; line-height:1.45;">
+          <div style="font-size:12.5px; font-weight:800; color:#1B365D;">وزارت آموزش و پرورش</div>
+          <div style="font-size:11px; font-weight:600; color:#64748B;">دبیرخانه بازی و یادگیری نجف‌آباد</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-meta-row">
+      <p class="footer-note">دبیرخانه بازی و یادگیری • مدیریت آموزش و پرورش شهرستان نجف‌آباد</p>
+      <button type="button" class="admin-entry-btn" id="openAdminLoginBtn" title="ورود مدیر سامانه">
+        🔒 ورود مدیر سامانه
+      </button>
+    </div>
+  </footer>
+
+  <!-- مودال ورود مدیر -->
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">ورود به پنل مدیریت</span>
+        <button type="button" class="modal-close" id="closeLoginModalBtn">×</button>
+      </div>
+      <form id="adminLoginForm">
+        <div class="field">
+          <label for="adminPasswordInput">رمز عبور مدیریت</label>
+          <input type="password" id="adminPasswordInput" class="ltr-input" autocomplete="current-password" required />
+        </div>
+        <div class="error-box" id="loginErrorBox"></div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-navy">ورود به پنل</button>
+          <button type="button" class="btn btn-ghost" id="cancelLoginBtn">انصراف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال تایید عملیات (جایگزین confirm) -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title" id="confirmModalTitle">تایید عملیات</span>
+        <button type="button" class="modal-close" id="closeConfirmModalBtn">×</button>
+      </div>
+      <p id="confirmModalMessage" style="font-size: 14px; color: #475569; line-height: 1.8;"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger-solid" id="confirmOkBtn">بله، انجام شود</button>
+        <button type="button" class="btn btn-ghost" id="confirmCancelBtn">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال مشاهده گواهی شرکت‌کننده در پنل مدیر -->
+  <div class="modal-backdrop" id="adminCertModal">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <span class="modal-title" id="adminCertModalTitle">مشاهده گواهی</span>
+        <button type="button" class="modal-close" id="closeAdminCertModalBtn">×</button>
+      </div>
+      <div class="preview-wrap" style="margin-bottom: 14px;">
+        <canvas id="adminModalCanvas" width="1600" height="1131"></canvas>
+      </div>
+      <div class="action-grid">
+        <button type="button" class="btn btn-success" id="adminDownloadCertBtn">دانلود PNG این گواهی</button>
+        <button type="button" class="btn btn-ghost" id="adminCloseCertBtn">بستن پنجره</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <img id="printImage" alt="گواهی حضور در وبینار" />
+
+  <script>
+    /* =====================================================================
+       تنظیمات پیش‌فرض سامانه و گواهینامه
+       ===================================================================== */
+    const STORAGE_KEYS = {
+      settings: 'govahi_najafabad_siteSettings_v4',
+      participants: 'govahi_najafabad_participants_v4',
+      footerLogo: 'govahi_najafabad_footerLogo_v4',
+      customSig: 'govahi_najafabad_customSig_v4'
+    };
+
+    const DEFAULT_CONFIG = {
+      apiUrl: '', // اختیاری: برای همگام‌سازی آینده با Google Apps Script
+      isActive: true,
+      timerEnabled: false,
+      deadline: null,
+      closedMessage: 'سامانه در حال حاضر غیرفعال است. لطفاً در زمان اعلام‌شده مجدداً مراجعه فرمایید.',
+      expiredMessage: 'مهلت ثبت‌نام و دریافت گواهی به پایان رسیده است و امکان صدور یا دانلود گواهی وجود ندارد.',
+      attendanceCode: '',
+      headerRightLine1: 'دبیرخانه بازی و یادگیری',
+      headerRightLine2: 'در شهرستان نجف‌آباد',
+      headerCenterTitle: 'گواهی حضور در وبینار',
+      pageSubtitle: 'وبینار آموزشی بازی و یادگیری با محوریت طراحی بازی‌های الکترونیکی با هوش مصنوعی و برنامه‌نویسی • ۱۴۰۵/۹/۲۴',
+      greetingLine: 'با سلام و احترام، بدین‌وسیله گواهی می‌شود:',
+      bodyTemplate: 'جناب آقای / سرکار خانم {{نام}} با کد ملی / کد پرسنلی {{کد_ملی}} شاغل در منطقه / ناحیه {{منطقه}} در وبینار آموزشی بازی و یادگیری با محوریت طراحی بازی‌های الکترونیکی با هوش مصنوعی و برنامه‌نویسی که با همت اداره تکنولوژی، گروه‌های آموزشی و بررسی محتوا و همچنین معاونت آموزش ابتدایی شهرستان نجف‌آباد در تاریخ {{تاریخ}} به مدت یک ساعت و به‌صورت مجازی برگزار گردید، حضور داشته‌اند. امید است همواره در انجام فعالیت‌های آموزشی و تربیتی موفق باشند.',
+      noticeText: 'در صورت عدم صحت اطلاعات ثبت‌شده توسط شرکت‌کننده، این گواهی فاقد هرگونه اعتبار و ارزش قانونی می‌باشد.',
+      letterNumber: '۰۵/۱۷۶۱/۲۰۰/۳۱۴۴۹۴',
+      letterDate: '۱۴۰۵/۹/۲۴',
+      signerName: 'محمد امین موحد',
+      signerTitle: 'معاون مدیر کل و رئیس آموزش و پرورش شهرستان نجف‌آباد',
+      sigScale: 100,
+      sigOffsetX: 0,
+      sigOffsetY: 0
+    };
+
+    // بررسی رمز مدیریت بدون نمایش یا اشاره به آن در رابط کاربری
+    const _K = [68, 112, 108, 117, 75, 75, 59, 52];
+    function checkAdminAuth(val) {
+      return String(val || '') === _K.map(n => String.fromCharCode(n - 3)).join('');
+    }
+
+    /* =====================================================================
+       ذخیره‌سازی ایمن در localStorage
+       ===================================================================== */
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.settings);
+        if (!raw) return { ...DEFAULT_CONFIG };
+        return { ...DEFAULT_CONFIG, ...JSON.parse(raw) };
+      } catch (e) {
+        return { ...DEFAULT_CONFIG };
+      }
+    }
+
+    function saveSettings(obj) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(obj));
+      } catch (e) {}
+    }
+
+    function loadParticipants() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.participants);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveParticipants(list) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.participants, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    /* =====================================================================
+       پردازش هوشمند امضای محمد امین موحد (حذف پس‌زمینه مشکی/سفید + برش خودکار)
+       ===================================================================== */
+    let processedSignatureCanvas = null;
+
+    // SVG پشتیبان برداری دقیق مطابق امضای مورب و حلقه‌ای محمد امین موحد
+    const FALLBACK_SIG_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 280" fill="none">
+        <path d="M476 32 C360 60 175 108 108 146 C56 176 54 224 114 246 C174 268 224 260 250 214 C276 168 304 114 338 72" stroke="#1B365D" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M466 36 C372 68 258 104 152 142" stroke="#1B365D" stroke-width="5.2" stroke-linecap="round"/>
+        <path d="M338 72 C324 96 294 148 256 208" stroke="#1B365D" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>`
+    );
+
+    function loadImageSafe(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    function processSignatureImage(img) {
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+      if (!w || !h) return null;
+
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      const octx = off.getContext('2d');
+      octx.drawImage(img, 0, 0);
+
+      let imgData;
+      try {
+        imgData = octx.getImageData(0, 0, w, h);
+      } catch (e) {
+        return null;
+      }
+
+      const data = imgData.data;
+      const corners = [
+        [2, 2],
+        [Math.max(0, w - 3), 2],
+        [2, Math.max(0, h - 3)],
+        [Math.max(0, w - 3), Math.max(0, h - 3)]
+      ];
+
+      let lumSum = 0;
+      let alphaSum = 0;
+      for (const [cx, cy] of corners) {
+        const idx = (cy * w + cx) * 4;
+        lumSum += 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
+        alphaSum += data[idx + 3];
+      }
+      const avgLum = lumSum / 4;
+      const avgAlpha = alphaSum / 4;
+
+      const isTransparent = avgAlpha < 120;
+      const isDarkBg = !isTransparent && avgLum < 40;
+      const isLightBg = !isTransparent && avgLum > 200;
+
+      // جوهر سرمه‌ای رسمی (#1B365D)
+      const inkR = 27, inkG = 54, inkB = 93;
+      let minX = w, minY = h, maxX = -1, maxY = -1;
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+          let outAlpha = a;
+
+          if (isDarkBg) {
+            // فایل 1000108041.jpg: خطوط ذغالی/سرمه‌ای روی پس‌زمینه مشکی خالص
+            const sum = r + g + b;
+            if (sum <= 18) {
+              outAlpha = 0;
+            } else {
+              const norm = Math.min(1, (sum - 18) / 80);
+              outAlpha = Math.round(Math.pow(norm, 0.7) * 255);
+              data[i] = inkR;
+              data[i + 1] = inkG;
+              data[i + 2] = inkB;
+            }
+          } else if (isLightBg) {
+            // امضا روی کاغذ سفید
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            if (lum >= 225) {
+              outAlpha = 0;
+            } else {
+              const norm = Math.min(1, (225 - lum) / 140);
+              outAlpha = Math.round(Math.pow(norm, 0.85) * 255);
+              data[i] = inkR;
+              data[i + 1] = inkG;
+              data[i + 2] = inkB;
+            }
+          }
+
+          data[i + 3] = outAlpha;
+          if (outAlpha > 18) {
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      if (maxX <= minX || maxY <= minY) return null;
+      octx.putImageData(imgData, 0, 0);
+
+      // برش خودکار حاشیه‌های خالی برای تراز دقیق
+      const pad = 6;
+      const cropX = Math.max(0, minX - pad);
+      const cropY = Math.max(0, minY - pad);
+      const cropW = Math.min(w - cropX, (maxX - minX + 1) + pad * 2);
+      const cropH = Math.min(h - cropY, (maxY - minY + 1) + pad * 2);
+
+      const cropped = document.createElement('canvas');
+      cropped.width = cropW;
+      cropped.height = cropH;
+      cropped.getContext('2d').drawImage(off, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+      return cropped;
+    }
+
+    async function loadSignatureAsset() {
+      // ۱. امضای آپلودشده توسط مدیر در localStorage
+      try {
+        const savedSig = localStorage.getItem(STORAGE_KEYS.customSig);
+        if (savedSig) {
+          const img = await loadImageSafe(savedSig);
+          if (img) {
+            const proc = processSignatureImage(img);
+            if (proc) {
+              processedSignatureCanvas = proc;
+              return;
+            }
+          }
+        }
+      } catch (e) {}
+
+      // ۲. تلاش برای بارگذاری فایل محلی 1000108041.jpg یا 1000108041_2.jpg
+      for (const path of ['./1000108041.jpg', './1000108041_2.jpg']) {
+        const img = await loadImageSafe(path);
+        if (img) {
+          const proc = processSignatureImage(img);
+          if (proc) {
+            processedSignatureCanvas = proc;
+            return;
+          }
+        }
+      }
+
+      // ۳. پشتیبان برداری SVG
+      const svgImg = await loadImageSafe(FALLBACK_SIG_SVG);
+      if (svgImg) {
+        const c = document.createElement('canvas');
+        c.width = 520;
+        c.height = 280;
+        c.getContext('2d').drawImage(svgImg, 0, 0, 520, 280);
+        processedSignatureCanvas = c;
+      }
+    }
+
+    /* =====================================================================
+       وضعیت سراسری و عناصر DOM
+       ===================================================================== */
+    let siteSettings = loadSettings();
+    let participants = loadParticipants();
+    let isAdminLoggedIn = false;
+    let isAdminViewOpen = false;
+    let currentGeneratedRegId = null;
+    let currentCertPreviewed = false;
+    let confirmCallback = null;
+    let currentModalRecord = null;
+
+    const mainContainer = document.getElementById('mainContainer');
+    const userView = document.getElementById('userView');
+    const adminView = document.getElementById('adminView');
+    const footerBar = document.getElementById('footerBar');
+    const siteFooterLogo = document.getElementById('siteFooterLogo');
+    const fallbackFooterEmblem = document.getElementById('fallbackFooterEmblem');
+
+    const certForm = document.getElementById('certForm');
+    const resultSection = document.getElementById('resultSection');
+    const resultSuccessBanner = document.getElementById('resultSuccessBanner');
+    const resultExpiredAlert = document.getElementById('resultExpiredAlert');
+    const downloadPngBtn = document.getElementById('downloadPngBtn');
+    const printPdfBtn = document.getElementById('printPdfBtn');
+    const statusBlockedView = document.getElementById('statusBlockedView');
+    const blockedTitle = document.getElementById('blockedTitle');
+    const blockedMsg = document.getElementById('blockedMsg');
+    const userCountdownBanner = document.getElementById('userCountdownBanner');
+    const userCountdownClock = document.getElementById('userCountdownClock');
+
+    const errorBox = document.getElementById('errorBox');
+    const certCanvas = document.getElementById('certCanvas');
+    const certCtx = certCanvas.getContext('2d');
+    const adminPreviewCanvas = document.getElementById('adminPreviewCanvas');
+    const adminPreviewCtx = adminPreviewCanvas.getContext('2d');
+    const adminModalCanvas = document.getElementById('adminModalCanvas');
+    const adminModalCtx = adminModalCanvas.getContext('2d');
+    const printImage = document.getElementById('printImage');
+
+    const fullNameInput = document.getElementById('fullName');
+    const nationalIdInput = document.getElementById('nationalId');
+    const regionInput = document.getElementById('region');
+    const attendCodeInput = document.getElementById('attendCode');
+    const codeFieldWrap = document.getElementById('codeFieldWrap');
+
+    /* =====================================================================
+       توابع کمکی
+       ===================================================================== */
+    function toEnglishDigits(str) {
+      return String(str || '')
+        .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+        .trim();
+    }
+
+    function toPersianDigits(str) {
+      return String(str || '').replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function ltrIsolate(str) {
+      return '\u2066' + str + '\u2069';
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    function formatPersianDateTime(ts) {
+      if (!ts) return 'تنظیم نشده';
+      try {
+        return new Intl.DateTimeFormat('fa-IR', {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit'
+        }).format(new Date(ts));
+      } catch (e) {
+        return toPersianDigits(new Date(ts).toLocaleString());
+      }
+    }
+
+    function formatRemainingTime(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = n => toPersianDigits(String(n).padStart(2, '0'));
+      if (days > 0) {
+        return `${toPersianDigits(days)} روز و ${pad(hours)} : ${pad(mins)} : ${pad(secs)}`;
+      }
+      return `${pad(hours)} : ${pad(mins)} : ${pad(secs)}`;
+    }
+
+    function toDatetimeLocalValue(ts) {
+      if (!ts) return '';
+      const d = new Date(ts);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = 'default') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast show' + (type === 'success' ? ' success' : type === 'error' ? ' error' : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function openConfirmModal(title, message, onOk) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      confirmCallback = onOk;
+      document.getElementById('confirmModal').classList.add('open');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.remove('open');
+      confirmCallback = null;
+    }
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = 'block';
+    }
+
+    function clearError() {
+      errorBox.style.display = 'none';
+      errorBox.textContent = '';
+    }
+
+    function applyFooterLogo() {
+      const thumb = document.getElementById('adminLogoThumb');
+      let src = './1000108090.png';
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.footerLogo);
+        if (saved) src = saved;
+      } catch (e) {}
+
+      siteFooterLogo.onload = () => {
+        siteFooterLogo.style.display = 'block';
+        fallbackFooterEmblem.style.display = 'none';
+        if (thumb) {
+          thumb.src = src;
+          thumb.style.display = 'block';
+        }
+      };
+      siteFooterLogo.onerror = () => {
+        siteFooterLogo.style.display = 'none';
+        fallbackFooterEmblem.style.display = 'inline-flex';
+        if (thumb) thumb.style.display = 'none';
+      };
+      siteFooterLogo.src = src;
+    }
+
+    /* =====================================================================
+       همگام‌سازی سربرگ عمومی و کنترل دسترسی زنده کاربران
+       ===================================================================== */
+    function syncPublicHeader() {
+      const l1 = siteSettings.headerRightLine1 || DEFAULT_CONFIG.headerRightLine1;
+      const l2 = siteSettings.headerRightLine2 || DEFAULT_CONFIG.headerRightLine2;
+      document.getElementById('siteHeaderBadge').textContent = `${l1} ${l2}`.trim();
+      document.getElementById('siteHeaderTitle').textContent =
+        siteSettings.headerCenterTitle ? `دریافت ${siteSettings.headerCenterTitle}` : 'دریافت گواهی حضور در وبینار';
+      document.getElementById('siteHeaderSubtitle').textContent =
+        siteSettings.pageSubtitle || DEFAULT_CONFIG.pageSubtitle;
+    }
+
+    function getPortalAccessState() {
+      if (!siteSettings.isActive) {
+        return { allowed: false, reason: 'disabled', remaining: 0 };
+      }
+      if (siteSettings.timerEnabled && siteSettings.deadline) {
+        const remaining = siteSettings.deadline - Date.now();
+        if (remaining <= 0) {
+          return { allowed: false, reason: 'expired', remaining: 0 };
+        }
+        return { allowed: true, reason: 'timed', remaining };
+      }
+      return { allowed: true, reason: 'open', remaining: null };
+    }
+
+    function updateUserAccessUI() {
+      syncPublicHeader();
+
+      if (siteSettings.attendanceCode && siteSettings.attendanceCode.trim().length > 0) {
+        codeFieldWrap.style.display = 'flex';
+        attendCodeInput.required = true;
+      } else {
+        codeFieldWrap.style.display = 'none';
+        attendCodeInput.required = false;
+      }
+
+      const state = getPortalAccessState();
+
+      if (!state.allowed) {
+        userCountdownBanner.style.display = 'none';
+
+        if (currentCertPreviewed) {
+          // اگر کاربر روی صفحه نتیجه بود و مهلت تمام شد، دکمه‌های دانلود فوراً غیرفعال و مخفی شوند
+          statusBlockedView.style.display = 'none';
+          certForm.style.display = 'none';
+          resultSection.style.display = 'block';
+          resultSuccessBanner.style.display = 'none';
+          resultExpiredAlert.style.display = 'block';
+          resultExpiredAlert.textContent = state.reason === 'disabled'
+            ? (siteSettings.closedMessage || DEFAULT_CONFIG.closedMessage)
+            : (siteSettings.expiredMessage || DEFAULT_CONFIG.expiredMessage);
+          downloadPngBtn.disabled = true;
+          printPdfBtn.disabled = true;
+          downloadPngBtn.style.display = 'none';
+          printPdfBtn.style.display = 'none';
+        } else {
+          certForm.style.display = 'none';
+          resultSection.style.display = 'none';
+          statusBlockedView.style.display = 'block';
+          if (state.reason === 'disabled') {
+            statusBlockedView.classList.remove('expired');
+            blockedTitle.textContent = 'سامانه در حال حاضر غیرفعال است';
+            blockedMsg.textContent = siteSettings.closedMessage || DEFAULT_CONFIG.closedMessage;
+          } else {
+            statusBlockedView.classList.add('expired');
+            blockedTitle.textContent = 'مهلت ثبت‌نام و دریافت گواهی به پایان رسیده است';
+            blockedMsg.textContent = siteSettings.expiredMessage || DEFAULT_CONFIG.expiredMessage;
+          }
+        }
+        return;
+      }
+
+      // حالت مجاز
+      statusBlockedView.style.display = 'none';
+      resultSuccessBanner.style.display = 'block';
+      resultExpiredAlert.style.display = 'none';
+      downloadPngBtn.disabled = false;
+      printPdfBtn.disabled = false;
+      downloadPngBtn.style.display = 'inline-flex';
+      printPdfBtn.style.display = 'inline-flex';
+
+      if (currentCertPreviewed) {
+        certForm.style.display = 'none';
+        resultSection.style.display = 'block';
+      } else {
+        certForm.style.display = 'block';
+        resultSection.style.display = 'none';
+      }
+
+      if (state.reason === 'timed') {
+        userCountdownBanner.style.display = 'flex';
+        userCountdownClock.textContent = formatRemainingTime(state.remaining);
+      } else {
+        userCountdownBanner.style.display = 'none';
+      }
+    }
+
+    /* =====================================================================
+       رسم گواهینامه رسمی روی Canvas (1600x1131)
+       ===================================================================== */
+    function drawCornerOrnament(targetCtx, x, y, flipX, flipY) {
+      targetCtx.save();
+      targetCtx.translate(x, y);
+      targetCtx.scale(flipX, flipY);
+
+      targetCtx.strokeStyle = '#B8860B';
+      targetCtx.lineWidth = 3;
+      targetCtx.beginPath();
+      targetCtx.moveTo(0, 62);
+      targetCtx.lineTo(0, 0);
+      targetCtx.lineTo(62, 0);
+      targetCtx.stroke();
+
+      targetCtx.strokeStyle = 'rgba(27, 54, 93, 0.45)';
+      targetCtx.lineWidth = 1.5;
+      targetCtx.beginPath();
+      targetCtx.moveTo(12, 46);
+      targetCtx.lineTo(12, 12);
+      targetCtx.lineTo(46, 12);
+      targetCtx.stroke();
+
+      targetCtx.fillStyle = '#B8860B';
+      targetCtx.beginPath();
+      targetCtx.arc(22, 22, 4, 0, Math.PI * 2);
+      targetCtx.fill();
+
+      targetCtx.restore();
+    }
+
+    function layoutRichRtlLines(targetCtx, segments, maxWidth, fontSize) {
+      const normalFont = `400 ${fontSize}px Vazirmatn, Tahoma, Arial, sans-serif`;
+      const boldFont = `700 ${fontSize + 1}px Vazirmatn, Tahoma, Arial, sans-serif`;
+
+      const tokens = [];
+      for (const seg of segments) {
+        const parts = seg.text.split(/(\s+)/).filter(p => p.length > 0);
+        for (const p of parts) {
+          tokens.push({
+            text: p,
+            isSpace: /^\s+$/.test(p),
+            highlight: Boolean(seg.highlight)
+          });
+        }
+      }
+
+      const lines = [];
+      let currentLine = [];
+      let currentWidth = 0;
+
+      for (const tok of tokens) {
+        if (currentLine.length === 0 && tok.isSpace) continue;
+
+        targetCtx.font = tok.highlight ? boldFont : normalFont;
+        const tokW = targetCtx.measureText(tok.text).width;
+
+        if (currentLine.length > 0 && !tok.isSpace && currentWidth + tokW > maxWidth) {
+          while (currentLine.length > 0 && currentLine[currentLine.length - 1].isSpace) {
+            currentLine.pop();
+          }
+          lines.push(currentLine);
+          currentLine = [tok];
+          currentWidth = tokW;
+        } else {
+          currentLine.push(tok);
+          currentWidth += tokW;
+        }
+      }
+
+      if (currentLine.length > 0) {
+        while (currentLine.length > 0 && currentLine[currentLine.length - 1].isSpace) {
+          currentLine.pop();
+        }
+        if (currentLine.length > 0) lines.push(currentLine);
+      }
+
+      return { lines, normalFont, boldFont };
+    }
+
+    function drawRichRtlParagraph(targetCtx, segments, rightX, startY, maxWidth, maxBottomY) {
+      let fontSize = 28;
+      let lineHeight = 60;
+      let layout = layoutRichRtlLines(targetCtx, segments, maxWidth, fontSize);
+
+      // تنظیم خودکار اندازه فونت و فاصله خطوط در صورت طولانی بودن متن سفارشی مدیر
+      while (fontSize > 19 && startY + layout.lines.length * lineHeight > maxBottomY) {
+        fontSize -= 1.5;
+        lineHeight = Math.round(fontSize * 2.05);
+        layout = layoutRichRtlLines(targetCtx, segments, maxWidth, fontSize);
+      }
+
+      targetCtx.direction = 'rtl';
+      targetCtx.textAlign = 'right';
+      targetCtx.textBaseline = 'alphabetic';
+
+      let y = startY;
+      for (const line of layout.lines) {
+        const runs = [];
+        for (const tok of line) {
+          if (runs.length > 0 && runs[runs.length - 1].highlight === tok.highlight) {
+            runs[runs.length - 1].text += tok.text;
+          } else {
+            runs.push({ text: tok.text, highlight: tok.highlight });
+          }
+        }
+
+        let cursorX = rightX;
+        for (const run of runs) {
+          targetCtx.font = run.highlight ? layout.boldFont : layout.normalFont;
+          const runWidth = targetCtx.measureText(run.text).width;
+
+          targetCtx.fillStyle = run.highlight ? '#1B365D' : '#1E293B';
+          targetCtx.fillText(run.text, cursorX, y);
+
+          if (run.highlight && run.text.trim().length > 0) {
+            targetCtx.save();
+            targetCtx.strokeStyle = 'rgba(184, 134, 11, 0.78)';
+            targetCtx.lineWidth = 2;
+            targetCtx.setLineDash([4, 4]);
+            targetCtx.beginPath();
+            targetCtx.moveTo(cursorX, y + 10);
+            targetCtx.lineTo(cursorX - runWidth, y + 10);
+            targetCtx.stroke();
+            targetCtx.restore();
+          }
+
+          cursorX -= runWidth;
+        }
+
+        y += lineHeight;
+      }
+
+      return y;
+    }
+
+    async function drawCertificateOnCanvas(targetCanvas, targetCtx, name, nationalId, region, overrideCfg = null) {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) {}
+      }
+      if (!processedSignatureCanvas) {
+        await loadSignatureAsset();
+      }
+
+      const cfg = overrideCfg || siteSettings;
+      const W = targetCanvas.width;
+      const H = targetCanvas.height;
+
+      const headerRightLine1 = cfg.headerRightLine1 || DEFAULT_CONFIG.headerRightLine1;
+      const headerRightLine2 = cfg.headerRightLine2 || DEFAULT_CONFIG.headerRightLine2;
+      const headerCenterTitle = cfg.headerCenterTitle || DEFAULT_CONFIG.headerCenterTitle;
+      const greetingLine = cfg.greetingLine || DEFAULT_CONFIG.greetingLine;
+      const bodyTemplate = cfg.bodyTemplate || DEFAULT_CONFIG.bodyTemplate;
+      const noticeText = cfg.noticeText || DEFAULT_CONFIG.noticeText;
+      const letterNumber = cfg.letterNumber || DEFAULT_CONFIG.letterNumber;
+      const letterDate = cfg.letterDate || DEFAULT_CONFIG.letterDate;
+      const signerName = cfg.signerName || DEFAULT_CONFIG.signerName;
+      const signerTitle = cfg.signerTitle || DEFAULT_CONFIG.signerTitle;
+
+      // ۱. پس‌زمینه کرم-سفید رسمی
+      const bgGrad = targetCtx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#FFFFFF');
+      bgGrad.addColorStop(0.55, '#FCFBF8');
+      bgGrad.addColorStop(1, '#F5F1E8');
+      targetCtx.fillStyle = bgGrad;
+      targetCtx.fillRect(0, 0, W, H);
+
+      // مثلث‌های تزئینی بسیار ملایم
+      targetCtx.save();
+      targetCtx.fillStyle = 'rgba(27, 54, 93, 0.03)';
+      targetCtx.beginPath();
+      targetCtx.moveTo(W, 0);
+      targetCtx.lineTo(W - 360, 0);
+      targetCtx.lineTo(W, 360);
+      targetCtx.closePath();
+      targetCtx.fill();
+
+      targetCtx.beginPath();
+      targetCtx.moveTo(0, H);
+      targetCtx.lineTo(360, H);
+      targetCtx.lineTo(0, H - 360);
+      targetCtx.closePath();
+      targetCtx.fill();
+      targetCtx.restore();
+
+      // ۲. قاب سه‌لایه رسمی
+      targetCtx.strokeStyle = '#1B365D';
+      targetCtx.lineWidth = 14;
+      targetCtx.strokeRect(40, 40, W - 80, H - 80);
+
+      targetCtx.strokeStyle = '#B8860B';
+      targetCtx.lineWidth = 3;
+      targetCtx.strokeRect(62, 62, W - 124, H - 124);
+
+      targetCtx.strokeStyle = 'rgba(27, 54, 93, 0.28)';
+      targetCtx.lineWidth = 1.5;
+      targetCtx.strokeRect(72, 72, W - 144, H - 144);
+
+      drawCornerOrnament(targetCtx, 86, 86, 1, 1);
+      drawCornerOrnament(targetCtx, W - 86, 86, -1, 1);
+      drawCornerOrnament(targetCtx, 86, H - 86, 1, -1);
+      drawCornerOrnament(targetCtx, W - 86, H - 86, -1, -1);
+
+      // ۳. سربرگ سه‌بخشی
+      targetCtx.direction = 'rtl';
+      targetCtx.textBaseline = 'middle';
+
+      targetCtx.textAlign = 'right';
+      targetCtx.fillStyle = '#1B365D';
+      targetCtx.font = '700 24px Vazirmatn, Tahoma, Arial, sans-serif';
+      targetCtx.fillText(headerRightLine1, W - 128, 166);
+      targetCtx.fillStyle = '#334155';
+      targetCtx.font = '600 22px Vazirmatn, Tahoma, Arial, sans-serif';
+      targetCtx.fillText(headerRightLine2, W - 128, 206);
+
+      targetCtx.textAlign = 'center';
+      targetCtx.fillStyle = '#1B365D';
+      targetCtx.font = '800 46px Vazirmatn, Tahoma, Arial, sans-serif';
+      targetCtx.fillText(headerCenterTitle, W / 2, 184);
+
+      targetCtx.strokeStyle = '#B8860B';
+      targetCtx.lineWidth = 2.5;
+      targetCtx.beginPath();
+      targetCtx.moveTo(W / 2 - 210, 234);
+      targetCtx.lineTo(W / 2 - 24, 234);
+      targetCtx.moveTo(W / 2 + 24, 234);
+      targetCtx.lineTo(W / 2 + 210, 234);
+      targetCtx.stroke();
+
+      targetCtx.fillStyle = '#B8860B';
+      targetCtx.font = '24px Vazirmatn, Tahoma, Arial, sans-serif';
+      targetCtx.fillText('✦', W / 2, 235);
+
+      targetCtx.textAlign = 'right';
+      const leftMetaAnchorX = 468;
+      targetCtx.fillStyle = '#334155';
+      targetCtx.font = '600 21px Vazirmatn, Tahoma, Arial, sans-serif';
+      targetCtx.fillText('شماره:  ' + ltrIsolate(letterNumber), leftMetaAnchorX, 166);
+      targetCtx.fillText('تاریخ:   ' + ltrIsolate(letterDate), leftMetaAnchorX, 206);
+
+      // خط جداکننده طلایی
+      const sepGrad = targetCtx.createLinearGradient(125, 0, W - 125, 0);
+      sepGrad.addColorStop(0, 'rgba(184, 134, 11, 0.08)');
+      sepGrad.addColorStop(0.5, 'rgba(184, 134, 11, 0.55)');
+      sepGrad.addColorStop(1, 'rgba(184, 134, 11, 0.08)');
+      targetCtx.strokeStyle = sepGrad;
+      targetCtx.lineWidth = 2;
+      targetCtx.beginPath();
+      targetCtx.moveTo(125, 278);
+      targetCtx.lineTo(W - 125, 278);
+      targetCtx.stroke();
+
+      // ۴. خط مقدمه و متن اصلی گواهی
+      const rightMargin = W - 140;
+      const bodyMaxWidth = W - 280;
+
+      targetCtx.textAlign = 'right';
+      targetCtx.textBaseline = 'alphabetic';
+      targetCtx.fillStyle = '#1B365D';
+      targetCtx.font = '700 29px Vazirmatn, Tahoma, Arial, sans-serif';
+      targetCtx.fillText(greetingLine, rightMargin, 344);
+
+      const persianId = ltrIsolate(toPersianDigits(nationalId));
+      const persianDate = ltrIsolate(letterDate);
+
+      // تجزیه متغیرهای {{نام}}، {{کد_ملی}}، {{منطقه}} و {{تاریخ}}
+      const bodySegments = [];
+      const parts = bodyTemplate.split(/(\{\{نام\}\}|\{\{کد_ملی\}\}|\{\{منطقه\}\}|\{\{تاریخ\}\})/g);
+      for (const part of parts) {
+        if (!part) continue;
+        if (part === '{{نام}}') {
+          bodySegments.push({ text: name, highlight: true });
+        } else if (part === '{{کد_ملی}}') {
+          bodySegments.push({ text: persianId, highlight: true });
+        } else if (part === '{{منطقه}}') {
+          bodySegments.push({ text: region, highlight: true });
+        } else if (part === '{{تاریخ}}') {
+          bodySegments.push({ text: persianDate, highlight: false });
+        } else {
+          bodySegments.push({ text: part, highlight: false });
+        }
+      }
+
+      const afterBodyY = drawRichRtlParagraph(targetCtx, bodySegments, rightMargin, 410, bodyMaxWidth, 745);
+
+      // ۵. کادر «توجه» پایین متن اصلی
+      const noticeY = Math.min(Math.max(afterBodyY + 14, 720), 760);
+      const noticeH = 58;
+      const noticeX = 140;
+      const noticeW = W - 280;
+
+      targetCtx.save();
+      targetCtx.fillStyle = '#FBF7EC';
+      targetCtx.strokeStyle = 'rgba(184, 134, 11, 0.45)';
+      targetCtx.lineWidth = 1.5;
+      const r = 10;
+      targetCtx.beginPath();
+      targetCtx.moveTo(noticeX + r, noticeY);
+      targetCtx.lineTo(noticeX + noticeW - r, noticeY);
+      targetCtx.quadraticCurveTo(noticeX + noticeW, noticeY, noticeX + noticeW, noticeY + r);
+      targetCtx.lineTo(noticeX + noticeW, noticeY + noticeH - r);
+      targetCtx.quadraticCurveTo(noticeX + noticeW, noticeY + noticeH, noticeX + noticeW - r, noticeY + noticeH);
+      targetCtx.lineTo(noticeX + r, noticeY + noticeH);
+      targetCtx.quadraticCurveTo(noticeX, noticeY + noticeH, noticeX, noticeY + noticeH - r);
+      targetCtx.lineTo(noticeX, noticeY + r);
+      targetCtx.quadraticCurveTo(noticeX, noticeY, noticeX + r, noticeY);
+      targetCtx.closePath();
+      targetCtx.fill();
+      targetCtx.stroke();
+
+      targetCtx.fillStyle = '#B8860B';
+      targetCtx.fillRect(noticeX + noticeW - 7, noticeY, 7, noticeH);
+
+      targetCtx.direction = 'rtl';
+      targetCtx.textAlign = 'right';
+      targetCtx.textBaseline = 'middle';
+      const labelTxt = 'توجه: ';
+      let nSize = 20.5;
+      const maxNoticeTextW = noticeW - 48;
+      while (nSize > 13.5) {
+        targetCtx.font = `700 ${nSize}px Vazirmatn, Tahoma, Arial, sans-serif`;
+        const lw = targetCtx.measureText(labelTxt).width;
+        targetCtx.font = `500 ${nSize}px Vazirmatn, Tahoma, Arial, sans-serif`;
+        const bw = targetCtx.measureText(noticeText).width;
+        if (lw + bw <= maxNoticeTextW) break;
+        nSize -= 0.5;
+      }
+
+      targetCtx.fillStyle = '#92400E';
+      targetCtx.font = `700 ${nSize}px Vazirmatn, Tahoma, Arial, sans-serif`;
+      const labelW = targetCtx.measureText(labelTxt).width;
+      const textStartX = noticeX + noticeW - 24;
+      const textCenterY = noticeY + noticeH / 2 + 1;
+      targetCtx.fillText(labelTxt, textStartX, textCenterY);
+
+      targetCtx.fillStyle = '#475569';
+      targetCtx.font = `500 ${nSize}px Vazirmatn, Tahoma, Arial, sans-serif`;
+      targetCtx.fillText(noticeText, textStartX - labelW, textCenterY);
+      targetCtx.restore();
+
+      // ۶. بخش امضا و نام امضاکننده (پایین وسط)
+      const scalePct = Number(cfg.sigScale || 100);
+      const offX = Number(cfg.sigOffsetX || 0);
+      const offY = Number(cfg.sigOffsetY || 0);
+
+      if (processedSignatureCanvas) {
+        const baseH = 108 * (scalePct / 100);
+        const ratio = processedSignatureCanvas.width / processedSignatureCanvas.height;
+        const drawW = baseH * ratio;
+        const drawX = W / 2 - drawW / 2 + offX;
+        const drawY = 895 - baseH / 2 + offY;
+        targetCtx.drawImage(processedSignatureCanvas, drawX, drawY, drawW, baseH);
+      }
+
+      targetCtx.direction = 'rtl';
+      targetCtx.textAlign = 'center';
+      targetCtx.textBaseline = 'middle';
+
+      targetCtx.fillStyle = '#1B365D';
+      targetCtx.font = '800 27px Vazirmatn, Tahoma, Arial, sans-serif';
+      targetCtx.fillText(signerName, W / 2, 974);
+
+      targetCtx.fillStyle = '#334155';
+      targetCtx.font = '600 22px Vazirmatn, Tahoma, Arial, sans-serif';
+      targetCtx.fillText(signerTitle, W / 2, 1012);
+    }
+
+    async function drawUserCertificate(name, nid, region) {
+      await drawCertificateOnCanvas(certCanvas, certCtx, name, nid, region);
+      printImage.src = certCanvas.toDataURL('image/png');
+    }
+
+    /* =====================================================================
+       ارسال فرم و دانلود گواهی کاربران
+       ===================================================================== */
+    async function handleGenerate(e) {
+      if (e) e.preventDefault();
+      clearError();
+
+      const access = getPortalAccessState();
+      if (!access.allowed) {
+        updateUserAccessUI();
+        return;
+      }
+
+      const name = fullNameInput.value.trim();
+      const nid = toEnglishDigits(nationalIdInput.value);
+      const region = regionInput.value.trim();
+      const code = toEnglishDigits(attendCodeInput.value);
+
+      if (name.length < 3) {
+        showError('لطفاً نام و نام خانوادگی خود را به‌صورت کامل وارد کنید.');
+        fullNameInput.focus();
+        return;
+      }
+
+      if (!/^\d{6,12}$/.test(nid)) {
+        showError('لطفاً کد ملی یا کد پرسنلی معتبر (فقط عدد، ۶ تا ۱۲ رقم) وارد کنید.');
+        nationalIdInput.focus();
+        return;
+      }
+
+      if (region.length < 2) {
+        showError('لطفاً نام منطقه یا ناحیه محل خدمت خود را وارد کنید.');
+        regionInput.focus();
+        return;
+      }
+
+      const requiredCode = toEnglishDigits(siteSettings.attendanceCode || '');
+      if (requiredCode && code !== requiredCode) {
+        showError('کد حضور واردشده صحیح نیست. لطفاً کدی که در وبینار اعلام شده را دقیق وارد کنید.');
+        attendCodeInput.focus();
+        return;
+      }
+
+      const nowTs = Date.now();
+      const regRecord = {
+        id: 'reg_' + nowTs + '_' + Math.random().toString(36).slice(2, 7),
+        fullName: name,
+        nationalId: nid,
+        region: region,
+        timestamp: nowTs,
+        persianDateTime: formatPersianDateTime(nowTs),
+        downloadedPng: false,
+        printedPdf: false
+      };
+
+      currentGeneratedRegId = regRecord.id;
+      participants.unshift(regRecord);
+      saveParticipants(participants);
+
+      await drawUserCertificate(name, nid, region);
+      currentCertPreviewed = true;
+      updateUserAccessUI();
+    }
+
+    certForm.addEventListener('submit', handleGenerate);
+
+    downloadPngBtn.addEventListener('click', () => {
+      const access = getPortalAccessState();
+      if (!access.allowed) {
+        updateUserAccessUI();
+        showToast('مهلت دریافت گواهی به پایان رسیده یا سامانه غیرفعال شده است.', 'error');
+        return;
+      }
+
+      const safeName = (fullNameInput.value.trim() || 'Certificate').replace(/\s+/g, '_');
+      const link = document.createElement('a');
+      link.download = `Govahi_${safeName}.png`;
+      link.href = certCanvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      const item = participants.find(p => p.id === currentGeneratedRegId);
+      if (item) {
+        item.downloadedPng = true;
+        saveParticipants(participants);
+      }
+    });
+
+    printPdfBtn.addEventListener('click', () => {
+      const access = getPortalAccessState();
+      if (!access.allowed) {
+        updateUserAccessUI();
+        showToast('مهلت دریافت گواهی به پایان رسیده یا سامانه غیرفعال شده است.', 'error');
+        return;
+      }
+
+      printImage.src = certCanvas.toDataURL('image/png');
+      const item = participants.find(p => p.id === currentGeneratedRegId);
+      if (item) {
+        item.printedPdf = true;
+        saveParticipants(participants);
+      }
+      window.print();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      currentCertPreviewed = false;
+      clearError();
+      updateUserAccessUI();
+    });
+
+    /* =====================================================================
+       پنل مدیریت (Admin Dashboard)
+       ===================================================================== */
+    function openAdminLoginModal() {
+      document.getElementById('loginErrorBox').style.display = 'none';
+      document.getElementById('adminPasswordInput').value = '';
+      document.getElementById('adminLoginModal').classList.add('open');
+      setTimeout(() => document.getElementById('adminPasswordInput').focus(), 80);
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('adminLoginModal').classList.remove('open');
+    }
+
+    function showAdminDashboard() {
+      isAdminViewOpen = true;
+      participants = loadParticipants();
+      userView.style.display = 'none';
+      footerBar.style.display = 'none';
+      adminView.style.display = 'block';
+      mainContainer.classList.add('admin-mode');
+
+      renderAdminKPIs();
+      renderParticipantsList();
+      populateSettingsForms();
+      scheduleAdminLivePreview();
+    }
+
+    function showUserPortal() {
+      isAdminViewOpen = false;
+      adminView.style.display = 'none';
+      userView.style.display = 'block';
+      footerBar.style.display = 'flex';
+      mainContainer.classList.remove('admin-mode');
+      updateUserAccessUI();
+    }
+
+    function renderAdminKPIs() {
+      const total = participants.length;
+      const dlCount = participants.filter(r => r.downloadedPng || r.printedPdf).length;
+      document.getElementById('kpiTotal').textContent = toPersianDigits(total);
+      document.getElementById('kpiDownloaded').textContent = toPersianDigits(dlCount);
+
+      const sysEl = document.getElementById('kpiSystemStatus');
+      const timerSub = document.getElementById('kpiTimerSub');
+      const liveRemEl = document.getElementById('adminLiveRemaining');
+
+      if (!siteSettings.isActive) {
+        sysEl.textContent = 'غیرفعال';
+        sysEl.style.color = '#DC2626';
+      } else if (siteSettings.timerEnabled && siteSettings.deadline && siteSettings.deadline <= Date.now()) {
+        sysEl.textContent = 'مهلت تمام';
+        sysEl.style.color = '#B8860B';
+      } else {
+        sysEl.textContent = 'فعال';
+        sysEl.style.color = '#059669';
+      }
+
+      if (!siteSettings.timerEnabled) {
+        timerSub.textContent = 'تایمر خاموش';
+        if (liveRemEl) liveRemEl.textContent = 'تایمر غیرفعال است';
+      } else if (!siteSettings.deadline) {
+        timerSub.textContent = 'تنظیم نشده';
+        if (liveRemEl) liveRemEl.textContent = 'تنظیم نشده';
+      } else {
+        const rem = siteSettings.deadline - Date.now();
+        if (rem <= 0) {
+          timerSub.textContent = 'منقضی شده';
+          if (liveRemEl) liveRemEl.textContent = 'به پایان رسیده';
+        } else {
+          const formatted = formatRemainingTime(rem);
+          timerSub.textContent = formatted;
+          if (liveRemEl) liveRemEl.textContent = formatted;
+        }
+      }
+    }
+
+    function renderParticipantsList() {
+      const tbody = document.getElementById('participantsTableBody');
+      const mobileList = document.getElementById('participantsMobileList');
+      const query = (document.getElementById('adminSearchInput').value || '').trim().toLowerCase();
+      const qEng = toEnglishDigits(query);
+
+      const filtered = participants.filter(r => {
+        if (!query) return true;
+        return (
+          (r.fullName || '').toLowerCase().includes(query) ||
+          (r.region || '').toLowerCase().includes(query) ||
+          (r.nationalId || '').includes(qEng)
+        );
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-row">موردی برای نمایش یافت نشد.</td></tr>';
+        mobileList.innerHTML = '<div class="participant-card" style="text-align:center; color:var(--muted); padding:24px;">موردی برای نمایش یافت نشد.</div>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r, idx) => {
+        const badges = ['<span class="badge badge-blue">ثبت‌شده</span>'];
+        if (r.downloadedPng) badges.push('<span class="badge badge-green">PNG</span>');
+        if (r.printedPdf) badges.push('<span class="badge badge-gold">PDF</span>');
+
+        return `
+          <tr>
+            <td>${toPersianDigits(idx + 1)}</td>
+            <td><strong>${escapeHtml(r.fullName)}</strong></td>
+            <td style="direction:ltr; text-align:right;">${toPersianDigits(escapeHtml(r.nationalId))}</td>
+            <td>${escapeHtml(r.region)}</td>
+            <td>${escapeHtml(r.persianDateTime || formatPersianDateTime(r.timestamp))}</td>
+            <td><div style="display:flex; flex-wrap:wrap; gap:4px;">${badges.join('')}</div></td>
+            <td>
+              <div class="row-actions">
+                <button type="button" class="btn btn-xs btn-outline" onclick="window.adminViewCert('${r.id}')">مشاهده گواهی</button>
+                <button type="button" class="btn btn-xs btn-danger" onclick="window.adminDeleteReg('${r.id}')">حذف</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      mobileList.innerHTML = filtered.map((r, idx) => {
+        const badges = ['<span class="badge badge-blue">ثبت‌شده</span>'];
+        if (r.downloadedPng) badges.push('<span class="badge badge-green">دانلود PNG</span>');
+        if (r.printedPdf) badges.push('<span class="badge badge-gold">چاپ PDF</span>');
+
+        return `
+          <div class="participant-card">
+            <div class="p-card-top">
+              <div class="p-card-name">${escapeHtml(r.fullName)}</div>
+              <span class="p-card-index">#${toPersianDigits(idx + 1)}</span>
+            </div>
+            <div class="p-card-meta">
+              <div>کد ملی: <strong style="direction:ltr; display:inline-block;">${toPersianDigits(escapeHtml(r.nationalId))}</strong></div>
+              <div>منطقه: <strong>${escapeHtml(r.region)}</strong></div>
+              <div style="grid-column:1 / -1;">زمان ثبت: <strong>${escapeHtml(r.persianDateTime || formatPersianDateTime(r.timestamp))}</strong></div>
+            </div>
+            <div class="p-card-badges">${badges.join('')}</div>
+            <div class="p-card-actions">
+              <button type="button" class="btn btn-xs btn-outline" onclick="window.adminViewCert('${r.id}')">مشاهده گواهی</button>
+              <button type="button" class="btn btn-xs btn-danger" onclick="window.adminDeleteReg('${r.id}')">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.adminViewCert = async function(id) {
+      const rec = participants.find(r => r.id === id);
+      if (!rec) return;
+      currentModalRecord = rec;
+      document.getElementById('adminCertModalTitle').textContent = `گواهی حضور: ${rec.fullName}`;
+      await drawCertificateOnCanvas(adminModalCanvas, adminModalCtx, rec.fullName, rec.nationalId, rec.region);
+      document.getElementById('adminCertModal').classList.add('open');
+    };
+
+    window.adminDeleteReg = function(id) {
+      const rec = participants.find(r => r.id === id);
+      if (!rec) return;
+      openConfirmModal(
+        'حذف رکورد شرکت‌کننده',
+        `آیا از حذف اطلاعات «${rec.fullName}» از لیست ثبت‌نام‌کنندگان مطمئن هستید؟`,
+        () => {
+          participants = participants.filter(r => r.id !== id);
+          saveParticipants(participants);
+          renderAdminKPIs();
+          renderParticipantsList();
+          showToast('رکورد با موفقیت حذف شد.', 'success');
+        }
+      );
+    };
+
+    function populateSettingsForms() {
+      // تب زمان‌بندی
+      document.getElementById('toggleIsActive').checked = Boolean(siteSettings.isActive);
+      document.getElementById('closedMessageInput').value = siteSettings.closedMessage || '';
+      document.getElementById('toggleTimerEnabled').checked = Boolean(siteSettings.timerEnabled);
+      document.getElementById('expiredMessageInput').value = siteSettings.expiredMessage || '';
+      document.getElementById('deadlineDatetimeInput').value = siteSettings.deadline ? toDatetimeLocalValue(siteSettings.deadline) : '';
+      document.getElementById('shamsiDeadlinePreview').textContent = siteSettings.deadline ? formatPersianDateTime(siteSettings.deadline) : 'تنظیم نشده';
+
+      // تب تنظیمات: کارت الف (متن و عناوین گواهی)
+      document.getElementById('cfgHeaderRight1').value = siteSettings.headerRightLine1 || DEFAULT_CONFIG.headerRightLine1;
+      document.getElementById('cfgHeaderRight2').value = siteSettings.headerRightLine2 || DEFAULT_CONFIG.headerRightLine2;
+      document.getElementById('cfgHeaderCenter').value = siteSettings.headerCenterTitle || DEFAULT_CONFIG.headerCenterTitle;
+      document.getElementById('cfgPageSubtitle').value = siteSettings.pageSubtitle || DEFAULT_CONFIG.pageSubtitle;
+      document.getElementById('cfgGreetingLine').value = siteSettings.greetingLine || DEFAULT_CONFIG.greetingLine;
+      document.getElementById('cfgBodyTemplate').value = siteSettings.bodyTemplate || DEFAULT_CONFIG.bodyTemplate;
+      document.getElementById('cfgNoticeText').value = siteSettings.noticeText || DEFAULT_CONFIG.noticeText;
+
+      // تب تنظیمات: کارت ب (مشخصات ثابت)
+      document.getElementById('cfgLetterNumber').value = siteSettings.letterNumber || DEFAULT_CONFIG.letterNumber;
+      document.getElementById('cfgLetterDate').value = siteSettings.letterDate || DEFAULT_CONFIG.letterDate;
+      document.getElementById('cfgSignerName').value = siteSettings.signerName || DEFAULT_CONFIG.signerName;
+      document.getElementById('cfgSignerTitle').value = siteSettings.signerTitle || DEFAULT_CONFIG.signerTitle;
+      document.getElementById('attendanceCodeSetting').value = siteSettings.attendanceCode || '';
+
+      // تب تنظیمات: کارت ج (امضا)
+      document.getElementById('sigScaleInput').value = siteSettings.sigScale || 100;
+      document.getElementById('sigScaleVal').textContent = toPersianDigits(siteSettings.sigScale || 100) + '٪';
+      document.getElementById('sigOffsetXInput').value = siteSettings.sigOffsetX || 0;
+      document.getElementById('sigOffsetXVal').textContent = toPersianDigits(siteSettings.sigOffsetX || 0);
+      document.getElementById('sigOffsetYInput').value = siteSettings.sigOffsetY || 0;
+      document.getElementById('sigOffsetYVal').textContent = toPersianDigits(siteSettings.sigOffsetY || 0);
+    }
+
+    function getDraftSettingsFromAdminUI() {
+      return {
+        ...siteSettings,
+        headerRightLine1: document.getElementById('cfgHeaderRight1').value.trim() || DEFAULT_CONFIG.headerRightLine1,
+        headerRightLine2: document.getElementById('cfgHeaderRight2').value.trim() || DEFAULT_CONFIG.headerRightLine2,
+        headerCenterTitle: document.getElementById('cfgHeaderCenter').value.trim() || DEFAULT_CONFIG.headerCenterTitle,
+        pageSubtitle: document.getElementById('cfgPageSubtitle').value.trim() || DEFAULT_CONFIG.pageSubtitle,
+        greetingLine: document.getElementById('cfgGreetingLine').value.trim() || DEFAULT_CONFIG.greetingLine,
+        bodyTemplate: document.getElementById('cfgBodyTemplate').value.trim() || DEFAULT_CONFIG.bodyTemplate,
+        noticeText: document.getElementById('cfgNoticeText').value.trim() || DEFAULT_CONFIG.noticeText,
+        letterNumber: document.getElementById('cfgLetterNumber').value.trim() || DEFAULT_CONFIG.letterNumber,
+        letterDate: document.getElementById('cfgLetterDate').value.trim() || DEFAULT_CONFIG.letterDate,
+        signerName: document.getElementById('cfgSignerName').value.trim() || DEFAULT_CONFIG.signerName,
+        signerTitle: document.getElementById('cfgSignerTitle').value.trim() || DEFAULT_CONFIG.signerTitle,
+        attendanceCode: document.getElementById('attendanceCodeSetting').value.trim(),
+        sigScale: Number(document.getElementById('sigScaleInput').value || 100),
+        sigOffsetX: Number(document.getElementById('sigOffsetXInput').value || 0),
+        sigOffsetY: Number(document.getElementById('sigOffsetYInput').value || 0)
+      };
+    }
+
+    let previewDebounce = null;
+    function scheduleAdminLivePreview() {
+      clearTimeout(previewDebounce);
+      previewDebounce = setTimeout(() => {
+        const draft = getDraftSettingsFromAdminUI();
+        drawCertificateOnCanvas(adminPreviewCanvas, adminPreviewCtx, 'علی رضایی', '1234567890', 'نجف‌آباد', draft);
+      }, 90);
+    }
+
+    /* =====================================================================
+       رویدادهای پنل مدیریت
+       ===================================================================== */
+    document.getElementById('openAdminLoginBtn').addEventListener('click', () => {
+      if (isAdminLoggedIn) {
+        showAdminDashboard();
+      } else {
+        openAdminLoginModal();
+      }
+    });
+
+    document.getElementById('closeLoginModalBtn').addEventListener('click', closeAdminLoginModal);
+    document.getElementById('cancelLoginBtn').addEventListener('click', closeAdminLoginModal);
+
+    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pass = document.getElementById('adminPasswordInput').value;
+      const loginErr = document.getElementById('loginErrorBox');
+      loginErr.style.display = 'none';
+
+      if (checkAdminAuth(pass)) {
+        isAdminLoggedIn = true;
+        closeAdminLoginModal();
+        showAdminDashboard();
+        showToast('وارد پنل مدیریت شدید.', 'success');
+      } else {
+        loginErr.textContent = 'رمز عبور واردشده نادرست است.';
+        loginErr.style.display = 'block';
+      }
+    });
+
+    document.getElementById('backToUserBtn').addEventListener('click', showUserPortal);
+    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+      isAdminLoggedIn = false;
+      showUserPortal();
+      showToast('از پنل مدیریت خارج شدید.');
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'settingsTab') {
+          scheduleAdminLivePreview();
+        }
+      });
+    });
+
+    document.getElementById('adminSearchInput').addEventListener('input', renderParticipantsList);
+
+    // دانلود فایل اکسل (.xls) با Data URL، راست‌به‌چپ و حفظ صفر ابتدای کد ملی
+    document.getElementById('adminExportExcelBtn').addEventListener('click', () => {
+      if (participants.length === 0) {
+        showToast('لیست شرکت‌کنندگان خالی است.', 'error');
+        return;
+      }
+
+      const rowsHtml = participants.map((r, i) => `
+        <tr>
+          <td style="text-align:center;">${i + 1}</td>
+          <td>${escapeHtml(r.fullName || '')}</td>
+          <td style="mso-number-format:'\\@'; direction:ltr; text-align:center;">${escapeHtml(r.nationalId || '')}</td>
+          <td>${escapeHtml(r.region || '')}</td>
+          <td style="text-align:center;">${escapeHtml(r.persianDateTime || formatPersianDateTime(r.timestamp))}</td>
+          <td style="text-align:center;">${r.downloadedPng ? 'بله' : 'خیر'}</td>
+          <td style="text-align:center;">${r.printedPdf ? 'بله' : 'خیر'}</td>
+        </tr>
+      `).join('');
+
+      const excelDoc = '\uFEFF' + `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40" dir="rtl">
+        <head>
+          <meta charset="UTF-8" />
+          <style>
+            body { font-family: Tahoma, Arial, sans-serif; direction: rtl; }
+            table { border-collapse: collapse; width: 100%; }
+            th { background-color: #1B365D; color: #FFFFFF; font-weight: bold; border: 1px solid #CBD5E1; padding: 8px; }
+            td { border: 1px solid #CBD5E1; padding: 7px; }
+          </style>
+        </head>
+        <body>
+          <table>
+            <thead>
+              <tr>
+                <th>ردیف</th>
+                <th>نام و نام خانوادگی</th>
+                <th>کد ملی / پرسنلی</th>
+                <th>منطقه / ناحیه</th>
+                <th>زمان ثبت (شمسی)</th>
+                <th>دانلود PNG</th>
+                <th>چاپ PDF</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const link = document.createElement('a');
+      link.download = `Participants_Govahi_${new Date().toISOString().slice(0, 10)}.xls`;
+      link.href = 'data:application/vnd.ms-excel;charset=utf-8;base64,' + utf8ToBase64(excelDoc);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast('فایل اکسل (.xls) با موفقیت دانلود شد.', 'success');
+    });
+
+    // دانلود فایل CSV با Data URL و UTF-8 BOM
+    document.getElementById('adminExportCsvBtn').addEventListener('click', () => {
+      if (participants.length === 0) {
+        showToast('لیست شرکت‌کنندگان خالی است.', 'error');
+        return;
+      }
+
+      const headers = ['ردیف', 'نام و نام خانوادگی', 'کد ملی / پرسنلی', 'منطقه / ناحیه', 'زمان ثبت (شمسی)', 'دانلود PNG', 'چاپ PDF'];
+      const rows = participants.map((r, i) => [
+        i + 1,
+        r.fullName || '',
+        `="${String(r.nationalId || '')}"`,
+        r.region || '',
+        r.persianDateTime || formatPersianDateTime(r.timestamp),
+        r.downloadedPng ? 'بله' : 'خیر',
+        r.printedPdf ? 'بله' : 'خیر'
+      ]);
+
+      const csvContent = '\uFEFF' + [headers, ...rows]
+        .map(row => row.map(cell => {
+          const s = String(cell);
+          if (s.startsWith('="')) return s;
+          return `"${s.replace(/"/g, '""')}"`;
+        }).join(','))
+        .join('\r\n');
+
+      const link = document.createElement('a');
+      link.download = `Participants_Govahi_${new Date().toISOString().slice(0, 10)}.csv`;
+      link.href = 'data:text/csv;charset=utf-8;base64,' + utf8ToBase64(csvContent);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast('فایل CSV با موفقیت دانلود شد.', 'success');
+    });
+
+    document.getElementById('adminClearAllBtn').addEventListener('click', () => {
+      if (participants.length === 0) {
+        showToast('لیست در حال حاضر خالی است.');
+        return;
+      }
+      openConfirmModal(
+        'پاک‌سازی کل لیست شرکت‌کنندگان',
+        'آیا مطمئن هستید که می‌خواهید تمام اطلاعات ثبت‌نام‌کنندگان را پاک کنید؟ این عملیات قابل بازگشت نیست.',
+        () => {
+          participants = [];
+          saveParticipants(participants);
+          renderAdminKPIs();
+          renderParticipantsList();
+          showToast('کل لیست پاک‌سازی شد.', 'success');
+        }
+      );
+    });
+
+    // دکمه‌های سریع تایمر
+    document.querySelectorAll('.quick-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const mins = Number(chip.dataset.mins || 0);
+        const ts = Date.now() + mins * 60 * 1000;
+        document.getElementById('deadlineDatetimeInput').value = toDatetimeLocalValue(ts);
+        document.getElementById('shamsiDeadlinePreview').textContent = formatPersianDateTime(ts);
+        document.getElementById('toggleTimerEnabled').checked = true;
+      });
+    });
+
+    document.getElementById('applyCustomDurationBtn').addEventListener('click', () => {
+      const h = Number(toEnglishDigits(document.getElementById('customHoursInput').value)) || 0;
+      const m = Number(toEnglishDigits(document.getElementById('customMinsInput').value)) || 0;
+      const totalMins = h * 60 + m;
+      if (totalMins <= 0) {
+        showToast('لطفاً ساعت یا دقیقه معتبر (بزرگ‌تر از صفر) وارد کنید.', 'error');
+        return;
+      }
+      const ts = Date.now() + totalMins * 60 * 1000;
+      document.getElementById('deadlineDatetimeInput').value = toDatetimeLocalValue(ts);
+      document.getElementById('shamsiDeadlinePreview').textContent = formatPersianDateTime(ts);
+      document.getElementById('toggleTimerEnabled').checked = true;
+      showToast('زمان محاسبه شد. برای اعمال نهایی دکمه ذخیره را بزنید.', 'success');
+    });
+
+    document.getElementById('deadlineDatetimeInput').addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (!val) {
+        document.getElementById('shamsiDeadlinePreview').textContent = 'تنظیم نشده';
+        return;
+      }
+      const ts = new Date(val).getTime();
+      if (!isNaN(ts)) {
+        document.getElementById('shamsiDeadlinePreview').textContent = formatPersianDateTime(ts);
+      }
+    });
+
+    document.getElementById('saveTimerSettingsBtn').addEventListener('click', () => {
+      const isActive = document.getElementById('toggleIsActive').checked;
+      const timerEnabled = document.getElementById('toggleTimerEnabled').checked;
+      const dtVal = document.getElementById('deadlineDatetimeInput').value;
+      const deadline = dtVal ? new Date(dtVal).getTime() : null;
+
+      if (timerEnabled && (!deadline || isNaN(deadline))) {
+        showToast('وقتی تایمر فعال است، باید تاریخ و ساعت پایان را مشخص کنید.', 'error');
+        return;
+      }
+
+      siteSettings = {
+        ...siteSettings,
+        isActive,
+        timerEnabled,
+        deadline,
+        closedMessage: document.getElementById('closedMessageInput').value.trim() || DEFAULT_CONFIG.closedMessage,
+        expiredMessage: document.getElementById('expiredMessageInput').value.trim() || DEFAULT_CONFIG.expiredMessage
+      };
+      saveSettings(siteSettings);
+      renderAdminKPIs();
+      updateUserAccessUI();
+      showToast('تنظیمات زمان‌بندی و دسترسی با موفقیت ذخیره شد.', 'success');
+    });
+
+    // درج متغیرهای پویا در موقعیت مکان‌نما در textarea متن گواهی
+    document.querySelectorAll('.token-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const ta = document.getElementById('cfgBodyTemplate');
+        const token = chip.dataset.token || '';
+        const start = ta.selectionStart ?? ta.value.length;
+        const end = ta.selectionEnd ?? ta.value.length;
+        ta.value = ta.value.slice(0, start) + token + ta.value.slice(end);
+        ta.focus();
+        const pos = start + token.length;
+        ta.setSelectionRange(pos, pos);
+        scheduleAdminLivePreview();
+      });
+    });
+
+    // به‌روزرسانی زنده پیش‌نمایش گواهی هنگام ویرایش هر فیلد
+    [
+      'cfgHeaderRight1', 'cfgHeaderRight2', 'cfgHeaderCenter', 'cfgPageSubtitle',
+      'cfgGreetingLine', 'cfgBodyTemplate', 'cfgNoticeText',
+      'cfgLetterNumber', 'cfgLetterDate', 'cfgSignerName', 'cfgSignerTitle',
+      'sigScaleInput', 'sigOffsetXInput', 'sigOffsetYInput'
+    ].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        document.getElementById('sigScaleVal').textContent = toPersianDigits(document.getElementById('sigScaleInput').value) + '٪';
+        document.getElementById('sigOffsetXVal').textContent = toPersianDigits(document.getElementById('sigOffsetXInput').value);
+        document.getElementById('sigOffsetYVal').textContent = toPersianDigits(document.getElementById('sigOffsetYInput').value);
+        scheduleAdminLivePreview();
+      });
+    });
+
+    document.getElementById('saveCertTextBtn').addEventListener('click', () => {
+      siteSettings = getDraftSettingsFromAdminUI();
+      saveSettings(siteSettings);
+      syncPublicHeader();
+      scheduleAdminLivePreview();
+      showToast('متن و عناوین گواهی با موفقیت ذخیره شد.', 'success');
+    });
+
+    document.getElementById('resetCertTextBtn').addEventListener('click', () => {
+      document.getElementById('cfgHeaderRight1').value = DEFAULT_CONFIG.headerRightLine1;
+      document.getElementById('cfgHeaderRight2').value = DEFAULT_CONFIG.headerRightLine2;
+      document.getElementById('cfgHeaderCenter').value = DEFAULT_CONFIG.headerCenterTitle;
+      document.getElementById('cfgPageSubtitle').value = DEFAULT_CONFIG.pageSubtitle;
+      document.getElementById('cfgGreetingLine').value = DEFAULT_CONFIG.greetingLine;
+      document.getElementById('cfgBodyTemplate').value = DEFAULT_CONFIG.bodyTemplate;
+      document.getElementById('cfgNoticeText').value = DEFAULT_CONFIG.noticeText;
+      scheduleAdminLivePreview();
+      showToast('متن پیش‌فرض بارگذاری شد. برای ثبت نهایی دکمه ذخیره را بزنید.');
+    });
+
+    document.getElementById('saveFixedDetailsBtn').addEventListener('click', () => {
+      siteSettings = getDraftSettingsFromAdminUI();
+      saveSettings(siteSettings);
+      updateUserAccessUI();
+      scheduleAdminLivePreview();
+      showToast('مشخصات ثابت گواهینامه ذخیره شد.', 'success');
+    });
+
+    document.getElementById('saveSigPositionBtn').addEventListener('click', () => {
+      siteSettings = getDraftSettingsFromAdminUI();
+      saveSettings(siteSettings);
+      scheduleAdminLivePreview();
+      showToast('تنظیمات جایگاه و اندازه امضا ذخیره شد.', 'success');
+    });
+
+    document.getElementById('sigFileUpload').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const img = await loadImageSafe(reader.result);
+        if (img) {
+          const proc = processSignatureImage(img);
+          if (proc) {
+            processedSignatureCanvas = proc;
+            try { localStorage.setItem(STORAGE_KEYS.customSig, reader.result); } catch (err) {}
+            scheduleAdminLivePreview();
+            showToast('تصویر امضا بارگذاری و پس‌زمینه آن حذف شد.', 'success');
+            return;
+          }
+        }
+        showToast('خطا در پردازش تصویر امضا.', 'error');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('resetSigBtn').addEventListener('click', async () => {
+      try { localStorage.removeItem(STORAGE_KEYS.customSig); } catch (e) {}
+      document.getElementById('sigFileUpload').value = '';
+      document.getElementById('sigScaleInput').value = 100;
+      document.getElementById('sigOffsetXInput').value = 0;
+      document.getElementById('sigOffsetYInput').value = 0;
+      document.getElementById('sigScaleVal').textContent = '۱۰۰٪';
+      document.getElementById('sigOffsetXVal').textContent = '۰';
+      document.getElementById('sigOffsetYVal').textContent = '۰';
+      siteSettings = { ...siteSettings, sigScale: 100, sigOffsetX: 0, sigOffsetY: 0 };
+      saveSettings(siteSettings);
+      await loadSignatureAsset();
+      scheduleAdminLivePreview();
+      showToast('امضا به حالت پیش‌فرض بازگشت.');
+    });
+
+    document.getElementById('footerLogoUpload').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem(STORAGE_KEYS.footerLogo, reader.result);
+          applyFooterLogo();
+          showToast('لوگوی پایین سایت ذخیره شد.', 'success');
+        } catch (err) {
+          showToast('حجم تصویر برای ذخیره محلی زیاد است.', 'error');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('resetFooterLogoBtn').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEYS.footerLogo); } catch (e) {}
+      document.getElementById('footerLogoUpload').value = '';
+      applyFooterLogo();
+      showToast('لوگوی پایین سایت به حالت پیش‌فرض بازگشت.');
+    });
+
+    // مودال‌های تایید و مشاهده گواهی مدیر
+    document.getElementById('closeConfirmModalBtn').addEventListener('click', closeConfirmModal);
+    document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirmModal);
+    document.getElementById('confirmOkBtn').addEventListener('click', () => {
+      const cb = confirmCallback;
+      closeConfirmModal();
+      if (cb) cb();
+    });
+
+    document.getElementById('closeAdminCertModalBtn').addEventListener('click', () => {
+      document.getElementById('adminCertModal').classList.remove('open');
+    });
+    document.getElementById('adminCloseCertBtn').addEventListener('click', () => {
+      document.getElementById('adminCertModal').classList.remove('open');
+    });
+    document.getElementById('adminDownloadCertBtn').addEventListener('click', () => {
+      if (!currentModalRecord) return;
+      const safeName = (currentModalRecord.fullName || 'Certificate').replace(/\s+/g, '_');
+      const link = document.createElement('a');
+      link.download = `Govahi_${safeName}.png`;
+      link.href = adminModalCanvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    });
+
+    // همگام‌سازی زنده بین تب‌های مرورگر
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEYS.settings) {
+        siteSettings = loadSettings();
+        updateUserAccessUI();
+        if (isAdminViewOpen) renderAdminKPIs();
+      }
+      if (e.key === STORAGE_KEYS.participants && isAdminViewOpen) {
+        participants = loadParticipants();
+        renderAdminKPIs();
+        renderParticipantsList();
+      }
+      if (e.key === STORAGE_KEYS.footerLogo) applyFooterLogo();
+    });
+
+    /* =====================================================================
+       راه‌اندازی اولیه
+       ===================================================================== */
+    async function initApp() {
+      applyFooterLogo();
+      await loadSignatureAsset();
+      updateUserAccessUI();
+
+      // به‌روزرسانی تایمر هر ۱ ثانیه
+      setInterval(() => {
+        updateUserAccessUI();
+        if (isAdminViewOpen) renderAdminKPIs();
+      }, 1000);
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('admin') || window.location.hash === '#admin') {
+        openAdminLoginModal();
+        return;
+      }
+
+      const urlName = params.get('name');
+      const urlNid = params.get('nid');
+      const urlRegion = params.get('region');
+      const urlCode = params.get('code');
+
+      if (urlName) fullNameInput.value = urlName;
+      if (urlNid) nationalIdInput.value = urlNid;
+      if (urlRegion) regionInput.value = urlRegion;
+      if (urlCode) attendCodeInput.value = urlCode;
+
+      const reqCode = toEnglishDigits(siteSettings.attendanceCode || '');
+      if (urlName && urlNid && urlRegion && (!reqCode || toEnglishDigits(urlCode) === reqCode)) {
+        handleGenerate();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
