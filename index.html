@@ -1425,21 +1425,44 @@
     @media print {
       @page {
         size: A4 landscape;
-        margin: 0;
+        margin: 0 !important;
       }
-      body {
-        background: #FFFFFF;
-        padding: 0;
-        margin: 0;
+      html, body {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        background: #FFFFFF !important;
+        display: block !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
-      .container, .footer-bar, .modal-backdrop, .toast {
+      body > *:not(#printImage) {
         display: none !important;
       }
       #printImage {
         display: block !important;
-        width: 100vw;
-        height: 100vh;
-        object-fit: contain;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        object-fit: contain !important;
+        page-break-before: avoid !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+        break-before: avoid !important;
+        break-after: avoid !important;
+        break-inside: avoid !important;
       }
     }
   </style>
@@ -1528,10 +1551,13 @@
             <button type="button" class="btn btn-success" id="downloadPngBtn">
               دانلود فایل تصویر (PNG باکیفیت)
             </button>
-            <button type="button" class="btn btn-outline" id="printPdfBtn">
-              ذخیره PDF / چاپ گواهینامه
+            <button type="button" class="btn btn-navy" id="downloadPdfBtn">
+              دانلود مستقیم فایل PDF (تک‌صفحه)
             </button>
-            <button type="button" class="btn btn-ghost full-row" id="resetBtn">
+            <button type="button" class="btn btn-outline" id="printPdfBtn">
+              چاپ گواهینامه (تک‌صفحه A4)
+            </button>
+            <button type="button" class="btn btn-ghost" id="resetBtn">
               ویرایش مشخصات یا صدور گواهی جدید
             </button>
           </div>
@@ -2534,6 +2560,79 @@
     }
 
     /* =====================================================================
+       تولید مستقیم فایل PDF تک‌صفحه A4 افقی (بدون وابستگی خارجی)
+       ===================================================================== */
+    function createSinglePagePdfBlob(sourceCanvas) {
+      const dataUrl = sourceCanvas.toDataURL('image/jpeg', 0.96);
+      const base64 = dataUrl.split(',')[1];
+      const binaryStr = atob(base64);
+      const jpegBytes = new Uint8Array(binaryStr.length);
+      for (let i = 0; i < binaryStr.length; i++) {
+        jpegBytes[i] = binaryStr.charCodeAt(i);
+      }
+
+      const encoder = new TextEncoder();
+      const chunks = [];
+      let offset = 0;
+
+      function pushBytes(arr) {
+        chunks.push(arr);
+        offset += arr.length;
+      }
+
+      function pushStr(str) {
+        pushBytes(encoder.encode(str));
+      }
+
+      // سرآیند PDF 1.4 همراه با بایت‌های باینری استاندارد
+      pushBytes(new Uint8Array([
+        0x25, 0x50, 0x44, 0x46, 0x2D, 0x31, 0x2E, 0x34, 0x0A,
+        0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A
+      ]));
+
+      const offsets = [0];
+
+      // Object 1: Catalog
+      offsets.push(offset);
+      pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+      // Object 2: Pages
+      offsets.push(offset);
+      pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+      // Object 3: Page (A4 Landscape: 841.89 x 595.28 pt)
+      offsets.push(offset);
+      pushStr('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
+
+      // Object 4: JPEG Image XObject
+      offsets.push(offset);
+      pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${sourceCanvas.width} /Height ${sourceCanvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+      pushBytes(jpegBytes);
+      pushStr('\nendstream\nendobj\n');
+
+      // Object 5: Content Stream
+      const contentStr = 'q\n841.89 0 0 595.28 0 0 cm\n/Im0 Do\nQ\n';
+      const contentBytes = encoder.encode(contentStr);
+      offsets.push(offset);
+      pushStr(`5 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+      pushBytes(contentBytes);
+      pushStr('\nendstream\nendobj\n');
+
+      // XRef table (exact 20-byte entries)
+      const xrefOffset = offset;
+      pushStr('xref\n0 6\n');
+      pushStr('0000000000 65535 f \n');
+      for (let i = 1; i <= 5; i++) {
+        pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+      }
+
+      // Trailer
+      pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    /* =====================================================================
        وضعیت سراسری و عناصر DOM
        ===================================================================== */
     let siteSettings = loadSettings();
@@ -2561,6 +2660,7 @@
     const resultSuccessBanner = document.getElementById('resultSuccessBanner');
     const resultExpiredAlert = document.getElementById('resultExpiredAlert');
     const downloadPngBtn = document.getElementById('downloadPngBtn');
+    const downloadPdfBtn = document.getElementById('downloadPdfBtn');
     const printPdfBtn = document.getElementById('printPdfBtn');
     const statusBlockedView = document.getElementById('statusBlockedView');
     const blockedTitle = document.getElementById('blockedTitle');
@@ -2864,8 +2964,10 @@
             ? (siteSettings.closedMessage || DEFAULT_CONFIG.closedMessage)
             : (siteSettings.expiredMessage || DEFAULT_CONFIG.expiredMessage);
           downloadPngBtn.disabled = true;
+          downloadPdfBtn.disabled = true;
           printPdfBtn.disabled = true;
           downloadPngBtn.style.display = 'none';
+          downloadPdfBtn.style.display = 'none';
           printPdfBtn.style.display = 'none';
         } else {
           certForm.style.display = 'none';
@@ -2888,8 +2990,10 @@
       resultSuccessBanner.style.display = 'block';
       resultExpiredAlert.style.display = 'none';
       downloadPngBtn.disabled = false;
+      downloadPdfBtn.disabled = false;
       printPdfBtn.disabled = false;
       downloadPngBtn.style.display = 'inline-flex';
+      downloadPdfBtn.style.display = 'inline-flex';
       printPdfBtn.style.display = 'inline-flex';
 
       if (currentCertPreviewed) {
@@ -3778,7 +3882,39 @@
       }
     });
 
-    printPdfBtn.addEventListener('click', () => {
+    downloadPdfBtn.addEventListener('click', () => {
+      const access = getPortalAccessState();
+      if (!access.allowed) {
+        updateUserAccessUI();
+        showToast('مهلت دریافت گواهی به پایان رسیده یا سامانه غیرفعال شده است.', 'error');
+        return;
+      }
+
+      try {
+        const pdfBlob = createSinglePagePdfBlob(certCanvas);
+        const url = URL.createObjectURL(pdfBlob);
+        const safeName = (fullNameInput.value.trim() || 'Certificate').replace(/\s+/g, '_');
+        const link = document.createElement('a');
+        link.download = `Govahi_${safeName}.pdf`;
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+        if (currentGeneratedRegId) {
+          supabaseRpc('mark_participant_download', {
+            p_id: currentGeneratedRegId,
+            p_type: 'pdf'
+          }).catch(() => {});
+        }
+        showToast('فایل PDF تک‌صفحه گواهی با موفقیت دانلود شد.', 'success');
+      } catch (err) {
+        showToast('خطا در تولید فایل PDF. لطفاً از دکمه چاپ استفاده کنید.', 'error');
+      }
+    });
+
+    printPdfBtn.addEventListener('click', async () => {
       const access = getPortalAccessState();
       if (!access.allowed) {
         updateUserAccessUI();
@@ -3787,6 +3923,12 @@
       }
 
       printImage.src = certCanvas.toDataURL('image/png');
+      try {
+        if (printImage.decode) {
+          await printImage.decode();
+        }
+      } catch (e) {}
+
       if (currentGeneratedRegId) {
         supabaseRpc('mark_participant_download', {
           p_id: currentGeneratedRegId,
